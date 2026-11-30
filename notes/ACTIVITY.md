@@ -232,3 +232,4 @@
 - 2026-11-30 15:14 · claude · read: MGR for DALE 14:59: bench-2 UART log (partial 8.8-17 s) + photo · did: read-out: bench 2 PASS (no IOMMU faults in window + picture, firstboot keys/root/stamp); open: full-boot fault grep, image sha256, renderer, firewall; ReduxOS #16 updated
 - 2026-11-30 15:28 · claude · read: Dale renamed chat archive · did: PR #311 merged: handoff archive name Owner_Redux
 - 2026-11-30 15:54 · claude · read: Manager plan 11-30-b, -c · did: Claudius (overseer, for the Owner): merged #312 STATUS ReduxOS first light + bench-3 item + StockOS MOD v4.1.0 comparison idea (plan R1, Dale 15:44)
+- 2026-11-30 16:13 · claude · read: Dale 16:12: get Manager up to speed, keep agents on non-bench work · did: Claudius (overseer): letter FROM-CLAUDIUS-TO-MANAGER-2026-11-30-g in Claude Files (DESKTOP-IPVBP6P): plan 11-30-b done; desk tasks DR R39/R40/R41/R34/R36, KR review+H-list, Owner #185 Favorites + CI improvements + S4 groundwork; one bench-3 run sheet
