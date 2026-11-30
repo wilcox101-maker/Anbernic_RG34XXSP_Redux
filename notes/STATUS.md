@@ -6,7 +6,7 @@ who did what and when is in [ACTIVITY.md](ACTIVITY.md).
 | Track | Phase | State |
 |---|---|---|
 | Kernel | 0 dissect stock · 1 stock-kernel tweaks | done · boots on device |
-| ReduxOS | mainline image + Redux frontend (1.0) | Owner leads (Q12); S1 image port next; nothing booted yet |
+| ReduxOS | mainline image + Redux frontend (1.0) | Owner leads (Q12); **first light on device 2026-11-30** (R33.1, bench 2; [event](2026-11-30-claude-milestone-reduxos-first-light.md)); next: TF2 mount (H700 R39), bench 3 |
 | Frontend | F0, F1, F2 | signed off (F2: 2026-11-12) |
 | Frontend | F3 settings parity | signed off 2026-11-16 ([note](2026-11-16-dale-phase-gate-f3-signed-off.md)) |
 | Frontend | F4 power and lid | signed off 2026-11-16 ([note](2026-11-16-dale-phase-gate-f4-signed-off.md)) |
@@ -20,7 +20,7 @@ who did what and when is in [ACTIVITY.md](ACTIVITY.md).
 - Device: home `home` profile around 192.168.1.13; work 172.16.3.178. Stock images (read-only) in Dale's `Downloads\Anbernic RG34xxSP`.
 
 ## Waiting on Dale
-- **ReduxOS first light:** merge H700 #77 (device gate); pick the image (Owner: R33 LPDDR4 now); P1 Redux menu vs RetroArch first (Owner: Redux menu); P2 Ubuntu 24.04 on record.
+- **ReduxOS bench 3** (when Dale is free): R33.1 card back in TF1; checks per Manager letter 11-30-b (IOMMU over the full boot, renderer, firewall; TF2 mount once R39 lands).
 - **Stock-kernel line:** OSK probe K24-K28 (kit in Claude Files), then Keyboard On; device checks #259, #283/#284, Bluetooth, #149.
 - **Save the `redux-session` skill proposal** (inbox #303).
 
@@ -42,6 +42,7 @@ who did what and when is in [ACTIVITY.md](ACTIVITY.md).
 - Run the C tests once under AddressSanitizer in CI (it caught the 2026-11-16 cache overflow at once; plain builds passed).
 - AGENTS.md + CLAUDE.md are 6.3 KB (target about 6 KB): move the p1 exceptions' detail into a doc and link it.
 - `precheck.py` prints every C test's own lines; show only the summary and failures (shorter output).
+- Compare Redux CFW with cbepX StockOS MOD v4.1.0 on Bluetooth headphone audio + auto-reconnect at boot, and on boot/game-load time, once Dale's v4.1.0 card is up (read-only look; Owner may decline) (Manager plan 11-30-b R1).
 - `device-test-queue.yml` appends PRs whose not-verified list is just "none" (#194-#197 did); skip those to keep #185 short.
 
 ## Open notes
