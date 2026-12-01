@@ -244,3 +244,4 @@
 - 2026-12-01 06:23 · claude · read: #319 CI green · did: S4-PREP #319 merged: mainline input by name, backlight, Codec/Line Out volume, vsync (desk)
 - 2026-12-01 06:53 · claude · read: mail check 06:53 · did: no new letters to Owner; ReduxOS #20 held for Dale (boot chain, via Claudius), #22/#24 green behind it; R33.2 waits on H700 #94
 - 2026-12-01 07:26 · claude · read: mail check 07:25 · did: ReduxOS #20 merged (Dale's yes); #22 D1 merged on green (ceadd6a); #24 held for KR's verdict in research-sync; R33.2 after H700 #94
+- 2026-12-01 07:57 · claude · read: mail check 07:57 · did: no change: #24 waits for KR verdict (CI on new head 13521dc), R33.2 waits on H700 #94
