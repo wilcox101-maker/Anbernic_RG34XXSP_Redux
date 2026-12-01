@@ -252,3 +252,4 @@
 - 2026-12-01 10:39 · claude · read: mail check 10:38; research-sync 10:15 R33.2; Claudius ALL 12-01-f/g · did: R33.2 card (cb68e38, img c110a944, zst a5a70f5a) APPROVED for bench 3 by letter Owner->Manager 12-01-c; ReduxOS #27 merged; next REDUXDS-PKG frontend
 - 2026-12-01 11:15 · claude · read: mail check 11:12; Claudius ALL 12-01-f item 4 · did: REDUXDS-PKG: ReduxOS #31 generic contract doc, Redux #320 frontend optpkg module (no ReduxDS code); bench 3 ready, waits on Dale
 - 2026-12-01 11:46 · claude · read: mail check 11:46 · did: no new letters; Redux #320 and ReduxOS #31 merged (REDUXDS-PKG frontend + contract); bench 3 waits on Dale; next S4 statedir for remaining settings
+- 2026-12-01 11:51 · claude · read: #321 CI green · did: S4-PREP #321 merged: font, screen timeout, UI style, theme via statedir.h (stock paths unchanged)
