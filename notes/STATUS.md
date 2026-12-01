@@ -12,12 +12,14 @@ who did what and when is in [ACTIVITY.md](ACTIVITY.md).
 | Frontend | F4 power and lid | signed off 2026-11-16 ([note](2026-11-16-dale-phase-gate-f4-signed-off.md)) |
 | Frontend | F5 Engineering Mode | signed off 2026-11-17 ([note](2026-11-17-dale-phase-gate-f5-signed-off.md)); heat-guard cap and 30 min run in the Beta exit test |
 
-## Handoff (2026-11-21, Claude): start here in a new chat
-- Read [handoff-2026-11-21.md](handoff-2026-11-21.md), then [handoff-2026-11-13.md](handoff-2026-11-13.md) (lessons). New chats: `HELLO` in the Redux Project, from the desktop app on DLN-DALEW2; attach ReduxOS-Allwinner-H700 with push too ([Q12](2026-11-21-dale-decision-owner-leads-reduxos.md)).
+## Handoff (updated 2026-12-01, Owner): start here in a new chat
+- Newest handoff is [handoff-2026-11-21.md](handoff-2026-11-21.md) (stale for ReduxOS; a new one at the next SWAP). Since then: ACTIVITY from 2026-11-30 and the Manager letters in Claudius-Maximus `letters/` (12-01-a/-b). The Owner works under the Redux Manager; any new task comes as a Manager letter; name the board id in every branch, PR and commit.
+- New chats: `HELLO` in the Redux Project, from the desktop app on DLN-DALEW2; attach ReduxOS-Allwinner-H700 with push too ([Q12](2026-11-21-dale-decision-owner-leads-reduxos.md)). Lessons: [handoff-2026-11-13.md](handoff-2026-11-13.md).
 - Inbox: issue #303. Deploy only main's CI build (Releases → dev; title bar `v0.1-dev - <merge sha>`). Device: home ~192.168.1.13, work 172.16.3.178.
 
 ## Waiting on Dale
-- **ReduxOS bench 3:** R33.1 card back in TF1; IOMMU over the full boot, renderer, firewall (Manager letter 11-30-b); TF2 mount once H700 R39 lands.
+- **Bench 3 on the H700 R33.2 card** (R33.1 + R39/R40/R41/R34, panel patch regenerated locally), with the Manager's run sheet: full-boot IOMMU, renderer, firewall, TF2 mount (R39), clock floor (R41). Needs DR's sha256 and the Owner's card approval first; Dale picks the time (~45 min).
+- **ReduxOS's own card** stays dark until Dale's **PANEL-A** call (DR's PANEL-PATH options note).
 - **Stock-kernel line:** OSK probe K24-K28 (kit in Claude Files), then Keyboard On; device checks #259, #283/#284, Bluetooth, #149, Favorites (#313).
 - Save the `redux-session` skill proposal (inbox #303). AGENTS.md + CLAUDE.md trim (6.3 KB vs ~6 KB; rule files).
 
