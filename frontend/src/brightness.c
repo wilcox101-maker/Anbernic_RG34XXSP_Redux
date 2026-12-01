@@ -5,6 +5,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include "statedir.h"
 #ifdef REDUX_PLATFORM_STOCK
 #include <fcntl.h>
 #include <sys/ioctl.h>
@@ -16,8 +17,13 @@
 #define DISP_MAX 255
 
 #ifdef REDUX_PLATFORM_STOCK
-#define BRIGHTNESS_PATH "/mnt/data/redux/brightness"
+#define BRIGHTNESS_PATH REDUX_STATE_DIR "/brightness"
 #define BRIGHTNESS_SYSFS "/sys/class/power_supply/axp2202-battery/brightness"
+#elif defined(REDUX_PLATFORM_MAINLINE)
+#define BRIGHTNESS_PATH REDUX_STATE_DIR "/brightness"
+/* R21 D3: pwm-backlight, 0-255 (panel DTB only). Same 16-255 values as stock's /dev/disp; DISP_MIN
+   to re-check under K19 (PWM 25 kHz on mainline, 50 kHz stock). */
+#define BACKLIGHT_SYSFS "/sys/class/backlight/backlight/brightness"
 #else
 #define BRIGHTNESS_PATH "/tmp/redux.brightness"
 #endif
@@ -35,8 +41,8 @@ int brightness_last_written(void) { return g_last; }
 static const char *path(void) { return g_path ? g_path : BRIGHTNESS_PATH; }
 
 static void save(void) {
-#ifdef REDUX_PLATFORM_STOCK
-    if (mkdir("/mnt/data/redux", 0755) != 0 && errno != EEXIST) return;
+#ifdef REDUX_STATE_DIR
+    if (!g_path && mkdir(REDUX_STATE_DIR, 0755) != 0 && errno != EEXIST) return;
 #endif
     FILE *f = fopen(path(), "w");
     if (!f) return;
@@ -64,6 +70,11 @@ static int apply_level(int level) {
     int rc = ioctl(fd, DISP_LCD_SET_BRIGHTNESS, args);
     close(fd);
     return rc < 0 ? -1 : 0;
+#elif defined(REDUX_PLATFORM_MAINLINE)
+    FILE *f = fopen(BACKLIGHT_SYSFS, "w");
+    if (!f) return -1;
+    int ok = fprintf(f, "%d\n", brightness_disp_value(level)) > 0;
+    return (fclose(f) == 0 && ok) ? 0 : -1;
 #else
     (void)level;
     return -1;   /* a desktop build must not touch sysfs */
