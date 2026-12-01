@@ -50,7 +50,7 @@ jobs:
           cmake -S frontend -B build-mainline -DREDUX_PLATFORM=mainline -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS="-Werror" -DREDUX_BUILD="$(echo "$GITHUB_SHA" | cut -c1-7)"
           cmake --build build-mainline --target rg34xxsp-redux
       - name: Mainline platform + input map tests (fixture sysfs)
-        run: ./build/test_platform_mainline && ./build/test_evdev_mainline
+        run: ./build/test_platform_mainline && ./build/test_evdev_mainline && ./build/test_optpkg
       - name: Launcher tests
         run: ./build/test_launcher
       - name: Terminal screen model tests
