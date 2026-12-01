@@ -236,3 +236,4 @@
 - 2026-11-30 22:57 · claude · read: Manager letter 11-30-a (desk work) item 1 · did: #313 merged: Game Room Favorites (X toggles, X on Systems/Card opens list, /mnt/data store)
 - 2026-11-30 22:57 · claude · read: Manager letter 11-30-a (desk work) item 2 · did: #314 merged: C tests under ASan+UBSan job, precheck summary output, test queue skips none lists
 - 2026-11-30 22:57 · claude · read: Manager letter 11-30-a (desk work) item 3 · did: #315 merged: ReduxOS S4 groundwork platform_mainline.c + mainline input map (R21), desk build in CI
+- 2026-11-30 22:57 · claude · read: Manager letter 11-30-a (desk work) item 4 · did: ReduxOS #21 opened: StockOS MOD v4.1.0 better-wheel review, nothing reusable (no licence, stock-based); #316 merged: STATUS 8.1->5.0 KB
