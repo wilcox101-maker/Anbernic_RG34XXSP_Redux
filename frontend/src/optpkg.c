@@ -1,22 +1,27 @@
 /* See optpkg.h. */
 #define _POSIX_C_SOURCE 200809L
 #include "optpkg.h"
-#include <dirent.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+static char g_tsv[200] = "/var/lib/reduxos/optional-apps.tsv";
 static char g_root[160] = "/run/reduxos";
 
-void optpkg_set_root(const char *dir) { snprintf(g_root, sizeof g_root, "%s", dir ? dir : "/run/reduxos"); }
+void optpkg_set_paths(const char *tsv, const char *run_dir) {
+    snprintf(g_tsv, sizeof g_tsv, "%s", tsv ? tsv : "/var/lib/reduxos/optional-apps.tsv");
+    snprintf(g_root, sizeof g_root, "%s", run_dir ? run_dir : "/run/reduxos");
+}
 
 int optpkg_name_ok(const char *name) {
-    if (!name || !name[0] || name[0] == '-') return 0;
+    if (!name) return 0;
     size_t n = strlen(name);
-    if (n >= OPTPKG_NAME_MAX) return 0;
+    if (n < 2 || n >= OPTPKG_NAME_MAX) return 0;
+    if (!((name[0] >= 'a' && name[0] <= 'z') || (name[0] >= '0' && name[0] <= '9'))) return 0;
+    if (strstr(name, "..")) return 0;
     for (size_t i = 0; i < n; i++) {
         char c = name[i];
-        if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-')) return 0;
+        if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '+' || c == '.')) return 0;
     }
     return 1;
 }
@@ -41,29 +46,29 @@ static int parse_state(const char *line, optpkg_t *p) {
 }
 
 int optpkg_scan(optpkg_t *out, int max) {
-    char dir[200];
-    snprintf(dir, sizeof dir, "%s/optional", g_root);
-    DIR *d = opendir(dir);
-    if (!d) return 0;
+    FILE *f = fopen(g_tsv, "r");
+    if (!f) return 0;
     int n = 0;
-    struct dirent *e;
-    while (n < max && n < OPTPKG_MAX && (e = readdir(d)) != NULL) {
-        size_t len = strlen(e->d_name);
-        if (len <= 6 || strcmp(e->d_name + len - 6, ".state") != 0 || len - 6 >= OPTPKG_NAME_MAX) continue;
+    char line[256];
+    while (n < max && n < OPTPKG_MAX && fgets(line, sizeof line, f)) {
+        line[strcspn(line, "\r\n")] = '\0';
+        char *state = strchr(line, '\t');
+        if (!state) continue;
+        *state++ = '\0';
+        char *reason = strchr(state, '\t');
+        if (reason) *reason++ = '\0';
         optpkg_t p;
-        memcpy(p.name, e->d_name, len - 6);
-        p.name[len - 6] = '\0';
-        if (!optpkg_name_ok(p.name)) continue;
-        char path[300], line[96] = "";
-        snprintf(path, sizeof path, "%s/%s", dir, e->d_name);
-        FILE *f = fopen(path, "r");
-        if (!f) continue;
-        char *ok = fgets(line, sizeof line, f);
-        fclose(f);
-        if (!ok || parse_state(line, &p) != 0) continue;
-        out[n++] = p;
+        if (!optpkg_name_ok(line)) continue;
+        snprintf(p.name, sizeof p.name, "%.31s", line);   /* optpkg_name_ok: < 32 */
+        char st[96];
+        if (strcmp(state, "failed") == 0) snprintf(st, sizeof st, "failed %.80s", reason && reason[0] ? reason : "unknown");
+        else snprintf(st, sizeof st, "%.20s", state);
+        if (parse_state(st, &p) != 0) continue;
+        int dup = 0;
+        for (int i = 0; i < n; i++) if (strcmp(out[i].name, p.name) == 0) dup = 1;
+        if (!dup) out[n++] = p;
     }
-    closedir(d);
+    fclose(f);
     qsort(out, (size_t)n, sizeof out[0], by_name);
     return n;
 }
