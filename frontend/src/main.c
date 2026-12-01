@@ -27,8 +27,8 @@
 #include "heatguard.h"
 #include "buildhist.h"
 #include "ui.h"
-#ifdef REDUX_PLATFORM_STOCK
-#include "evdev_reader.h"
+#if defined(REDUX_PLATFORM_STOCK) || defined(REDUX_PLATFORM_MAINLINE)
+#include "evdev_reader.h"   /* mainline: evdev_mainline.c implements it (H700 R21 I1-I6) */
 #include "launcher.h"
 #endif
 
@@ -85,7 +85,7 @@ static int dump_screens(void) {
     return 0;
 }
 
-#ifdef REDUX_PLATFORM_STOCK
+#if defined(REDUX_PLATFORM_STOCK) || defined(REDUX_PLATFORM_MAINLINE)
 static uint32_t last_input_ms;   /* screen timeout: last button press or release */
 
 static void on_device_button(logical_button_t btn, int pressed) {
@@ -139,7 +139,12 @@ int main(int argc, char **argv) {
         if (SDL_Init(SDL_INIT_VIDEO) == 0) {
             win = SDL_CreateWindow("RG34XXSP Redux", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
                                    SCREEN_W, SCREEN_H, SDL_WINDOW_SHOWN);
+#ifdef REDUX_PLATFORM_MAINLINE
+            /* R21 D2: KMSDRM honours vsync through page flips; stock's SDL ignored the flag. */
+            ren = win ? SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC) : NULL;
+#else
             ren = win ? SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED) : NULL;
+#endif
             if (!ren) ren = win ? SDL_CreateRenderer(win, -1, SDL_RENDERER_SOFTWARE) : NULL;
             if (ren) {
                 g_ren = ren;
@@ -171,6 +176,9 @@ int main(int argc, char **argv) {
         fprintf(stderr, "warning: heat guard not started (%s)\n", heatguard_path());
     if (evdev_open() != 0)
         fprintf(stderr, "warning: could not open /dev/input/event1\n");
+#elif defined(REDUX_PLATFORM_MAINLINE)
+    if (evdev_open() != 0)
+        fprintf(stderr, "warning: no gpio-keys-gamepad input device\n");
 #endif
 
     ui_set_present(present_frame);
@@ -198,7 +206,7 @@ int main(int argc, char **argv) {
         }
         SDL_Event e;
         int have_event;
-#ifdef REDUX_PLATFORM_STOCK
+#if defined(REDUX_PLATFORM_STOCK) || defined(REDUX_PLATFORM_MAINLINE)
         /* Sleep on the input devices, not on SDL: SDL never sees event0/event1, so waiting in
            SDL_WaitEventTimeout would delay every button press by up to ui_wait_ms() (1 s idle). */
         evdev_wait((int)ui_wait_ms());
@@ -232,7 +240,7 @@ int main(int argc, char **argv) {
         ui_tick(SDL_GetTicks());
     }
 
-#ifdef REDUX_PLATFORM_STOCK
+#if defined(REDUX_PLATFORM_STOCK) || defined(REDUX_PLATFORM_MAINLINE)
     evdev_close();
 #endif
     /* A launch already presented the wait screen. Do not clear or present

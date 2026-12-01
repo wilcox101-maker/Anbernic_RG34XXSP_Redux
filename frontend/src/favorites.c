@@ -6,8 +6,9 @@
 #include <string.h>
 #include <sys/stat.h>
 
-#ifdef REDUX_PLATFORM_STOCK
-#define FAV_DIR  "/mnt/data/redux"
+#include "statedir.h"
+#ifdef REDUX_STATE_DIR
+#define FAV_DIR  REDUX_STATE_DIR
 #define FAV_PATH FAV_DIR "/favorites"
 #else
 #define FAV_PATH "/tmp/redux.favorites"
@@ -87,7 +88,7 @@ void favorites_load(void) {
 static int save(void) {
     char tmp[600];
     snprintf(tmp, sizeof tmp, "%s.new", g_path);
-#ifdef REDUX_PLATFORM_STOCK
+#ifdef REDUX_STATE_DIR
     if (strcmp(g_path, FAV_PATH) == 0 && mkdir(FAV_DIR, 0755) != 0 && errno != EEXIST) return -1;
 #endif
     FILE *fp = fopen(tmp, "w");

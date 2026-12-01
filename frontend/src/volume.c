@@ -6,9 +6,10 @@
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include "statedir.h"
 
-#ifdef REDUX_PLATFORM_STOCK
-#define VOLUME_PATH "/mnt/data/redux/volume"
+#ifdef REDUX_STATE_DIR
+#define VOLUME_PATH REDUX_STATE_DIR "/volume"
 #else
 #define VOLUME_PATH "/tmp/redux.volume"
 #endif
@@ -26,8 +27,8 @@ const char *volume_last_command(void) { return g_last; }
 static const char *path(void) { return g_path ? g_path : VOLUME_PATH; }
 
 static void save(void) {
-#ifdef REDUX_PLATFORM_STOCK
-    if (mkdir("/mnt/data/redux", 0755) != 0 && errno != EEXIST) return;
+#ifdef REDUX_STATE_DIR
+    if (!g_path && mkdir(REDUX_STATE_DIR, 0755) != 0 && errno != EEXIST) return;
 #endif
     FILE *f = fopen(path(), "w");
     if (!f) return;
@@ -36,9 +37,15 @@ static void save(void) {
 }
 
 int volume_apply(void) {
+#ifdef REDUX_PLATFORM_MAINLINE
+    /* R21 A1/A2: card by id (Codec), control "Line Out"; percent, because the mainline TLV range
+       is not the stock 0-31 (to re-check on the device, K15). */
+    snprintf(g_last, sizeof g_last, "amixer -q -c Codec sset 'Line Out' %d%%", g_level * 100 / VOLUME_MAX);
+#else
     snprintf(g_last, sizeof g_last, "amixer sset 'lineout volume' %d", g_level);
+#endif
     if (g_run) return g_run(g_last);
-#ifdef REDUX_PLATFORM_STOCK
+#if defined(REDUX_PLATFORM_STOCK) || defined(REDUX_PLATFORM_MAINLINE)
     pid_t pid = fork();
     if (pid < 0) return -1;
     if (pid == 0) {
