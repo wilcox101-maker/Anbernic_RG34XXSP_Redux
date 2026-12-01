@@ -3,6 +3,11 @@
 Finished queue items and older status lines, moved out of [STATUS.md](STATUS.md) so the board stays short.
 Newest first. Each block is the board as it stood on that date; the notes and PRs it links carry the detail.
 
+## Archived 2026-11-30 (STATUS trim, Owner)
+
+- Done and removed from the board: Game Room Favorites (#313); C tests under ASan/UBSan in CI, precheck summary output, device-test-queue skips "none" lists (#314); analog stick values on the Input tab (#248); StockOS MOD v4.1.0 desk review (ReduxOS #21).
+- Improvement ideas closed by those PRs: ASan in CI; precheck output; device-test-queue "none"; StockOS MOD compare (desk half).
+
 ## Archived 2026-11-18 (STATUS tidy, Claudius Maximus)
 
 Queue as it stood before the tidy (keyboard on main as 7ce026e).
