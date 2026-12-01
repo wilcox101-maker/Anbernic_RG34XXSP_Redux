@@ -249,3 +249,4 @@
 - 2026-12-01 09:00 · claude · read: mail check 09:00 · did: no new letters; #24 green and clean, still waits for KR verdict; R33.2 being built by DR (no sha256 yet)
 - 2026-12-01 09:34 · claude · read: mail check 09:33; MGR 12-01-c/-d; Claudius ALL 12-01-e · did: README-SHOW: ReduxOS #26 opened; #25 PANEL-A waits for CI re-run; REDUXDS-PKG split proposed in letter Owner->Manager 12-01-b
 - 2026-12-01 10:06 · claude · read: mail check 10:06 · did: ReduxOS #25 PANEL-A and #26 README-SHOW merged; #27 README row fix opened; R33.2 ETA 11:00-11:30 (DR); REDUXDS-PKG waits for the Manager's answer on the split
+- 2026-12-01 10:39 · claude · read: mail check 10:38; research-sync 10:15 R33.2; Claudius ALL 12-01-f/g · did: R33.2 card (cb68e38, img c110a944, zst a5a70f5a) APPROVED for bench 3 by letter Owner->Manager 12-01-c; ReduxOS #27 merged; next REDUXDS-PKG frontend
