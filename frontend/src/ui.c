@@ -11,6 +11,7 @@
 #include "launcher.h"
 #include "systems.h"
 #include "romscan.h"
+#include "favorites.h"
 #include "wifi.h"
 #include "stockmenu.h"
 #include "power.h"
@@ -131,6 +132,7 @@ static int wifi_result_ok;
 static char wifi_retry[64];
 static char stock_msg[80];
 static char apps_msg[96];
+static char fav_msg[80];   /* ROM list and Favorites: result of the last X */
 
 /* Colour presets (docs/ui-brief.md section 3). Default BIOS cyan. Saved to THEME_PATH. */
 #ifdef REDUX_PLATFORM_STOCK
@@ -366,7 +368,7 @@ static const char *card_of(const char *path) {
     return "TF1";
 }
 
-static void show_loading(const system_entry_t *sys, const char *path) {
+static void show_loading(const system_entry_t *sys, const char *path, const char *name, const char *title) {
     char engine[64], detail[512];
     engine_name(sys, engine, sizeof engine);
     const char *tip = (sys && sys->target == LAUNCH_RETROARCH)
@@ -374,8 +376,7 @@ static void show_loading(const system_entry_t *sys, const char *path) {
     snprintf(detail, sizeof detail,
              "Game    %.48s\nSystem  %.32s\nEngine  %.48s\nCard    %s\n"
              "\nStarting emulator, please wait...%s",
-             romscan_rom_name(sys_index, selected), romscan_title(sys_index),
-             engine, card_of(path), tip);
+             name, title, engine, card_of(path), tip);
     ui_busy_full("Loading ROM", detail);
 }
 
@@ -414,6 +415,7 @@ static int list_count(void) {
     case SCREEN_SYSTEMS:  return romscan_systems();
     case SCREEN_CARDS:    return 2;
     case SCREEN_ROMS:     return romscan_roms(sys_index);
+    case SCREEN_FAVS:     return favorites_count();
     case SCREEN_SETTINGS: return COUNT(settings_items);
     case SCREEN_UI_COLORS: return N_PRESETS;
     case SCREEN_UI:       return UI_ROWS;
@@ -462,6 +464,8 @@ static void resume_save(void) {
     if (!f) return;
     if (screen == SCREEN_APPS)
         fprintf(f, "apps\n-\n%d\n%d\n", selected, scroll);
+    else if (screen == SCREEN_FAVS)
+        fprintf(f, "favs\n-\n%d\n%d\n", selected, scroll);
     else
         fprintf(f, "roms\n%s\n%d\n%d\n%d\n", romscan_key(sys_index), selected, scroll, romscan_card());
     fclose(f);
@@ -499,6 +503,19 @@ static int resume_load(void) {
         sscanf(scrb, "%d", &scr);
         push_back(SCREEN_MAIN);   /* B goes back to Main, as when Apps was opened from it */
         screen = SCREEN_APPS;
+        selected = row;
+        scroll = scr < 0 ? 0 : scr;
+        clamp_scroll();
+        dirty = 1;
+        return 1;
+    }
+    if (strcmp(screen_tok, "favs") == 0) {
+        int row = -1, scr = 0;
+        if (sscanf(rowb, "%d", &row) != 1 || row < 0 || row >= favorites_count()) return 0;
+        sscanf(scrb, "%d", &scr);
+        push_back(SCREEN_MAIN);   /* B goes back to Main: Favorites spans both cards */
+        screen = SCREEN_FAVS;
+        fav_msg[0] = '\0';
         selected = row;
         scroll = scr < 0 ? 0 : scr;
         clamp_scroll();
@@ -792,6 +809,36 @@ static void eng_cpu_button(logical_button_t btn) {
     dirty = 1;
 }
 
+/* Start one game: the ROM list and Favorites share this. key = system folder key, own_core =
+   the entry's own core (Ports) or NULL, is_script = a .sh from the card's Roms/PORTS. */
+static void launch_rom(const char *key, const char *path, const char *own_core, int is_script,
+                       const char *name) {
+    const system_entry_t *sys = systems_lookup(key);
+    system_entry_t port_sys;
+    if (sys && own_core) {   /* Ports: the entry's own core */
+        port_sys = *sys;
+        port_sys.core_or_path = own_core;
+        sys = &port_sys;
+    } else if (sys && is_script) {
+        /* A .sh from the card's Roms/PORTS: always listed and run (Dale A, 2026-11-16). */
+        port_sys = *sys;
+        port_sys.target = LAUNCH_SCRIPT;
+        port_sys.core_or_path = path;
+        sys = &port_sys;
+    }
+    if (!sys || !path || !path[0]) return;
+    int idx = romscan_index_of(key);
+    const char *title = (idx >= 0 && strcmp(romscan_key(idx), key) == 0) ? romscan_title(idx) : key;
+    resume_save();
+    volume_apply();
+    if (launcher_start(sys->target, sys->core_or_path,
+                       sys->target == LAUNCH_SCRIPT ? NULL : path) == 0) {
+        show_loading(sys, path, name, title);
+        should_exit = 1;
+    } else
+        resume_clear();
+}
+
 void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
     /* Input tab: every button is shown; only L1/R1 (tab), B (exit) and M (Main) keep their jobs. */
     /* A release always clears its light: R1, B and M leave the tab before they are let go. */
@@ -960,7 +1007,8 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
         return;
     }
 
-    if ((screen == SCREEN_ROMS || screen == SCREEN_SYSTEMS) && (btn == LB_LEFT || btn == LB_RIGHT)) {
+    if ((screen == SCREEN_ROMS || screen == SCREEN_SYSTEMS || screen == SCREEN_FAVS)
+        && (btn == LB_LEFT || btn == LB_RIGHT)) {
         page(btn == LB_RIGHT ? +1 : -1);
         return;
     }
@@ -1065,6 +1113,45 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
         dirty = 1;
         return;
     }
+    /* Favorites (#185 item 19): X in the card picker or the system list opens the list,
+       X on a game adds or removes it, X in Favorites removes the highlighted game. */
+    if (btn == LB_X && (screen == SCREEN_CARDS || screen == SCREEN_SYSTEMS)) {
+        fav_msg[0] = '\0';
+        go(SCREEN_FAVS);
+        return;
+    }
+    if (btn == LB_X && screen == SCREEN_ROMS && romscan_roms(sys_index) > 0) {
+        int rc = favorites_toggle(romscan_key(sys_index), romscan_rom_path(sys_index, selected),
+                                  romscan_rom_core(sys_index, selected),
+                                  romscan_rom_is_script(sys_index, selected));
+        snprintf(fav_msg, sizeof fav_msg, "  %.40s %s", romscan_rom_name(sys_index, selected),
+                 rc == 1 ? "added to Favorites." : rc == 0 ? "removed from Favorites."
+                 : rc == -2 ? "not added: Favorites is full." : "not changed: could not save.");
+        dirty = 1;
+        return;
+    }
+    if (btn == LB_X && screen == SCREEN_FAVS && favorites_count() > 0) {
+        char name[48];
+        snprintf(name, sizeof name, "%.40s", favorites_name(selected));
+        int rc = favorites_remove(selected);
+        snprintf(fav_msg, sizeof fav_msg, "  %s %s", name,
+                 rc == 0 ? "removed from Favorites." : "not changed: could not save.");
+        clamp_scroll();
+        dirty = 1;
+        return;
+    }
+    if (btn == LB_A && screen == SCREEN_FAVS && favorites_count() > 0) {
+        const char *path = favorites_path(selected);
+        struct stat st;
+        if (stat(path, &st) != 0) {
+            snprintf(fav_msg, sizeof fav_msg, "  Not found: is its card in? (%s)", card_of(path));
+            dirty = 1;
+            return;
+        }
+        launch_rom(favorites_key(selected), path, favorites_core(selected),
+                   favorites_is_script(selected), favorites_name(selected));
+        return;
+    }
     if (btn == LB_A && screen == SCREEN_CARDS) {
         if (romscan_use_card(selected, 0) != 1) {   /* cache miss: scan this card only */
             ui_busy("Scanning for ROMs", selected ? "TF2" : "TF1");
@@ -1074,35 +1161,13 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
         return;
     }
     if (btn == LB_A && screen == SCREEN_SYSTEMS) {
-        if (romscan_systems() > 0) { sys_index = selected; go(SCREEN_ROMS); }
+        if (romscan_systems() > 0) { sys_index = selected; fav_msg[0] = '\0'; go(SCREEN_ROMS); }
         return;
     }
     if (btn == LB_A && screen == SCREEN_ROMS) {
-        const system_entry_t *sys = systems_lookup(romscan_key(sys_index));
-        const char *path = romscan_rom_path(sys_index, selected);
-        const char *own_core = romscan_rom_core(sys_index, selected);
-        system_entry_t port_sys;
-        if (sys && own_core) {   /* Ports: the entry's own core */
-            port_sys = *sys;
-            port_sys.core_or_path = own_core;
-            sys = &port_sys;
-        } else if (sys && romscan_rom_is_script(sys_index, selected)) {
-            /* A .sh from the card's Roms/PORTS: always listed and run (Dale A, 2026-11-16). */
-            port_sys = *sys;
-            port_sys.target = LAUNCH_SCRIPT;
-            port_sys.core_or_path = path;
-            sys = &port_sys;
-        }
-        if (sys && path[0]) {
-            resume_save();
-            volume_apply();
-            if (launcher_start(sys->target, sys->core_or_path,
-                               sys->target == LAUNCH_SCRIPT ? NULL : path) == 0) {
-                show_loading(sys, path);
-                should_exit = 1;
-            } else
-                resume_clear();
-        }
+        launch_rom(romscan_key(sys_index), romscan_rom_path(sys_index, selected),
+                   romscan_rom_core(sys_index, selected), romscan_rom_is_script(sys_index, selected),
+                   romscan_rom_name(sys_index, selected));
         return;
     }
     if (btn == LB_A && screen == SCREEN_SYSTEM_DEFAULTS) {
@@ -1321,8 +1386,9 @@ static void list_scanned(int first_line, int systems) {
     for (int i = 0; i < window; i++) {
         int idx = scroll + i;
         const char *text = systems ? romscan_title(idx) : romscan_rom_name(sys_index, idx);
+        int fav = !systems && favorites_find(romscan_rom_path(sys_index, idx)) >= 0;
         char line[GRID_COLS];
-        snprintf(line, sizeof line, "   %s", text);
+        snprintf(line, sizeof line, " %c %s", fav ? '*' : ' ', text);
         body(first_line + i, line);
         if (idx == selected) grid_invert(ROW_BODY0 + first_line + i, 1, GRID_COLS - 2);
     }
@@ -1573,8 +1639,8 @@ void ui_draw(void) {
     }
     case SCREEN_ROMS:
         snprintf(t, sizeof t, "Game Room > Systems > %s", romscan_title(sys_index));
-        frame(t, "A:Launch  B:Back  X:Favorites  Y:Info  Start:Search  Select:Random  Left/Right:Page", 1, 0);
-        body(0, "  Search: _");
+        frame(t, "A:Launch  B:Back  X:Favorite  Y:Info  Start:Search  Select:Random  Left/Right:Page", 1, 0);
+        body(0, fav_msg[0] ? fav_msg : "  Search: _");
         list_scanned(2, 0);
         {
             int n = romscan_roms(sys_index);
@@ -1582,18 +1648,37 @@ void ui_draw(void) {
             body(2 + window, "   ...");
         }
         break;
+    case SCREEN_FAVS: {
+        frame("Game Room > Favorites", "A:Launch  B:Back  X:Remove  Left/Right:Page", 1, 0);
+        int n = favorites_count();
+        body(0, fav_msg[0] ? fav_msg : "  One list for both cards. X on a game adds it.");
+        if (n == 0) { body(2, "   (no favorites yet)"); break; }
+        int window = n < list_window() ? n : list_window();
+        for (int i = 0; i < window; i++) {
+            int idx = scroll + i;
+            const char *key = favorites_key(idx);
+            int si = romscan_index_of(key);
+            const char *sys = (si >= 0 && strcmp(romscan_key(si), key) == 0) ? romscan_title(si) : key;
+            char line[GRID_COLS];
+            snprintf(line, sizeof line, "   %-48.48s %.20s  %s", favorites_name(idx), sys,
+                     card_of(favorites_path(idx)));
+            body(2 + i, line);
+            if (idx == selected) grid_invert(ROW_BODY0 + 2 + i, 1, GRID_COLS - 2);
+        }
+        break;
+    }
     case SCREEN_CARDS: {
         static const char *const cards[2] = {
             "TF1   Roms card      (" ROMSCAN_TF1 ")",
             "TF2   Second card    (" ROMSCAN_TF2 ")" };
-        frame("Game Room > Card", "A:Enter  B:Back", 1, 0);
+        frame("Game Room > Card", "A:Enter  B:Back  X:Favorites", 1, 0);
         list(0, cards, 2);
         break;
     }
     case SCREEN_SYSTEMS:
         frame(romscan_card() == 0 ? "Game Room > TF1 > Systems"
               : romscan_card() == 1 ? "Game Room > TF2 > Systems" : "Game Room > Systems",
-              "A:Enter  B:Back  Left/Right:Page", 1, 0);
+              "A:Enter  B:Back  X:Favorites  Left/Right:Page", 1, 0);
         if (romscan_systems() == 0) body(0, "   (no ROMs)");
         else list_scanned(0, 1);
         break;

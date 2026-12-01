@@ -62,8 +62,11 @@ PortMaster where stock uses them.
 - **Ports:** the stock ports, plus every third-party `.sh` port in `Roms/PORTS` on either card
   (PortMaster and others). Card scripts run with full access to the handheld: only put scripts
   you trust on the card.
-- The game list's X (Favorites), Y (Info), Start (Search) and Select (Random) labels are
-  **[placeholder]**.
+- **Favorites** **[not yet on device]**: X on a game adds it (a `*` marks it) or removes it. X in
+  the card picker or a `Systems` list opens **Game Room > Favorites**: one list for both cards,
+  A starts the game, X removes it. Kept in `/mnt/data/redux/favorites` (never on the Roms card).
+  A favorite whose card is out says "Not found".
+- The game list's Y (Info), Start (Search) and Select (Random) labels are **[placeholder]**.
 
 ## Apps
 Sorted by name. Music Player, Video Player and File Manager are on Main, not in this list.

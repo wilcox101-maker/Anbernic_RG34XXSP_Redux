@@ -10,6 +10,7 @@
 #include "platform.h"
 #include "launcher.h"
 #include "romscan.h"
+#include "favorites.h"
 #include "systems.h"
 #include "wifi.h"
 #include "stockmenu.h"
@@ -393,6 +394,49 @@ int main(void) {
     }
     press(LB_B);
     expect(ui_screen() == SCREEN_SYSTEMS, "B after resume returns to Systems");
+
+    /* Favorites (#185 item 19): X on Systems opens them, X on a game toggles, A launches, resume. */
+    {
+        char fav_file[] = "/tmp/redux-fav-nav-XXXXXX";
+        int fd = mkstemp(fav_file);
+        if (fd >= 0) close(fd);
+        remove(fav_file);
+        favorites_set_path(fav_file);
+        press(LB_X);
+        expect(ui_screen() == SCREEN_FAVS && favorites_count() == 0, "X on Systems opens an empty Favorites");
+        char dump[GRID_ROWS * GRID_COLS * 4];
+        ui_draw(); grid_dump(dump, sizeof dump);
+        expect(strstr(dump, "(no favorites yet)") != NULL, "empty Favorites says so");
+        press(LB_B);
+        expect(ui_screen() == SCREEN_SYSTEMS, "B from Favorites returns to Systems");
+        press(LB_A); down(3); press(LB_X);
+        expect(favorites_count() == 1 && strcmp(favorites_name(0), "Game 03") == 0, "X on a game adds it");
+        ui_draw(); grid_dump(dump, sizeof dump);
+        expect(strstr(dump, "*\u2593Game 03") != NULL && strstr(dump, "added to Favorites") != NULL,   /* selected row: spaces dump as \u2593 */
+               "the game is starred and the list says so");
+        down(1); press(LB_X); press(LB_X);
+        expect(favorites_count() == 1, "X twice on another game: added then removed");
+        press(LB_B); press(LB_X);
+        expect(ui_screen() == SCREEN_FAVS, "Favorites open again");
+        ui_draw(); grid_dump(dump, sizeof dump);
+        expect(strstr(dump, "Game 03") != NULL && strstr(dump, "Game Boy Advance") != NULL, "row shows game and system");
+        press(LB_A);
+        expect(ui_should_exit() == 1, "A on a favorite launches it");
+        ui_init();
+        expect(ui_screen() == SCREEN_FAVS && ui_list_selected() == 0, "resume opens Favorites on the same row");
+        press(LB_B);
+        expect(ui_screen() == SCREEN_MAIN, "B after a Favorites resume returns to Main");
+        favorites_toggle("GBA", "/tmp/redux-rom-long/GBA/gone.gba", NULL, 0);
+        press(LB_A); press(LB_X); down(1); press(LB_A);
+        expect(ui_should_exit() == 0, "a favorite whose file is gone does not launch");
+        ui_draw(); grid_dump(dump, sizeof dump);
+        expect(strstr(dump, "Not found") != NULL, "and says it was not found");
+        press(LB_X); press(LB_X);
+        expect(favorites_count() == 0, "X in Favorites removes the row");
+        remove(fav_file);
+        press(LB_B);
+        expect(ui_screen() == SCREEN_SYSTEMS, "B from Favorites back on Systems");
+    }
     press(LB_B);
     expect(ui_screen() == SCREEN_MAIN, "B from Systems returns to Main");
     {

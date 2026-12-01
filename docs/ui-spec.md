@@ -168,7 +168,7 @@ Game Room > Systems > Game Boy Advance                              BAT 87% CHG 
 │                                                                                        │
 │                                                                                        │
 └────────────────────────────────────────────────────────────────────────────────────────┘
-A:Launch  B:Back  X:Favorites  Y:Info  Start:Search  Select:Random  Left/Right:Page
+A:Launch  B:Back  X:Favorite  Y:Info  Start:Search  Select:Random  Left/Right:Page
 ```
 
 ## 5. Mock-up 3 — Settings

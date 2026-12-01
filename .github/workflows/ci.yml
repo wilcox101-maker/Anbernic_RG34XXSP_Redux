@@ -55,6 +55,8 @@ jobs:
         run: for t in osk_disp osk_in osk_kbd osk_core oskd; do ./build/test_$t || exit 1; done
       - name: Terminal smoke test (headless SDL, real pty)
         run: python3 frontend/tests/check_term.py ./build/redux_term
+      - name: Game Room Favorites tests
+        run: ./build/test_favorites
       - name: Wi-Fi tests
         run: ./build/test_wifi
       - name: System Tools tests
