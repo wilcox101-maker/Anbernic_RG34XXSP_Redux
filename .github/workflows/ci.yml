@@ -45,6 +45,12 @@ jobs:
         run: |
           cmake -S frontend -B build-stock -DREDUX_PLATFORM=stock -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS="-Werror" -DREDUX_BUILD="$(echo "$GITHUB_SHA" | cut -c1-7)"
           cmake --build build-stock
+      - name: Build mainline platform (ReduxOS groundwork; compile only, nothing runs it yet)
+        run: |
+          cmake -S frontend -B build-mainline -DREDUX_PLATFORM=mainline -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS="-Werror" -DREDUX_BUILD="$(echo "$GITHUB_SHA" | cut -c1-7)"
+          cmake --build build-mainline --target rg34xxsp-redux
+      - name: Mainline platform + input map tests (fixture sysfs)
+        run: ./build/test_platform_mainline
       - name: Launcher tests
         run: ./build/test_launcher
       - name: Terminal screen model tests
