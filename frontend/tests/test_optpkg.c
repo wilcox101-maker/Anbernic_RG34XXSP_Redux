@@ -20,34 +20,40 @@ static void put(const char *rel, const char *text) {
 int main(void) {
     snprintf(root, sizeof root, "/tmp/redux-optpkg-XXXXXX");
     if (!mkdtemp(root)) { perror("mkdtemp"); return 1; }
-    optpkg_set_root(root);
+    char tsv[128];
+    snprintf(tsv, sizeof tsv, "%s/optional-apps.tsv", root);
+    optpkg_set_paths(tsv, root);
     optpkg_t p[OPTPKG_MAX];
-    expect(optpkg_scan(p, OPTPKG_MAX) == 0, "no optional dir: nothing offered");
+    expect(optpkg_scan(p, OPTPKG_MAX) == 0, "no state file (public image): nothing offered");
 
-    char d[128];
-    snprintf(d, sizeof d, "%s/optional", root); mkdir(d, 0755);
-    put("optional/zeta.state", "available\n");
-    put("optional/alpha.state", "installed\n");
-    put("optional/mid-1.state", "failed no space left\n");
-    put("optional/busy.state", "installing");
-    put("optional/Bad_Name.state", "available\n");
-    put("optional/weird.state", "maybe\n");
-    put("optional/notes.txt", "available\n");
+    /* As ReduxOS #32's reduxos-optional-apps writes it, plus states the request side will add. */
+    put("optional-apps.tsv",
+        "zeta\tavailable\t1 built-in screen(s)\n"
+        "alpha\tinstalled\t2 built-in screens\n"
+        "mid-1\tfailed\tno space left\n"
+        "busy\tinstalling\n"
+        "Bad_Name\tavailable\tx\n"
+        "weird\tmaybe\tx\n"
+        "no-tab-line\n"
+        "zeta\tinstalled\tduplicate\n"
+        "libfoo+2.0\tavailable\t1 built-in screen(s)\n");
     int n = optpkg_scan(p, OPTPKG_MAX);
-    expect(n == 4, "four valid state files (bad name, unknown state, other files skipped)");
-    expect(n == 4 && strcmp(p[0].name, "alpha") == 0 && p[0].state == OPT_INSTALLED, "sorted; alpha installed");
-    expect(n == 4 && strcmp(p[1].name, "busy") == 0 && p[1].state == OPT_INSTALLING, "installing without a newline");
-    expect(n == 4 && p[2].state == OPT_FAILED && strcmp(p[2].reason, "no space left") == 0, "failed carries its reason");
-    expect(n == 4 && strcmp(p[3].name, "zeta") == 0 && p[3].state == OPT_AVAILABLE, "zeta available");
+    expect(n == 5, "five valid rows (bad name, unknown state, no tab, duplicate skipped)");
+    expect(n == 5 && strcmp(p[0].name, "alpha") == 0 && p[0].state == OPT_INSTALLED, "sorted; alpha installed");
+    expect(n == 5 && strcmp(p[1].name, "busy") == 0 && p[1].state == OPT_INSTALLING, "installing without a reason");
+    expect(n == 5 && strcmp(p[2].name, "libfoo+2.0") == 0 && p[2].state == OPT_AVAILABLE, "Debian names with + and .");
+    expect(n == 5 && p[3].state == OPT_FAILED && strcmp(p[3].reason, "no space left") == 0, "failed carries its reason");
+    expect(n == 5 && strcmp(p[4].name, "zeta") == 0 && p[4].state == OPT_AVAILABLE, "first zeta row wins");
 
-    expect(optpkg_name_ok("pkg-2") && !optpkg_name_ok("-x") && !optpkg_name_ok("../etc") && !optpkg_name_ok("A")
-           && !optpkg_name_ok(""), "names: lower-case, digits, dash; no paths");
+    expect(optpkg_name_ok("pkg-2") && !optpkg_name_ok("-x") && !optpkg_name_ok("../etc") && !optpkg_name_ok("a..b")
+           && !optpkg_name_ok("A") && !optpkg_name_ok("x"), "names: Debian rules; no paths");
     expect(optpkg_request_install("zeta") == -1, "no request dir yet: refused, nothing written");
+    char d[128];
     snprintf(d, sizeof d, "%s/request", root); mkdir(d, 0755);
     expect(optpkg_request_install("zeta") == 0, "request written");
     char rq[200];
     snprintf(rq, sizeof rq, "%s/request/install-zeta", root);
-    expect(access(rq, F_OK) == 0, "request file is install-<name>");
+    expect(access(rq, F_OK) == 0, "request file is install-<package>");
     expect(optpkg_request_install("../../x") == -1, "a path as a name is refused");
 
     char cmd[128];
