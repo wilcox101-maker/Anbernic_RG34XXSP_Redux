@@ -251,3 +251,4 @@
 - 2026-12-01 10:06 · claude · read: mail check 10:06 · did: ReduxOS #25 PANEL-A and #26 README-SHOW merged; #27 README row fix opened; R33.2 ETA 11:00-11:30 (DR); REDUXDS-PKG waits for the Manager's answer on the split
 - 2026-12-01 10:39 · claude · read: mail check 10:38; research-sync 10:15 R33.2; Claudius ALL 12-01-f/g · did: R33.2 card (cb68e38, img c110a944, zst a5a70f5a) APPROVED for bench 3 by letter Owner->Manager 12-01-c; ReduxOS #27 merged; next REDUXDS-PKG frontend
 - 2026-12-01 11:15 · claude · read: mail check 11:12; Claudius ALL 12-01-f item 4 · did: REDUXDS-PKG: ReduxOS #31 generic contract doc, Redux #320 frontend optpkg module (no ReduxDS code); bench 3 ready, waits on Dale
+- 2026-12-01 11:46 · claude · read: mail check 11:46 · did: no new letters; Redux #320 and ReduxOS #31 merged (REDUXDS-PKG frontend + contract); bench 3 waits on Dale; next S4 statedir for remaining settings
