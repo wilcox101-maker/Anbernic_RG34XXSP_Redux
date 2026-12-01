@@ -239,3 +239,4 @@
 - 2026-11-30 22:57 · claude · read: Manager letter 11-30-a (desk work) item 4 · did: ReduxOS #21 opened: StockOS MOD v4.1.0 better-wheel review, nothing reusable (no licence, stock-based); #316 merged: STATUS 8.1->5.0 KB
 - 2026-12-01 05:53 · claude · read: MGR letter 12-01-a · did: Owner ack MGR 12-01-a
 - 2026-12-01 05:53 · claude · read: MGR 12-01-a Owner 1 · did: S1-CI: ReduxOS #23 merged (mirror skew); main merged into #20 (4fe3982) and #22 (73c437b), no re-runs
+- 2026-12-01 05:56 · claude · read: MGR 12-01-a Owner 2 · did: H2: #317 merged (Ubuntu 22.04 standard support May 2027); Owner 3 bench-3 card approval waits on DR's R33.2 sha256
