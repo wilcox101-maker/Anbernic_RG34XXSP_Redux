@@ -235,3 +235,4 @@
 - 2026-11-30 16:13 · claude · read: Dale 16:12: get Manager up to speed, keep agents on non-bench work · did: Claudius (overseer): letter FROM-CLAUDIUS-TO-MANAGER-2026-11-30-g in Claude Files (DESKTOP-IPVBP6P): plan 11-30-b done; desk tasks DR R39/R40/R41/R34/R36, KR review+H-list, Owner #185 Favorites + CI improvements + S4 groundwork; one bench-3 run sheet
 - 2026-11-30 22:57 · claude · read: Manager letter 11-30-a (desk work) item 1 · did: #313 merged: Game Room Favorites (X toggles, X on Systems/Card opens list, /mnt/data store)
 - 2026-11-30 22:57 · claude · read: Manager letter 11-30-a (desk work) item 2 · did: #314 merged: C tests under ASan+UBSan job, precheck summary output, test queue skips none lists
+- 2026-11-30 22:57 · claude · read: Manager letter 11-30-a (desk work) item 3 · did: #315 merged: ReduxOS S4 groundwork platform_mainline.c + mainline input map (R21), desk build in CI
