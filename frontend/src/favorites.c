@@ -36,10 +36,18 @@ void favorites_set_path(const char *path) {
     g_loaded = 0;
 }
 
+/* Bounded copy (lengths are checked before; this only keeps the compiler sure of it). */
+static void copy(char *dst, size_t n, const char *src) {
+    size_t l = strlen(src);
+    if (l >= n) l = n - 1;
+    memcpy(dst, src, l);
+    dst[l] = '\0';
+}
+
 static void make_name(fav_t *f) {
     const char *base = strrchr(f->path, '/');
     base = base ? base + 1 : f->path;
-    snprintf(f->name, sizeof f->name, "%s", base);
+    copy(f->name, sizeof f->name, base);
     char *dot = strrchr(f->name, '.');
     if (dot && dot != f->name) *dot = '\0';
 }
@@ -66,9 +74,9 @@ void favorites_load(void) {
             || strlen(path) >= PATH_MAX_ || favorites_find(path) >= 0)
             continue;
         fav_t *f = &g_fav[g_n++];
-        snprintf(f->key, sizeof f->key, "%s", key);
-        snprintf(f->core, sizeof f->core, "%s", strcmp(core, "-") == 0 ? "" : core);
-        snprintf(f->path, sizeof f->path, "%s", path);
+        copy(f->key, sizeof f->key, key);
+        copy(f->core, sizeof f->core, strcmp(core, "-") == 0 ? "" : core);
+        copy(f->path, sizeof f->path, path);
         f->script = scr[0] == '1';
         make_name(f);
     }
@@ -135,9 +143,9 @@ int favorites_toggle(const char *key, const char *path, const char *core, int is
         || strpbrk(path, "\t\n") || (core && strpbrk(core, "\t\n")))
         return -1;
     fav_t *f = &g_fav[g_n];
-    snprintf(f->key, sizeof f->key, "%s", key);
-    snprintf(f->core, sizeof f->core, "%s", core ? core : "");
-    snprintf(f->path, sizeof f->path, "%s", path);
+    copy(f->key, sizeof f->key, key);
+    copy(f->core, sizeof f->core, core ? core : "");
+    copy(f->path, sizeof f->path, path);
     f->script = is_script ? 1 : 0;
     make_name(f);
     g_n++;
