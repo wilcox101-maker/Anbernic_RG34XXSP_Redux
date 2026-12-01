@@ -8,7 +8,7 @@
 It mirrors .github/workflows/ci.yml and notes-lint.yml:
   always            tools/check_rules.py, tools/check_notes.py
   frontend/ (C, CMake), branding/, tests
-                    desktop + stock CMake builds with -Werror, every build/test_*,
+                    desktop + stock + mainline CMake builds with -Werror, every build/test_*,
                     the boot-logo render and check, the mock-up exit test, the terminal smoke test
   tools/            the Python unit tests (bench, extras, install) and a compile of tools/
   installer/        the install tests
@@ -55,7 +55,8 @@ def plan(files, everything):
             steps.append(("C builds", None, f"skipped ({why}): CI's linux job builds and tests them"))
         else:
             for name, plat, out in (("desktop build", "desktop", "build"),
-                                    ("stock build", "stock", "build-stock")):
+                                    ("stock build", "stock", "build-stock"),
+                                    ("mainline build", "mainline", "build-mainline")):
                 steps.append((name + " (configure)",
                               ["cmake", "-S", "frontend", "-B", out, "-DREDUX_PLATFORM=" + plat,
                                "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_C_FLAGS=-Werror",
@@ -76,7 +77,7 @@ def plan(files, everything):
     return steps
 
 
-C_STEPS = ("desktop build", "stock build", "C tests", "mock-up")
+C_STEPS = ("desktop build", "stock build", "mainline build", "C tests", "mock-up")
 
 
 def run(steps):

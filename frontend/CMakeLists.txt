@@ -7,9 +7,12 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 find_package(SDL2 REQUIRED)
 
 # Platform layer: "desktop" (fake values, default) or "stock" (real sysfs on the RG34XXSP).
-set(REDUX_PLATFORM desktop CACHE STRING "desktop or stock")
+set(REDUX_PLATFORM desktop CACHE STRING "desktop, stock or mainline")
 if(REDUX_PLATFORM STREQUAL "stock")
     set(REDUX_PLATFORM_SRC src/platform_stock.c src/engread.c src/engprofile.c src/buildhist.c src/updater.c src/remap_device.c src/evdev_reader.c)
+elseif(REDUX_PLATFORM STREQUAL "mainline")
+    # ReduxOS (roadmap S4, F7): groundwork, desk build only. Input still comes through SDL here.
+    set(REDUX_PLATFORM_SRC src/platform_mainline.c src/engread.c src/remap_mainline.c)
 else()
     set(REDUX_PLATFORM_SRC src/platform.c)
 endif()
@@ -164,6 +167,9 @@ add_executable(rg34xxsp-redux
 )
 target_include_directories(rg34xxsp-redux PRIVATE src)
 
+if(REDUX_PLATFORM STREQUAL "mainline")
+    target_compile_definitions(rg34xxsp-redux PRIVATE REDUX_PLATFORM_MAINLINE)
+endif()
 if(REDUX_PLATFORM STREQUAL "stock")
     target_compile_definitions(rg34xxsp-redux PRIVATE REDUX_PLATFORM_STOCK)
     target_compile_definitions(redux_term PRIVATE REDUX_PLATFORM_STOCK)
@@ -217,6 +223,10 @@ add_executable(test_btchip tests/test_btchip.c src/btchip.c)
 # Game Room Favorites store against a temp folder: ./test_favorites.
 add_executable(test_favorites tests/test_favorites.c src/favorites.c)
 target_include_directories(test_favorites PRIVATE src)
+# Mainline platform + input map (H700 R21) against a fixture sysfs tree: ./test_platform_mainline.
+add_executable(test_platform_mainline tests/test_platform_mainline.c src/platform_mainline.c src/engread.c
+    src/remap_mainline.c src/remap_device.c)
+target_include_directories(test_platform_mainline PRIVATE src)
 add_executable(test_oskd tests/test_oskd.c src/oskd.c ${REDUX_OSK_BLOB})
 target_include_directories(test_oskd PRIVATE src)
 target_include_directories(test_btchip PRIVATE src)
