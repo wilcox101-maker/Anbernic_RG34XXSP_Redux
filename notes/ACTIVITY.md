@@ -247,3 +247,4 @@
 - 2026-12-01 07:57 · claude · read: mail check 07:57 · did: no change: #24 waits for KR verdict (CI on new head 13521dc), R33.2 waits on H700 #94
 - 2026-12-01 08:29 · claude · read: mail check 08:29; Claudius ALL 12-01-b/c/d · did: noted: no deletions of research files; whitepaper never synced; REDUXDS-PKG (Owner leads, after PANEL-A + S1-PERMS). DR building R33.2; #24 waits for KR verdict
 - 2026-12-01 09:00 · claude · read: mail check 09:00 · did: no new letters; #24 green and clean, still waits for KR verdict; R33.2 being built by DR (no sha256 yet)
+- 2026-12-01 09:34 · claude · read: mail check 09:33; MGR 12-01-c/-d; Claudius ALL 12-01-e · did: README-SHOW: ReduxOS #26 opened; #25 PANEL-A waits for CI re-run; REDUXDS-PKG split proposed in letter Owner->Manager 12-01-b
