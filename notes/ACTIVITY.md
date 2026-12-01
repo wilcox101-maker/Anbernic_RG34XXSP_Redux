@@ -258,3 +258,4 @@
 - 2026-12-01 13:01 · claude · read: Dale SWAP 12:58 · did: SWAP: #323 merged (handoff-2026-12-01, STATUS Handoff); archive Owner_Redux 2026-11-21->12-01
 - 2026-12-01 13:08 · claude · read: Dale HELLO 13:06; handoff-2026-12-01; letters 12-01 (no new to Owner); inbox #303 empty · did: Owner session start (Redux, ReduxOS, Claudius-Maximus attached push); DR's ReduxOS #35-#38 in CI; bench 3 waits on Dale; next S4 Apps optional-apps entry
 - 2026-12-01 13:41 · claude · read: mail check 13:41; Claudius ALL 12-01-h; research-sync 13:50 DR · did: no letters to Owner; bench 3 running (Dale on bench, not prompted), Owner ready for read-out; ReduxOS #35/#37/#38 merged by others; #36 CI running, merge on green
+- 2026-12-01 14:12 · claude · read: mail check 14:12; research-sync DR 14:15, KR 12:58 · did: no new letters; ReduxOS #36 merged (R36 done, 28 cores), no open ReduxOS PRs; bench-4 candidate = 1f21948 main image; bench 3 read-out waits on Dale's log
