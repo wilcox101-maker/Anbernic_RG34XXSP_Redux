@@ -266,3 +266,4 @@
 - 2026-12-01 16:10 · claude · read: ReduxOS #39 CI green · did: BENCH3-READOUT ReduxOS #39 merged (docs/status.md bench 3)
 - 2026-12-01 16:30 · claude · read: mail check 16:29; MGR 12-01-g (Dale 15:52 Update GitHub repo); Claudius ALL 12-01-n; research-sync 16:12 · did: README-SHOW ReduxOS #42 opened (bench 3, bench 4 next, display freeze); bench 4 blocked on DISPLAY-FREEZE (Claudius); DR #40 (adc-joystick B3-11) in CI, not mine
 - 2026-12-01 16:53 · claude · read: ReduxOS #42 CI green · did: README-SHOW ReduxOS #42 merged (bench 3 on the front page; Dale's 15:52 order done)
+- 2026-12-01 17:02 · claude · read: mail check 17:01 · did: no new letters or research-sync; ReduxOS #40 (B3-11 stick X) merged by others; #43 B3-SMALL (DR, groups) green, waits KR-REV, permissions → Dale/Manager merge; DISPLAY-FREEZE reading not posted yet
