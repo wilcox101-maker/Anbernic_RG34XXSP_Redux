@@ -240,3 +240,4 @@
 - 2026-12-01 05:53 · claude · read: MGR letter 12-01-a · did: Owner ack MGR 12-01-a
 - 2026-12-01 05:53 · claude · read: MGR 12-01-a Owner 1 · did: S1-CI: ReduxOS #23 merged (mirror skew); main merged into #20 (4fe3982) and #22 (73c437b), no re-runs
 - 2026-12-01 05:56 · claude · read: MGR 12-01-a Owner 2 · did: H2: #317 merged (Ubuntu 22.04 standard support May 2027); Owner 3 bench-3 card approval waits on DR's R33.2 sha256
+- 2026-12-01 06:21 · claude · read: MGR 12-01-b; Claudius standing order 12-01-a · did: STATUS-B3 #318 merged; S4-PREP #319 opened; ReduxOS #20 merge refused by safety check (boot chain), flagged to Manager by letter; 30-min mail check armed
