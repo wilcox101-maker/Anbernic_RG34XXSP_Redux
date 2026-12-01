@@ -18,7 +18,7 @@ who did what and when is in [ACTIVITY.md](ACTIVITY.md).
 - Inbox: issue #303. Deploy only main's CI build (Releases → dev; title bar `v0.1-dev - <merge sha>`). Device: home ~192.168.1.13, work 172.16.3.178.
 
 ## Waiting on Dale
-- **Bench 3 on the H700 R33.2 card** (R33.1 + R39/R40/R41/R34, panel patch regenerated locally), with the Manager's run sheet: full-boot IOMMU, renderer, firewall, TF2 mount (R39), clock floor (R41). Card approved (Owner 12-01-c); Dale picks the time (~45 min).
+- **Bench 3 on the H700 R33.2 card** (R33.1 + R39/R40/R41/R34; panel patch 0005 as committed in H700), with the Manager's run sheet: full-boot IOMMU, renderer, firewall, TF2 mount (R39), clock floor (R41). Card approved (Owner 12-01-c); Dale picks the time (~45 min).
 - **ReduxOS's own card** stays dark until Dale's **PANEL-A** call (DR's PANEL-PATH options note).
 - **Stock-kernel line:** OSK probe K24-K28 (kit in Claude Files), then Keyboard On; device checks #259, #283/#284, Bluetooth, #149, Favorites (#313).
 - Save the `redux-session` skill proposal (inbox #303). AGENTS.md + CLAUDE.md trim (6.3 KB vs ~6 KB; rule files).
