@@ -13,6 +13,19 @@ typedef enum {
     APP_COUNT
 } app_id_t;
 
+#include "optpkg.h"
+#include "pkgs.h"
+
+/* Most rows the Apps list can have: hand-written apps, installed catalog packages, and (mainline)
+   optional packages from optional-apps.tsv. Ids from APPS_OPT_BASE up are optional packages. */
+#define APPS_OPT_BASE (APP_COUNT + PKGS_MAX)
+#define APPS_MAX_ROWS (APPS_OPT_BASE + OPTPKG_MAX)
+
+/* apps_launch results besides 0 / -1 / -2, for optional packages (mainline only). */
+#define APPS_INSTALL_REQUESTED  1
+#define APPS_INSTALL_BUSY      -3
+#define APPS_INSTALL_DONE      -4
+
 /* Rows in the Apps list (File Manager is on Main only), the app id on a row, and the row of an
    app id (-1 if not listed). Ids from APP_COUNT up are catalog packages (tools/extras.ini `app =`
    and `launch =`) that are installed; apps_rescan() rebuilds the list (call when Apps opens). */
@@ -30,7 +43,8 @@ int apps_launchable(int i);
 void apps_set_root(const char *root);
 
 /* Write /tmp/.next for app i. 0 = ok (main should exit), -1 = not launchable,
-   -2 = the binary is not on this device. */
+   -2 = the binary is not on this device. On an optional-package row (ReduxOS) it asks for the
+   install instead: APPS_INSTALL_REQUESTED, _BUSY (already asked or installing) or _DONE. */
 int apps_launch(int i);
 
 #endif

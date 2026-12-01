@@ -32,4 +32,7 @@ int optpkg_name_ok(const char *name);
 /* Ask the root side to install it. 0 = request written, -1 = bad name or not writable. */
 int optpkg_request_install(const char *name);
 
+/* 1 if an install request for it is waiting (the request file exists), else 0. */
+int optpkg_requested(const char *name);
+
 #endif

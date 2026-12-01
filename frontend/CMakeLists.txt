@@ -12,7 +12,7 @@ if(REDUX_PLATFORM STREQUAL "stock")
     set(REDUX_PLATFORM_SRC src/platform_stock.c src/engread.c src/engprofile.c src/buildhist.c src/updater.c src/remap_device.c src/evdev_reader.c)
 elseif(REDUX_PLATFORM STREQUAL "mainline")
     # ReduxOS (roadmap S4, F7): groundwork, desk build only. Input still comes through SDL here.
-    set(REDUX_PLATFORM_SRC src/platform_mainline.c src/engread.c src/remap_mainline.c src/evdev_mainline.c src/optpkg.c)
+    set(REDUX_PLATFORM_SRC src/platform_mainline.c src/engread.c src/remap_mainline.c src/evdev_mainline.c src/optpkg.c src/optapps.c)
 else()
     set(REDUX_PLATFORM_SRC src/platform.c)
 endif()
@@ -235,6 +235,9 @@ target_compile_definitions(test_evdev_mainline PRIVATE REDUX_PLATFORM_MAINLINE)
 # Optional packages, frontend side (ReduxOS REDUXDS-PKG contract): ./test_optpkg.
 add_executable(test_optpkg tests/test_optpkg.c src/optpkg.c)
 target_include_directories(test_optpkg PRIVATE src)
+# Optional packages as Apps rows (S4): ./test_optapps.
+add_executable(test_optapps tests/test_optapps.c src/optapps.c src/optpkg.c)
+target_include_directories(test_optapps PRIVATE src)
 add_executable(test_oskd tests/test_oskd.c src/oskd.c ${REDUX_OSK_BLOB})
 target_include_directories(test_oskd PRIVATE src)
 target_include_directories(test_btchip PRIVATE src)
