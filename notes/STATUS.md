@@ -24,7 +24,7 @@ who did what and when is in [ACTIVITY.md](ACTIVITY.md).
 - Save the `redux-session` skill proposal (inbox #303). AGENTS.md + CLAUDE.md trim (6.3 KB vs ~6 KB; rule files).
 
 ## Queue (in order; all Claude unless marked)
-0. **ReduxOS 1.0 (top, Q12):** [roadmap](https://github.com/wilcox101-maker/ReduxOS-Allwinner-H700/blob/main/docs/roadmap.md). S1 image in the ReduxOS repo (DR), S2 first light done (bench 2), S3 bring-up, **S4 frontend port**: `platform_mainline.c` + mainline input map started (#315, desk; next: input reader by name, backlight, audio), S5 release candidate.
+0. **ReduxOS 1.0 (top, Q12):** [roadmap](https://github.com/wilcox101-maker/ReduxOS-Allwinner-H700/blob/main/docs/roadmap.md). S1 image in the ReduxOS repo (DR), S2 first light done (bench 2), S3 bring-up, **S4 frontend port** (desk): platform, input, backlight, audio, vsync, settings paths (#315/#319/#321); Apps lists optional packages and requests installs (`claude/s4-optional-apps`; DR owes the root side). Next: the rest of the port. S5 release candidate.
 1. **Global on-screen keyboard (stock line):** on main (Settings > Keyboard, default Off); next K24-K28 probe, then Keyboard On. Decisions: [UI A](2026-11-18-dale-decision-osk-ui.md), [chord/RetroArch](2026-11-18-dale-decision-global-osk-2.md).
 2. **#185 re-check** ([hw-result](2026-11-16-dale-hw-result-185.md)): #202, #203, Favorites (#313) built; short device re-check.
 3. **Built, not yet on device:** UI font/colour settings (#259), Bluetooth at start (#286), Redux Terminal CJK (#283/#284).

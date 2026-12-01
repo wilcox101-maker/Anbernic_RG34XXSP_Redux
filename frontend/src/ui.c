@@ -736,8 +736,17 @@ static void app_start(int app) {
         snprintf(detail, sizeof detail, "App     %s\n\nStarting, please wait...", apps_name(app));
         ui_busy_full("Loading App", detail);
         should_exit = 1;
+    } else if (rc == APPS_INSTALL_REQUESTED) {
+        /* Optional package (ReduxOS): the root side installs it; the row shows progress on rescan. */
+        snprintf(apps_msg, sizeof apps_msg, "Install requested: %.40s", apps_name(app));
+        apps_rescan();
+        dirty = 1;
     } else {
-        snprintf(apps_msg, sizeof apps_msg, rc == -2 ? "Not installed on this device" : "Could not start");
+        snprintf(apps_msg, sizeof apps_msg, "%s",
+                 rc == -2 ? "Not installed on this device"
+                 : rc == APPS_INSTALL_BUSY ? "Already installing, please wait"
+                 : rc == APPS_INSTALL_DONE ? "Already installed"
+                 : "Could not start");
         dirty = 1;
     }
 }
@@ -1684,8 +1693,8 @@ void ui_draw(void) {
         else list_scanned(0, 1);
         break;
     case SCREEN_APPS: {
-        static char text[APP_COUNT][GRID_COLS - 8];
-        const char *rows[APP_COUNT];
+        static char text[APPS_MAX_ROWS][GRID_COLS - 8];   /* every row apps_count() can return */
+        const char *rows[APPS_MAX_ROWS];
         int n = apps_count();
         for (int i = 0; i < n; i++) {
             int id = apps_list_id(i);

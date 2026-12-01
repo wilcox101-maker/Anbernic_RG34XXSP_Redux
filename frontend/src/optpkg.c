@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 
 static char g_tsv[200] = "/var/lib/reduxos/optional-apps.tsv";
 static char g_root[160] = "/run/reduxos";
@@ -80,4 +81,12 @@ int optpkg_request_install(const char *name) {
     FILE *f = fopen(path, "w");
     if (!f) return -1;
     return fclose(f) == 0 ? 0 : -1;
+}
+
+int optpkg_requested(const char *name) {
+    if (!optpkg_name_ok(name)) return 0;
+    char path[260];
+    struct stat st;
+    snprintf(path, sizeof path, "%s/request/install-%s", g_root, name);
+    return stat(path, &st) == 0 && S_ISREG(st.st_mode);
 }
