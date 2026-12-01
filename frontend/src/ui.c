@@ -1,6 +1,7 @@
 /* Screens and navigation. Engineering is one screen with a tab bar.
    B goes back one level via a small stack. Internet is a sub-menu. */
 #include "ui.h"
+#include "statedir.h"
 #include "uistyle.h"
 #include "pkgs.h"
 #include "netsvc.h"
@@ -135,8 +136,8 @@ static char apps_msg[96];
 static char fav_msg[80];   /* ROM list and Favorites: result of the last X */
 
 /* Colour presets (docs/ui-brief.md section 3). Default BIOS cyan. Saved to THEME_PATH. */
-#ifdef REDUX_PLATFORM_STOCK
-#define THEME_PATH "/mnt/data/redux/theme"
+#ifdef REDUX_STATE_DIR
+#define THEME_PATH REDUX_STATE_DIR "/theme"
 #else
 #define THEME_PATH "/tmp/redux.theme"
 #endif
@@ -178,8 +179,8 @@ static void theme_apply(int i) {
 }
 
 static void theme_save(void) {
-#ifdef REDUX_PLATFORM_STOCK
-    if (mkdir("/mnt/data/redux", 0755) != 0 && errno != EEXIST) return;
+#ifdef REDUX_STATE_DIR
+    if (mkdir(REDUX_STATE_DIR, 0755) != 0 && errno != EEXIST) return;
 #endif
     FILE *f = fopen(THEME_PATH, "w");
     if (!f) return;

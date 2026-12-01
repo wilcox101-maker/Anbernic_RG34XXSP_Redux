@@ -9,6 +9,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include "font.h"
+#include "statedir.h"
 
 static const uint8_t font_8x16[256][16] = {
     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* 0x00 */
@@ -269,8 +270,8 @@ static const uint8_t font_8x16[256][16] = {
     { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, /* 0xFF */
 };
 
-#ifdef REDUX_PLATFORM_STOCK
-#define FONT_PATH "/mnt/data/redux/font"
+#ifdef REDUX_STATE_DIR
+#define FONT_PATH REDUX_STATE_DIR "/font"
 #else
 #define FONT_PATH "/tmp/redux.font"
 #endif
@@ -308,8 +309,8 @@ void font_set_path(const char *path) { g_path = path; }
 static const char *path(void) { return g_path ? g_path : FONT_PATH; }
 
 static void save(void) {
-#ifdef REDUX_PLATFORM_STOCK
-    if (mkdir("/mnt/data/redux", 0755) != 0 && errno != EEXIST) return;
+#ifdef REDUX_STATE_DIR
+    if (mkdir(REDUX_STATE_DIR, 0755) != 0 && errno != EEXIST) return;
 #endif
     FILE *f = fopen(path(), "w");
     if (!f) return;

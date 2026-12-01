@@ -1,11 +1,12 @@
 #define _POSIX_C_SOURCE 200809L
 #include "screentimeout.h"
+#include "statedir.h"
 #include <errno.h>
 #include <stdio.h>
 #include <sys/stat.h>
 
-#ifdef REDUX_PLATFORM_STOCK
-#define TIMEOUT_PATH "/mnt/data/redux/screen_timeout"
+#ifdef REDUX_STATE_DIR
+#define TIMEOUT_PATH REDUX_STATE_DIR "/screen_timeout"
 #else
 #define TIMEOUT_PATH "/tmp/redux.screen_timeout"
 #endif
@@ -27,8 +28,8 @@ static int index_of(int minutes) {
 }
 
 static void save(void) {
-#ifdef REDUX_PLATFORM_STOCK
-    if (mkdir("/mnt/data/redux", 0755) != 0 && errno != EEXIST) return;
+#ifdef REDUX_STATE_DIR
+    if (mkdir(REDUX_STATE_DIR, 0755) != 0 && errno != EEXIST) return;
 #endif
     FILE *f = fopen(path(), "w");
     if (!f) return;

@@ -1,13 +1,14 @@
 #define _POSIX_C_SOURCE 200809L
 #include "uistyle.h"
+#include "statedir.h"
 #include "grid.h"
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
 
-#ifdef REDUX_PLATFORM_STOCK
-#define UISTYLE_PATH "/mnt/data/redux/uistyle"
+#ifdef REDUX_STATE_DIR
+#define UISTYLE_PATH REDUX_STATE_DIR "/uistyle"
 #else
 #define UISTYLE_PATH "/tmp/redux.uistyle"
 #endif
@@ -44,8 +45,8 @@ static int hidden(int item, int v) {
 }
 
 static void save(void) {
-#ifdef REDUX_PLATFORM_STOCK
-    if (mkdir("/mnt/data/redux", 0755) != 0 && errno != EEXIST) return;
+#ifdef REDUX_STATE_DIR
+    if (mkdir(REDUX_STATE_DIR, 0755) != 0 && errno != EEXIST) return;
 #endif
     char tmp[512];
     snprintf(tmp, sizeof tmp, "%s.new", path());
