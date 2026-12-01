@@ -253,3 +253,4 @@
 - 2026-12-01 11:15 · claude · read: mail check 11:12; Claudius ALL 12-01-f item 4 · did: REDUXDS-PKG: ReduxOS #31 generic contract doc, Redux #320 frontend optpkg module (no ReduxDS code); bench 3 ready, waits on Dale
 - 2026-12-01 11:46 · claude · read: mail check 11:46 · did: no new letters; Redux #320 and ReduxOS #31 merged (REDUXDS-PKG frontend + contract); bench 3 waits on Dale; next S4 statedir for remaining settings
 - 2026-12-01 11:51 · claude · read: #321 CI green · did: S4-PREP #321 merged: font, screen timeout, UI style, theme via statedir.h (stock paths unchanged)
+- 2026-12-01 12:21 · claude · read: mail check 12:18; MGR 12-01-e · did: ReduxOS #32 merged; #29 refused by safety check (permissions), to Dale/Manager; REDUXDS-PKG aligned: Redux #322, ReduxOS #34; letter 12-01-d
