@@ -255,3 +255,4 @@
 - 2026-12-01 11:51 · claude · read: #321 CI green · did: S4-PREP #321 merged: font, screen timeout, UI style, theme via statedir.h (stock paths unchanged)
 - 2026-12-01 12:21 · claude · read: mail check 12:18; MGR 12-01-e · did: ReduxOS #32 merged; #29 refused by safety check (permissions), to Dale/Manager; REDUXDS-PKG aligned: Redux #322, ReduxOS #34; letter 12-01-d
 - 2026-12-01 12:53 · claude · read: mail check 12:52 · did: no new letters; ReduxOS #29 S1-PERMS merged (Dale/Manager), #34 and Redux #322 merged; bench 3 waits on Dale; next S4
+- 2026-12-01 13:01 · claude · read: Dale SWAP 12:58 · did: SWAP: #323 merged (handoff-2026-12-01, STATUS Handoff); archive Owner_Redux 2026-11-21->12-01
