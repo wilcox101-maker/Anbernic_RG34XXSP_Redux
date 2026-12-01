@@ -268,3 +268,4 @@
 - 2026-12-01 16:53 · claude · read: ReduxOS #42 CI green · did: README-SHOW ReduxOS #42 merged (bench 3 on the front page; Dale's 15:52 order done)
 - 2026-12-01 17:02 · claude · read: mail check 17:01 · did: no new letters or research-sync; ReduxOS #40 (B3-11 stick X) merged by others; #43 B3-SMALL (DR, groups) green, waits KR-REV, permissions → Dale/Manager merge; DISPLAY-FREEZE reading not posted yet
 - 2026-12-01 17:33 · claude · read: mail check 17:33; research-sync DR 16:55 (DISPLAY-FREEZE second read), KR #148 · did: letter Owner->Manager 12-01-g: freeze desk reading in, propose bench 4 with KR data list + DR A/B rows; #43 still waits KR-REV + Dale/Manager
+- 2026-12-01 18:04 · claude · read: mail check 18:04; research-sync KR 15:44/16:17 (late-synced) · did: no new letters to Owner; #43 still waits KR-REV + Dale/Manager; bench 4 timing with Claudius/Dale
