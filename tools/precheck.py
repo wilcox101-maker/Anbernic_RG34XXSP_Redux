@@ -4,6 +4,9 @@
     python tools/precheck.py            # checks for files changed against origin/main
     python tools/precheck.py --all      # every check, as CI runs them
     python tools/precheck.py --list     # say what would run, run nothing
+    python tools/precheck.py --verbose  # also print every test's full output
+
+Output is a summary: one line per step and, for a failure, only the lines that say what failed.
 
 It mirrors .github/workflows/ci.yml and notes-lint.yml:
   always            tools/check_rules.py, tools/check_notes.py
@@ -77,9 +80,19 @@ def plan(files, everything):
 
 
 C_STEPS = ("desktop build", "stock build", "C tests", "mock-up")
+EXCERPT_LINES = 20
+_MARKS = ("FAIL", "error", "Error", "ERROR", "Traceback", "runtime error", "Assertion")
 
 
-def run(steps):
+def excerpt(text, limit=EXCERPT_LINES):
+    """The lines of a failure that say what went wrong; the last lines when none do."""
+    lines = text.strip().splitlines()
+    hits = [ln for ln in lines if any(m in ln for m in _MARKS)]
+    picked = hits[:limit] if hits else lines[-limit:]
+    return "\n".join("      " + ln for ln in picked)
+
+
+def run(steps, verbose=False):
     failed = []
     for name, cmd, cwd in steps:
         if failed and name.startswith(C_STEPS) and any(f.startswith(C_STEPS) for f in failed):
@@ -91,16 +104,29 @@ def run(steps):
         if cmd == "C_TESTS":
             tests = sorted(t for t in glob.glob(os.path.join(ROOT, "build", "test_*"))
                            if os.access(t, os.X_OK) and not t.endswith((".c", ".o")))
-            ok = all(subprocess.run([t], cwd=ROOT).returncode == 0 for t in tests)
-            print(f"{'ok' if ok else 'FAIL'}  {name}: {len(tests)} test programs")
-            if not ok:
+            bad = []
+            for t in tests:
+                r = subprocess.run([t], cwd=ROOT, capture_output=True, text=True)
+                if verbose:
+                    print(r.stdout + r.stderr, end="")
+                if r.returncode != 0:
+                    bad.append((os.path.basename(t), r.stdout + r.stderr))
+            print(f"{'FAIL' if bad else 'ok'}  {name}: {len(tests)} test programs"
+                  + (f", {len(bad)} failed" if bad else ""))
+            for tname, out in bad:
+                print(f"    {tname}:")
+                print(excerpt(out))
+            if bad:
                 failed.append(name)
             continue
         r = subprocess.run(cmd, cwd=os.path.join(ROOT, cwd), capture_output=True, text=True)
         tail = (r.stdout + r.stderr).strip().splitlines()[-1:] or [""]
         print(f"{'ok' if r.returncode == 0 else 'FAIL'}  {name}: {tail[0]}")
+        if verbose:
+            print(r.stdout + r.stderr, end="")
         if r.returncode != 0:
-            print((r.stdout + r.stderr)[-3000:])
+            if not verbose:
+                print(excerpt(r.stdout + r.stderr))
             failed.append(name)
     return failed
 
@@ -109,6 +135,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--all", action="store_true", help="run every check, not only those for changed files")
     ap.add_argument("--list", action="store_true", help="show the plan, run nothing")
+    ap.add_argument("--verbose", action="store_true", help="print every step's full output")
     a = ap.parse_args(argv)
     files = changed_files()
     steps = plan(files, a.all)
@@ -117,7 +144,7 @@ def main(argv=None):
         for name, cmd, cwd in steps:
             print(f"  {name}")
         return 0
-    failed = run(steps)
+    failed = run(steps, a.verbose)
     print(f"precheck: {'all passed' if not failed else 'FAILED: ' + ', '.join(failed)}")
     return 1 if failed else 0
 

@@ -120,6 +120,52 @@ jobs:
       - name: Mock-up exit test (F1)
         run: python3 frontend/tests/check_mockups.py ./build/rg34xxsp-redux
 
+  linux-asan:
+    # Every C test again under AddressSanitizer + UBSan (Debug): catches out-of-bounds, use-after-free,
+    # leaks and undefined behaviour the Release run can pass by luck (e.g. the #216 ROM-table overflow).
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Install SDL2
+        timeout-minutes: 8
+        run: |
+          sudo rm -f /etc/resolv.conf
+          printf "nameserver 1.1.1.1\nnameserver 8.8.8.8\n" | sudo tee /etc/resolv.conf >/dev/null
+          A="-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30"
+          for i in 1 2 3; do
+            sudo apt-get update -qq $A -o APT::Update::Error-Mode=any && break
+            sleep 15
+          done
+          for i in 1 2 3; do
+            sudo timeout 150 apt-get install -y $A --no-install-recommends cmake libsdl2-dev && break
+            echo "apt-get install attempt $i failed; retrying"
+            sleep 10
+          done
+          command -v cmake && dpkg -s libsdl2-dev >/dev/null
+      - name: Build desktop with ASan + UBSan
+        run: |
+          SAN="-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined"
+          cmake -S frontend -B build-asan -DREDUX_PLATFORM=desktop -DCMAKE_BUILD_TYPE=Debug \
+            -DCMAKE_C_FLAGS="$SAN" -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined" \
+            -DCMAKE_SHARED_LINKER_FLAGS="-fsanitize=address,undefined" -DREDUX_BUILD=asan
+          cmake --build build-asan
+      - name: Every C test under the sanitizers
+        env:
+          # verify_asan_link_order=0: test_vsync LD_PRELOADs the vsync library on purpose.
+          ASAN_OPTIONS: detect_leaks=1:verify_asan_link_order=0
+          UBSAN_OPTIONS: print_stacktrace=1
+        run: |
+          cd build-asan
+          fail=0; n=0
+          for t in test_*; do
+            [ -f "$t" ] && [ -x "$t" ] || continue
+            n=$((n + 1))
+            if ./"$t" > "$t.log" 2>&1; then echo "ok    $t"; else echo "FAIL  $t"; tail -40 "$t.log"; fail=1; fi
+          done
+          echo "$n test programs under ASan/UBSan"
+          exit $fail
+
   windows-tools:
     # Host tools must run on Windows with the Python standard library alone.
     runs-on: windows-latest

@@ -49,7 +49,11 @@ jobs:
                   t = b.group(2).strip()
                   if not t or t.startswith("<!--"):
                       continue
-                  if re.fullmatch(r"(none|nothing|n/?a)\.?", t, re.I):
+                  # "none", "none (docs only)", "n/a: notes", "Nothing to verify: docs only" add no box.
+                  # A real item may start with "Nothing" ("Nothing happens over ..."), so only "Nothing
+                  # to verify/test/check" counts.
+                  if re.match(r"(none|n/?a)\b\s*([.:(\u2014-].*)?$", t, re.I) or \
+                     re.match(r"nothing( else)? to (verify|test|check)\b", t, re.I):
                       continue
                   items.append(t)
           with open("items.txt", "w") as f:

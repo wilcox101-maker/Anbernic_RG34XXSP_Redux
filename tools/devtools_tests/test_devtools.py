@@ -133,5 +133,23 @@ class PrecheckPlan(unittest.TestCase):
             self.assertIn(what + " tests", n)
 
 
+class PrecheckExcerpt(unittest.TestCase):
+    def test_picks_the_failure_lines(self):
+        text = "\n".join(["ok   a"] * 200 + ["FAIL the game is starred", "ok   b", "1 failed"])
+        out = precheck.excerpt(text)
+        self.assertIn("FAIL the game is starred", out)
+        self.assertNotIn("ok   a", out)
+
+    def test_falls_back_to_the_last_lines(self):
+        text = "\n".join(f"line {i}" for i in range(100))
+        out = precheck.excerpt(text).splitlines()
+        self.assertEqual(len(out), precheck.EXCERPT_LINES)
+        self.assertTrue(out[-1].endswith("line 99"))
+
+    def test_caps_many_hits(self):
+        text = "\n".join(f"FAIL {i}" for i in range(500))
+        self.assertEqual(len(precheck.excerpt(text).splitlines()), precheck.EXCERPT_LINES)
+
+
 if __name__ == "__main__":
     unittest.main()
