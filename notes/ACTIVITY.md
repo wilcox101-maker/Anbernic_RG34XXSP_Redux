@@ -238,3 +238,4 @@
 - 2026-11-30 22:57 · claude · read: Manager letter 11-30-a (desk work) item 3 · did: #315 merged: ReduxOS S4 groundwork platform_mainline.c + mainline input map (R21), desk build in CI
 - 2026-11-30 22:57 · claude · read: Manager letter 11-30-a (desk work) item 4 · did: ReduxOS #21 opened: StockOS MOD v4.1.0 better-wheel review, nothing reusable (no licence, stock-based); #316 merged: STATUS 8.1->5.0 KB
 - 2026-12-01 05:53 · claude · read: MGR letter 12-01-a · did: Owner ack MGR 12-01-a
+- 2026-12-01 05:53 · claude · read: MGR 12-01-a Owner 1 · did: S1-CI: ReduxOS #23 merged (mirror skew); main merged into #20 (4fe3982) and #22 (73c437b), no re-runs
