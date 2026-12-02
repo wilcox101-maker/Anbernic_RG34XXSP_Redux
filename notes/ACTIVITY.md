@@ -283,3 +283,4 @@
 - 2026-12-02 00:49 · claude · read: HELLO 00:24; handoff 12-01-2; #303 nothing new; research-sync DR 22:30 (f7cb3ba re-hash) · did: bench-4 card switched to f7cb3ba: ReduxOS #47 merged 5f6118d (hashes, L4/L5, SSH user redux); letter Owner->ALL 12-02-a
 - 2026-12-02 01:21 · claude · read: mail check 01:21 · did: nothing new (letters 12-02 only own 12-02-a; research-sync last DR 22:30; #303 empty); bench 4 card f7cb3ba ready for Dale
 - 2026-12-02 01:53 · claude · read: mail check 01:54 · did: nothing new; bench 4 card f7cb3ba ready
+- 2026-12-02 02:25 · claude · read: mail check 02:26 · did: nothing new; bench 4 card f7cb3ba ready
