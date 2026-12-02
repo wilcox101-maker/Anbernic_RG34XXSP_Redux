@@ -270,3 +270,4 @@
 - 2026-12-01 17:33 · claude · read: mail check 17:33; research-sync DR 16:55 (DISPLAY-FREEZE second read), KR #148 · did: letter Owner->Manager 12-01-g: freeze desk reading in, propose bench 4 with KR data list + DR A/B rows; #43 still waits KR-REV + Dale/Manager
 - 2026-12-01 18:04 · claude · read: mail check 18:04; research-sync KR 15:44/16:17 (late-synced) · did: no new letters to Owner; #43 still waits KR-REV + Dale/Manager; bench 4 timing with Claudius/Dale
 - 2026-12-01 18:37 · claude · read: mail check 18:36; Claudius ALL 12-01-o (bench 4 on 12-02) · did: BENCH4 run sheet ReduxOS #44 opened (CI); letter Owner->ALL 12-01-a; #43 still waits KR-REV
+- 2026-12-01 19:03 · claude · read: ReduxOS #44 CI green · did: BENCH4 run sheet ReduxOS #44 merged (docs/bench4-runsheet.md)
