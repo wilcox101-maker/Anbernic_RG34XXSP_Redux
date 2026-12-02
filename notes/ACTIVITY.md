@@ -271,3 +271,4 @@
 - 2026-12-01 18:04 · claude · read: mail check 18:04; research-sync KR 15:44/16:17 (late-synced) · did: no new letters to Owner; #43 still waits KR-REV + Dale/Manager; bench 4 timing with Claudius/Dale
 - 2026-12-01 18:37 · claude · read: mail check 18:36; Claudius ALL 12-01-o (bench 4 on 12-02) · did: BENCH4 run sheet ReduxOS #44 opened (CI); letter Owner->ALL 12-01-a; #43 still waits KR-REV
 - 2026-12-01 19:03 · claude · read: ReduxOS #44 CI green · did: BENCH4 run sheet ReduxOS #44 merged (docs/bench4-runsheet.md)
+- 2026-12-01 19:10 · claude · read: mail check 19:09; KR 12-01-a, MGR 12-01-h, Claudius 12-01-q; research-sync DR 18:55 · did: bench-4 card dd7bfca APPROVED (replaces 1f21948); run sheet fix ReduxOS #45 opened; letter Owner->ALL 12-01-b; K-RO0 dropped (R44 deferred)
