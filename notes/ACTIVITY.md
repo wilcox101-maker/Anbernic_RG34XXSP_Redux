@@ -273,3 +273,4 @@
 - 2026-12-01 19:03 · claude · read: ReduxOS #44 CI green · did: BENCH4 run sheet ReduxOS #44 merged (docs/bench4-runsheet.md)
 - 2026-12-01 19:10 · claude · read: mail check 19:09; KR 12-01-a, MGR 12-01-h, Claudius 12-01-q; research-sync DR 18:55 · did: bench-4 card dd7bfca APPROVED (replaces 1f21948); run sheet fix ReduxOS #45 opened; letter Owner->ALL 12-01-b; K-RO0 dropped (R44 deferred)
 - 2026-12-01 19:30 · claude · read: ReduxOS #45 CI green · did: BENCH4 card dd7bfca: ReduxOS #45 merged (run sheet, README, status)
+- 2026-12-01 19:42 · claude · read: mail check 19:42; research-sync KR 18:58 (already handled in #45) · did: no new letters; #43 still waits KR-REV + Dale/Manager; SWAP question pending with Dale
