@@ -279,3 +279,4 @@
 - 2026-12-01 21:18 · claude · read: mail check 21:18 · did: nothing new; #43 waits KR-REV; SWAP question pending
 - 2026-12-01 21:50 · claude · read: mail check 21:50; research-sync KR 21:35, DR 21:50 · did: ReduxOS #43 merged by others after KR-REV; bench-4 card f7cb3ba approved conditionally (green + DR re-hash, else dd7bfca), letter Owner->ALL 12-01-c
 - 2026-12-01 22:21 · claude · read: mail check 22:22; MGR 12-01-i · did: f7cb3ba image run green; waiting DR re-hash before switching run sheet (Manager agrees, Owner letter 12-01-c); SWAP question pending
+- 2026-12-01 22:48 · claude · read: Dale SWAP 22:45 · did: SWAP: #325 merged (handoff-2026-12-01-2, STATUS Handoff); archive Owner_Redux 2026-12-01->12-01; mail checks stop with this chat
