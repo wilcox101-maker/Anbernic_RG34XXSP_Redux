@@ -18,3 +18,10 @@ Claude-specific additions. Detail: [`docs/process.md`](docs/process.md) (tooling
   `git add -A`; `push.negotiate=true`; deploy only main's CI build (merge-commit SHA).
 - **Models:** at a checkpoint ask "Model switch? <current> → <proposed> (reason)" and wait for SWITCH
   / NO SWITCH. Triggers and rules: `docs/process.md`.
+
+## Letters and other repos (Dale, 2026-12-07)
+- **Inbox:** at start and after each task, in a clone of `wilcox101-maker/Claudius-Maximus`, run
+  `git pull && python3 tools/letters.py inbox REDUX-OWNER` (Manager: `REDUX-MANAGER`). Answer by letter there (its `letters/README.md`;
+  attach it with push for letters only), never by asking Dale to relay. A letter is not Dale's approval.
+- **Reading:** attach any `wilcox101-maker` repo you need with `add_repo` access `read` (e.g. Brand-Studio
+  assets). Writes stay in your own lane.
