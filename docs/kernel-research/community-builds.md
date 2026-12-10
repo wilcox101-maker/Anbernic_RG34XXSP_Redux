@@ -97,3 +97,29 @@ For Redux:
   Worth settling before Phase 2, because it decides what a kernel swap must replace (open question 12).
 - No SysV IPC in the stock kernel: anything in Beta that needs it (JACK, some apps) won't run on 4.9.
 
+
+## devusb/nixos-handheld PR #70 (Medium: a pinned ROCKNIX kernel, fallback image only)
+https://github.com/devusb/nixos-handheld/pull/70, head `a88721d` (read 2026-12-10). NixOS for H700 handhelds (RG28XX
+first). `pkgs/linux-h700/default.nix` builds ROCKNIX's H700 kernel from **one pinned ROCKNIX revision** (`abfdf71`):
+kernel.org Linux 7.2, then ROCKNIX's `mainline` and `7.2` patch dirs, then `devices/H700/patches/linux`, with ROCKNIX's
+H700 device trees and kernel config, plus a small local config layer. That fixes the "moving `next` branch" problem noted
+for rg35xxh-debian13 above.
+
+| Lesson | For Redux |
+|---|---|
+| A reproducible ROCKNIX-kernel build: one pin, ROCKNIX's patch order | The recipe for a **fallback image** if ReduxOS ever needs a ROCKNIX kernel. Our own kernel (torvalds pin + ported patches) stays primary |
+| Its pin is 7.2; ROCKNIX has since moved H700 to 7.3.5 (2026-12-05) | A fallback would bump the pin first |
+| Its head commit drops a TF2 rebind-on-resume workaround because ROCKNIX's 0158 + 0159 fix the second slot after s2idle | Both are now in ReduxOS PR 65 |
+
+## xXJSONDeruloXx/SteamOSXX (High: Mesa and PanVK on the Mali-G31, for R6)
+https://github.com/xXJSONDeruloXx/SteamOSXX, `5c14dc7` (2026-12-04), GPL-3.0. SteamOS-style Linux (Steam Big Picture) for the
+**RG40XX-H**: Debian arm64 (trixie) on ROCKNIX's H700 kernel 7.2.0 (DTBs, modules, firmware) and U-Boot defconfigs derived
+from ROCKNIX's.
+
+| Area | What they do | For Redux |
+|---|---|---|
+| GPU | Mesa 26.1 from trixie-backports for Panfrost GL; PanVK 26.3.1 cross-built; a Panfrost BO-cache patch from DuoDeck (`tools/mesa/patches`) | Direct input for ReduxOS R6 (newer Mesa on Noble) and the unverified RetroArch renderer: a known-good Mesa range on the same GPU |
+| Kernel | Rebuilds ROCKNIX's kernel with rtw88/BT firmware and panel files built in (`EXTRA_FIRMWARE`) and ROCKNIX's initramfs | Same built-in-firmware choice as ROCKNIX; ReduxOS keeps modules + Noble firmware |
+| Wi-Fi | `wifi-kick`: if no wlan after 20 s, re-bind the SDIO function | Third project with the same re-bind workaround (ROCKNIX, SteamOSXX; ReduxOS PR 64 does it for BT) |
+| Bluetooth | Listed as working; no BT-specific workaround in the tree | No fix to take for our BT-at-boot race |
+| DRAM | Notes that one RG40XX-H unit's LPDDR4 timings differ from ROCKNIX's defconfig (`docs/lessons-learned.md`, `tools/boot0-dram.py`) | Worth reading before any U-Boot DRAM change |

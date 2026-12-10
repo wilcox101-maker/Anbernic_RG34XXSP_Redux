@@ -1,5 +1,28 @@
 # ROCKNIX H700 build, read in detail
 
+> **Re-sync 2026-12-10** (ROCKNIX/distribution `b7ef96e`, sparse clone; the 13 November snapshot below is kept as written):
+> - **Kernel is now Linux 7.3.5** (`projects/ROCKNIX/packages/linux/package.mk`, `H700|SM6115|…` case; commit `72e1376`,
+>   Philippe Simons, 2026-12-05), patch dirs `7.3 mainline H700 default rocknix-joypad`. 0003 (`sun8i_tcon_top`) dropped as
+>   upstream (`62bac3202042`); 0161 and 0163 refreshed for 7.3.
+> - **0002 is now one file, `0002-rg35xx-enable-HDMI-LCD.patch`** (2318 lines, still the 21-patch DE33/HDMI series from
+>   Jernej Skrabec and others, 2025-10-02). Other numbers unchanged.
+> - **New:** 0164 H616 CPU PLL notifier before mux (Ilya Titov), 0165 gate the PLLs with their output-enable bit and 0166 GPU
+>   PLL notifier before mux (Arun Iyengar), commit `1d82b11`, 2026-12-05.
+> - **0158** (Jacob Cook) masks DATA0 during clock updates on the H616 "eMMC" controller, which drives TF2 on our board
+>   (the `update clk timeout` seen at ReduxOS bench 5). With 0159 it keeps TF2 alive across suspend.
+> - **Bluetooth:** no Bluetooth fix in ROCKNIX's tree. It builds rtw88 and the BT/Wi-Fi firmware into the kernel (`EXTRA_FIRMWARE`) and
+>   re-binds Wi-Fi if it failed to probe (`packages/hardware/quirks/platforms/H700/040-wifi_probe_retry`).
+> - **Ported into ReduxOS with credit** (desk only): ReduxOS PR 64 (BT re-bind at boot, ROCKNIX's quirk pattern) and PR 65
+>   (0151, 0157, 0158, 0160, 0164-0166 as patches, 0159 as DT; credits in ReduxOS `kernel/CREDITS.md`). Still to port, on our display
+>   layer: 0002's HDMI part, 0161-0163, 0204. Not taken: 0152 (OTG DT: the RG34XX-SP vendor DT has no USB ID pin; role comes
+>   from the AXP717).
+> - **Suspend:** `h700-suspend-stub` pinned at `712653d` (GPL-2.0-or-later). Its TF-A side is ROCKNIX's
+>   `packages/tools/atf/patches/H700/001-allwinner-h616-psci-system-suspend.patch` (Kailash R S, from kailashrs'
+>   H700_rocknix_enhancement). Its new files carry `SPDX-License-Identifier: BSD-3-Clause`, and that repo's `LICENSE.md`
+>   (`363b292`) says the TF-A parts keep their per-file notices. So it is **BSD-3-Clause**, the same as TF-A, and can be carried
+>   with its notices kept. The only loose end is the copyright line, which names "ARM Limited and Contributors" (template
+>   boilerplate). A courtesy question to the author is drafted; it doesn't block porting.
+
 Source: ROCKNIX/distribution main at `4fc79d7` (2026-11-13), read-only sparse clone of
 `projects/ROCKNIX/devices/H700`, `projects/ROCKNIX/packages/linux` and `packages/linux`.
 ROCKNIX is GPL; nothing is copied into this repo, only described.
