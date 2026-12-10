@@ -18,8 +18,10 @@
 >   from the AXP717).
 > - **Suspend:** `h700-suspend-stub` pinned at `712653d` (GPL-2.0-or-later). Its TF-A side is ROCKNIX's
 >   `packages/tools/atf/patches/H700/001-allwinner-h616-psci-system-suspend.patch` (Kailash R S, from kailashrs'
->   H700_rocknix_enhancement). Its new files say BSD-3-Clause, with a copied "ARM Limited and Contributors" copyright line,
->   so the author is being asked to confirm the licence and the copyright holder before ReduxOS carries it.
+>   H700_rocknix_enhancement). Its new files carry `SPDX-License-Identifier: BSD-3-Clause`, and that repo's `LICENSE.md`
+>   (`363b292`) says the TF-A parts keep their per-file notices. So it is **BSD-3-Clause**, the same as TF-A, and can be carried
+>   with its notices kept. The only loose end is the copyright line, which names "ARM Limited and Contributors" (template
+>   boilerplate). A courtesy question to the author is drafted; it doesn't block porting.
 
 Source: ROCKNIX/distribution main at `4fc79d7` (2026-11-13), read-only sparse clone of
 `projects/ROCKNIX/devices/H700`, `projects/ROCKNIX/packages/linux` and `packages/linux`.
