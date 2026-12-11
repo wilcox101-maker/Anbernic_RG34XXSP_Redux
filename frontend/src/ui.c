@@ -35,12 +35,23 @@
 #define HOLD_WAIT_MS     50     /* smooth progress bar while A is held */
 #define BACK_MAX 8              /* back stack depth; deeper than any menu we have */
 
+/* Main menu = the Setup Utility (Dale 2026-12-11, ReduxOS assets/brand/ui/menu-main.png): two columns
+   of six, the left column first. Restart and Power Off open their hold-to-confirm screens. */
 static const char *main_items[] = {
-    "Game Room", "Music", "Video", "Documents", "File Manager", "Apps",
-    "Internet", "Network", "Settings", "Engineering Mode"
+    "Game Room", "App Center", "Music", "Video", "Documents", "File Manager",
+    "Internet", "Network", "Settings", "Engineering Mode", "Restart", "Power Off"
 };
-enum { MAIN_GAME_ROOM = 0, MAIN_MUSIC = 1, MAIN_VIDEO = 2, MAIN_DOCUMENTS = 3, MAIN_FILES = 4,
-       MAIN_APPS = 5, MAIN_INTERNET = 6, MAIN_NETWORK = 7, MAIN_SETTINGS = 8, MAIN_ENGINEERING = 9 };
+enum { MAIN_GAME_ROOM = 0, MAIN_APPS = 1, MAIN_MUSIC = 2, MAIN_VIDEO = 3, MAIN_DOCUMENTS = 4,
+       MAIN_FILES = 5, MAIN_INTERNET = 6, MAIN_NETWORK = 7, MAIN_SETTINGS = 8, MAIN_ENGINEERING = 9,
+       MAIN_RESTART = 10, MAIN_POWEROFF = 11, MAIN_LEFT_ROWS = 6 };
+/* The note line under the legend, one per main item. */
+static const char *main_notes[] = {
+    "Browse and launch games from TF1 and TF2...", "Stock apps, ports and Redux tools...",
+    "Play music from the cards...", "Play videos from the cards...", "Read documents and ebooks...",
+    "Browse files on both cards...", "Web, downloads and online tools...", "Wi-Fi networks and connection...",
+    "Audio, power, system, UI and services...", "Live CPU, battery and thermal read-outs (hold A)...",
+    "Restart the device (hold A)...", "Power the device off (hold A)...",
+};
 
 /* ROM names come from romscan (read-only). The desktop fixture recreates the
    five F0 names so this screen still matches the mock-up. */
@@ -135,7 +146,7 @@ static char stock_msg[80];
 static char apps_msg[96];
 static char fav_msg[80];   /* ROM list and Favorites: result of the last X */
 
-/* Colour presets (docs/ui-brief.md section 3). Default BIOS cyan. Saved to THEME_PATH. */
+/* Colour presets (docs/ui-brief.md section 3). Default VGA Red (THEME_DEFAULT). Saved to THEME_PATH. */
 #ifdef REDUX_STATE_DIR
 #define THEME_PATH REDUX_STATE_DIR "/theme"
 #else
@@ -160,22 +171,51 @@ static const theme_preset_t presets[] = {
 };
 #define N_PRESETS ((int)(sizeof(presets) / sizeof(presets[0])))
 static int theme_index;
+#define THEME_DEFAULT 7   /* VGA Red: the Setup Utility's selection bar (Dale 2026-12-11) */
 
 /* Settings > UI page (Dale 2026-11-17, plan A; Display folded in, Dale A 11:44).
    Rows 4-9 are uistyle items. */
 enum { UI_ROW_BRIGHT = 0, UI_ROW_TIMEOUT = 1, UI_ROW_FONT = 2, UI_ROW_ACCENT = 3,
-       UI_ROW_STYLE0 = 4, UI_ROW_STYLE9 = 9, UI_ROW_RESET = 10, UI_ROWS = 11 };
+       UI_ROW_STYLE0 = 4, UI_ROW_STYLE9 = 9, UI_ROW_RESET = 10, UI_ROW_SCHEME = 11, UI_ROWS = 12 };
 static const int ui_row_item[UI_ROWS] = { -1, -1, -1, -1, UIS_TEXT, UIS_HFTEXT, UIS_WINCOLOR,
-                                          UIS_HEADER, UIS_FOOTER, UIS_WINDOW, -1 };
+                                          UIS_HEADER, UIS_FOOTER, UIS_WINDOW, -1, -1 };
 static const char *const ui_row_label[UI_ROWS] = {
     "Brightness", "Screen Timeout", "Font", "Accent Color", "Menu Text", "Header/Footer Text",
-    "Window Color", "Header Size", "Footer Size", "Window Size", "Reset Fonts" };
+    "Window Color", "Header Size", "Footer Size", "Window Size", "Reset Fonts", "Color Scheme" };
+
+/* Colour schemes, as in the Windows 3.1 Colors panel (Dale 2026-12-11): one pick sets the menu text,
+   the frame/title, the window and the selection bar. Custom = the rows above (Accent Color, Menu Text,
+   Header/Footer Text, Window Color); changing one of those rows switches to Custom. Saved as the second
+   number in THEME_PATH; a theme file from before schemes (one number) means Custom, so a saved look stays. */
+typedef struct { const char *name; uint8_t text[3], hf[3], win[3], bar[3]; } scheme_t;
+static const scheme_t schemes[] = {
+    { "Setup Blue", { 255, 255,  85 }, { 255, 255, 255 }, {   0,   0, 170 }, { 170,   0,   0 } },
+    { "Amber",      { 255, 176,   0 }, { 255, 176,   0 }, {  20,  10,   0 }, { 255, 176,   0 } },
+    { "Bronze",     { 235, 235, 235 }, { 205, 127,  50 }, {  10,  11,  12 }, { 255, 119,  51 } },
+    { "Green",      {  85, 255,  85 }, {   0, 170,   0 }, {   0,   0,   0 }, {   0, 170,   0 } },
+    { "Classic",    { 255, 255, 255 }, { 255, 255, 255 }, {   0,   0,   0 }, {   0, 255, 255 } },
+    { "Custom",     { 0 }, { 0 }, { 0 }, { 0 } },
+};
+#define N_SCHEMES ((int)(sizeof schemes / sizeof schemes[0]))
+#define SCHEME_CUSTOM (N_SCHEMES - 1)
+static int scheme_index;   /* 0 = Setup Blue */
+
+/* Push the scheme's colours to the grid (Custom: uistyle and the accent preset). */
+static void scheme_colors(void);
 static char ui_msg[80];
 
 static void theme_apply(int i) {
-    if (i < 0 || i >= N_PRESETS) i = 0;
+    if (i < 0 || i >= N_PRESETS) i = THEME_DEFAULT;
     theme_index = i;
     grid_set_accent(presets[i].r, presets[i].g, presets[i].b);
+}
+
+static void scheme_colors(void) {
+    if (scheme_index == SCHEME_CUSTOM) { uistyle_apply(); theme_apply(theme_index); return; }
+    const scheme_t *c = &schemes[scheme_index];
+    grid_set_colors(c->text[0], c->text[1], c->text[2], c->hf[0], c->hf[1], c->hf[2],
+                    c->win[0], c->win[1], c->win[2]);
+    grid_set_accent(c->bar[0], c->bar[1], c->bar[2]);
 }
 
 static void theme_save(void) {
@@ -184,15 +224,18 @@ static void theme_save(void) {
 #endif
     FILE *f = fopen(THEME_PATH, "w");
     if (!f) return;
-    fprintf(f, "%d\n", theme_index);
+    fprintf(f, "%d\n%d\n", theme_index, scheme_index);
     fclose(f);
 }
 
 static void theme_load(void) {
     FILE *f = fopen(THEME_PATH, "r");
-    int i = 0;
+    int i = THEME_DEFAULT;
+    scheme_index = 0;
     if (f) {
-        if (fscanf(f, "%d", &i) != 1) i = 0;
+        if (fscanf(f, "%d", &i) != 1) i = THEME_DEFAULT;
+        if (fscanf(f, "%d", &scheme_index) != 1 || scheme_index < 0 || scheme_index >= N_SCHEMES)
+            scheme_index = SCHEME_CUSTOM;
         fclose(f);
     }
     theme_apply(i);
@@ -204,7 +247,8 @@ static void theme_load(void) {
    misreport the logo; Settings > System > Boot Screen changes that). */
 static void reset_all(void) {
     remove(THEME_PATH);
-    theme_apply(0);
+    scheme_index = 0;
+    theme_apply(THEME_DEFAULT);
     uistyle_reset();         /* text sizes and the three colours */
     brightness_reset();      /* back to the default level, applied: never dark */
     volume_reset();          /* saved level forgotten; current level kept until restart */
@@ -385,6 +429,7 @@ void ui_init(void) {
     should_exit = 0; apps_msg[0] = '\0'; back_top = 0; eng_tab = ENG_CPU; sys_index = 0; screen = SCREEN_MAIN;
     theme_load();
     uistyle_load();
+    scheme_colors();
     volume_load();
     brightness_load();   /* no saved file: leave the hardware level as stock set it */
     screentimeout_load();
@@ -1002,8 +1047,21 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
         if (selected == UI_ROW_BRIGHT)       brightness_step(dir);
         else if (selected == UI_ROW_TIMEOUT) screentimeout_step(dir);
         else if (selected == UI_ROW_FONT)    font_step(dir);   /* the whole screen redraws in it */
-        else if (selected == UI_ROW_ACCENT) { theme_apply((theme_index + dir + N_PRESETS) % N_PRESETS); theme_save(); }
-        else if (selected >= UI_ROW_STYLE0 && selected <= UI_ROW_STYLE9) uistyle_step(ui_row_item[selected], dir);
+        else if (selected == UI_ROW_ACCENT) {
+            scheme_index = SCHEME_CUSTOM;
+            theme_apply((theme_index + dir + N_PRESETS) % N_PRESETS);
+            theme_save();
+        } else if (selected >= UI_ROW_STYLE0 && selected <= UI_ROW_STYLE9) {
+            if (ui_row_item[selected] >= UIS_TEXT && scheme_index != SCHEME_CUSTOM) {   /* a colour row */
+                scheme_index = SCHEME_CUSTOM;
+                theme_save();
+            }
+            uistyle_step(ui_row_item[selected], dir);
+        } else if (selected == UI_ROW_SCHEME) {
+            scheme_index = (scheme_index + dir + N_SCHEMES) % N_SCHEMES;
+            theme_save();
+        }
+        scheme_colors();
         ui_msg[0] = '\0';
         clamp_scroll();
         dirty = 1;
@@ -1022,6 +1080,13 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
     if ((screen == SCREEN_ROMS || screen == SCREEN_SYSTEMS || screen == SCREEN_FAVS)
         && (btn == LB_LEFT || btn == LB_RIGHT)) {
         page(btn == LB_RIGHT ? +1 : -1);
+        return;
+    }
+
+    /* Setup Utility main menu: Left/Right move between the two columns, keeping the row. */
+    if (screen == SCREEN_MAIN && grid_skin() == GRID_SKIN_SETUP && (btn == LB_LEFT || btn == LB_RIGHT)) {
+        int to = selected + (btn == LB_RIGHT ? MAIN_LEFT_ROWS : -MAIN_LEFT_ROWS);
+        if (to >= 0 && to < COUNT(main_items)) { selected = to; dirty = 1; }
         return;
     }
 
@@ -1059,6 +1124,11 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
         if (selected == MAIN_VIDEO)       app_start(APP_VIDEO);
         if (selected == MAIN_DOCUMENTS)   app_start(APP_EBOOK_TF1);
         if (selected == MAIN_FILES)       app_start(APP_FILES);
+        if (selected == MAIN_RESTART || selected == MAIN_POWEROFF) {
+            stock_msg[0] = '\0';
+            stock_started = 0;
+            go(selected == MAIN_RESTART ? SCREEN_RESTART_CONFIRM : SCREEN_POWEROFF_CONFIRM);
+        }
         return;
     }
     if (screen == SCREEN_PACKAGES && (btn == LB_A || btn == LB_X) && pkgs_count() > 0) {
@@ -1120,7 +1190,9 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
         return;
     }
     if (btn == LB_A && screen == SCREEN_UI_COLORS) {
+        scheme_index = SCHEME_CUSTOM;   /* picking an accent from the list: Custom */
         theme_apply(selected);
+        scheme_colors();
         theme_save();
         dirty = 1;
         return;
@@ -1338,6 +1410,8 @@ uint32_t ui_wait_ms(void) {
     return IDLE_WAIT_MS;
 }
 
+static char status_text[64];   /* battery, clock: the Setup frame's title row */
+
 static void draw_status(int wifi, int cpu_temp) {
     char clock[8], s[64];
     platform_clock(clock, sizeof clock);
@@ -1350,6 +1424,7 @@ static void draw_status(int wifi, int cpu_temp) {
     if (platform_hot()) n += snprintf(s + n, sizeof s - n, " HOT");   /* heat guard capped the CPU */
     snprintf(s + n, sizeof s - n, " %s", clock);
     grid_puts_right(ROW_TITLE, s);
+    snprintf(status_text, sizeof status_text, "%s", s + (s[0] == ' '));
 }
 
 static void frame(const char *title, const char *help, int wifi, int cpu_temp) {
@@ -1358,6 +1433,12 @@ static void frame(const char *title, const char *help, int wifi, int cpu_temp) {
     draw_status(wifi, cpu_temp);
     grid_box();
     grid_puts(0, ROW_HELP, help, 0);
+    grid_set_frame_text(title, status_text, help, NULL);
+}
+
+/* Setup frame only: the page name in the title (default: the classic title) and the note line. */
+static void frame_extra(const char *page, const char *help, const char *note) {
+    grid_set_frame_text(page, status_text, help, note);
 }
 
 static void body(int line, const char *text) { grid_puts(1, ROW_BODY0 + line, text, 0); }
@@ -1639,14 +1720,30 @@ static void draw_eng_tab_body(void) {
 
 void ui_draw(void) {
     char t[GRID_COLS];
+    if (scheme_index != SCHEME_CUSTOM) scheme_colors();   /* a reset or a colour row may have pushed others */
     switch (screen) {
     case SCREEN_MAIN: {
         char id[32], title[GRID_COLS];
         snprintf(id, sizeof id, REDUX_ID_FMT, REDUX_BUILD);
         snprintf(title, sizeof title, "RG34XXSP Redux  %s", id);
         frame(title, "A:Select  M:Menu  Start:Search", 1, 0);   /* no B: nothing to go back to (Dale 2026-11-17) */
-        list(0, main_items, COUNT(main_items));
-        if (apps_msg[0]) body(COUNT(main_items) + 1, apps_msg);
+        if (grid_skin() == GRID_SKIN_SETUP) {
+            /* Setup Utility: two columns of six with a ► on items that open a page, one blank row above. */
+            for (int i = 0; i < COUNT(main_items); i++) {
+                char line[GRID_COLS];
+                int leaf = i == MAIN_RESTART || i == MAIN_POWEROFF;
+                snprintf(line, sizeof line, "   %s %s", leaf ? " " : "\u25BA", main_items[i]);
+                body(1 + i, line);
+                if (i == selected) grid_invert(ROW_BODY0 + 1 + i, 1, GRID_COLS - 2);
+            }
+            grid_set_columns(1, MAIN_LEFT_ROWS);
+            snprintf(title, sizeof title, "%s", id);
+            frame_extra(title, "A:Open  M:Menu  \u2191\u2193\u2190\u2192:Select Item  Start:Search",
+                        apps_msg[0] ? apps_msg : main_notes[selected]);
+        } else {
+            list(0, main_items, COUNT(main_items));
+            if (apps_msg[0]) body(COUNT(main_items) + 1, apps_msg);
+        }
         break;
     }
     case SCREEN_ROMS:
@@ -1751,6 +1848,7 @@ void ui_draw(void) {
                 else      snprintf(val, sizeof val, "Off");
             } else if (i == UI_ROW_FONT)   snprintf(val, sizeof val, "%s", font_name(font_current()));
             else if (i == UI_ROW_ACCENT)   snprintf(val, sizeof val, "%s", presets[theme_index].name);
+            else if (i == UI_ROW_SCHEME)   snprintf(val, sizeof val, "%s", schemes[scheme_index].name);
             else if (i != UI_ROW_RESET)    snprintf(val, sizeof val, "%s", uistyle_value_name(ui_row_item[i]));
             if (i == UI_ROW_RESET) snprintf(line, sizeof line, "  [ %s ]", ui_row_label[i]);
             else snprintf(line, sizeof line, "  %-18s < %s >", ui_row_label[i], val);
@@ -1768,8 +1866,10 @@ void ui_draw(void) {
             "  Large: twice as tall.",
             "  Large: twice as tall.",
             "  Large: twice as tall. Largest: also twice as wide.",
-            "  A: all three sizes back to Default. Too big for a screen: one size smaller there." };
-        body(UI_ROWS, ui_msg[0] ? ui_msg : help[selected]);   /* right under the rows: 12 lines, fits with everything Large */
+            "  A: all three sizes back to Default. Too big for a screen: one size smaller there.",
+            "  The whole menu's colours at once. Custom: the colour rows above." };
+        /* Right under the rows when there is room (not with header, footer and window all Large: 12 rows). */
+        if (grid_body_capacity() > UI_ROWS) body(UI_ROWS, ui_msg[0] ? ui_msg : help[selected]);
         break;
     }
     case SCREEN_UI_COLORS: {

@@ -128,6 +128,9 @@ static int presents;
 static void count_present(void) { presents++; }
 
 int main(void) {
+    /* Navigation and paging below are checked on the classic box (26 body rows, 20-row lists); the
+       Setup Utility frame (21 rows, 18-row lists) has its own block at the end. */
+    grid_set_skin(GRID_SKIN_CLASSIC);
     remove(UI_RESUME_PATH);
     unsetenv("REDUX_ROMS");
     ui_init();
@@ -917,7 +920,7 @@ int main(void) {
     expect(grid_body_capacity() == 26 && ui_list_window() == 20, "Default sizes: 26 body rows, 20-row lists");
     down(4);                       /* Menu Text (row 4) */
     press(LB_LEFT);
-    expect(uistyle_get(UIS_TEXT) == UIS_WHITE - 1, "Left steps the menu text colour (Yellow)");
+    expect(uistyle_get(UIS_TEXT) == 13, "Left steps the menu text colour (Yellow -> Light Magenta)");
     for (int i = 0; i < 16; i++) press(LB_LEFT);
     expect(uistyle_get(UIS_TEXT) != uistyle_get(UIS_WINCOLOR), "menu text never equals the window colour");
     press(LB_DOWN);                /* Header/Footer Text */
@@ -964,7 +967,7 @@ int main(void) {
     ui_init();                       /* reload keeps the sizes */
     expect(uistyle_get(UIS_HEADER) == 1 && uistyle_get(UIS_WINDOW) == 2, "sizes saved and reloaded");
     down(8); press(LB_A); down(4); press(LB_A);
-    press(LB_UP); press(LB_A);       /* Reset Fonts (row wraps to the last) */
+    press(LB_UP); press(LB_UP); press(LB_A);   /* Reset Fonts (wraps to the last row, Color Scheme, then up one) */
     expect(uistyle_get(UIS_HEADER) == 0 && uistyle_get(UIS_FOOTER) == 0 && uistyle_get(UIS_WINDOW) == 0,
            "Reset Fonts: all three sizes Default");
     expect(uistyle_get(UIS_TEXT) != UIS_WHITE, "Reset Fonts keeps the colours");
@@ -975,8 +978,8 @@ int main(void) {
         expect(strstr(dump, "back to Default") != NULL, "Reset Fonts says so");
     }
     uistyle_reset();
-    expect(uistyle_get(UIS_TEXT) == UIS_WHITE && uistyle_get(UIS_WINCOLOR) == UIS_BLACK
-           && uistyle_get(UIS_HFTEXT) == UIS_WHITE, "Reset All: colours back to white on black");
+    expect(uistyle_get(UIS_TEXT) == 14 && uistyle_get(UIS_WINCOLOR) == 1
+           && uistyle_get(UIS_HFTEXT) == UIS_WHITE, "Reset All: colours back to yellow on blue");
     remove("/tmp/redux.uistyle");
 
     /* SSH / SMB rows (Dale 2026-11-17 A): A flips the stock system.cfg key (desktop: a /tmp copy;
@@ -1234,7 +1237,7 @@ int main(void) {
     remove("/tmp/redux-next-apps");
     apps_set_root("/tmp/redux-apps-none");
     ui_init();
-    down(5); press(LB_A);
+    down(1); press(LB_A);
     expect(ui_screen() == SCREEN_APPS, "A on Apps opens the App Center");
     {
         char dump[8192];
@@ -1275,7 +1278,7 @@ int main(void) {
     write_empty("/tmp/redux-apps/mnt/vendor/bin/music/ap.dge");
     apps_set_root("/tmp/redux-apps");
     ui_init();
-    down(1); press(LB_A);              /* Music, straight from Main */
+    down(2); press(LB_A);              /* Music, straight from Main */
     expect(ui_should_exit() == 1, "Music on Main launches the stock music app");
     expect(strcmp(ui_last_busy(), "Loading App") == 0, "app launch shows Loading App");
     {
@@ -1307,7 +1310,7 @@ int main(void) {
 
     /* After an app from the Apps list, Redux restarts on the Apps list at the same row. */
     ui_init();
-    down(5); press(LB_A);              /* Apps */
+    down(1); press(LB_A);              /* App Center */
     down(apps_row_of(APP_TERMINAL)); press(LB_A);
     expect(ui_should_exit() == 1, "Terminal launches from Apps");
     remove("/tmp/redux-next-apps");
@@ -1330,7 +1333,7 @@ int main(void) {
     /* Music from Main: no Apps resume, Redux comes back on Main. */
     write_empty("/tmp/redux-apps/mnt/vendor/bin/music/ap.dge");
     ui_init();
-    down(1); press(LB_A);
+    down(2); press(LB_A);
     expect(ui_should_exit() == 1, "Music from Main launches");
     ui_init();
     expect(ui_screen() == SCREEN_MAIN, "a launch from Main comes back to Main");
@@ -1533,6 +1536,51 @@ int main(void) {
     expect(ui_screen() == SCREEN_STOCK_CONFIRM, "Stock Menu confirm is open");
     press(LB_MENU);
     expect(ui_screen() == SCREEN_SYSTEM_DEFAULTS, "M on a confirm screen cancels back one level");
+
+    /* Setup Utility frame (Dale 2026-12-11): the main menu in two columns, Restart and Power Off on it,
+       colour schemes in Settings > UI. */
+    remove("/tmp/redux.theme"); remove("/tmp/redux.uistyle"); remove(UI_RESUME_PATH);
+    grid_set_skin(GRID_SKIN_SETUP);
+    ui_init();
+    expect(grid_body_capacity() == 21 && ui_list_window() == 18, "Setup frame: 21 body rows, 18-row lists");
+    {
+        char dump[8192];
+        ui_draw();
+        grid_dump(dump, sizeof dump);
+        expect(strstr(dump, "Game Room") && strstr(dump, "App Center") && strstr(dump, "Power Off"),
+               "Main lists Game Room, App Center ... Power Off");
+    }
+    press(LB_RIGHT);
+    expect(ui_screen() == SCREEN_MAIN && ui_list_selected() == 6, "Right: Game Room -> Internet (same row, right column)");
+    press(LB_RIGHT);
+    expect(ui_list_selected() == 6, "Right on the right column stays");
+    press(LB_LEFT);
+    expect(ui_list_selected() == 0, "Left: back to Game Room");
+    press(LB_RIGHT); down(4); press(LB_A);
+    expect(ui_screen() == SCREEN_RESTART_CONFIRM, "A on Restart opens the hold-to-restart screen");
+    press(LB_B);
+    expect(ui_screen() == SCREEN_MAIN, "B from Restart returns to Main");
+    ui_init(); press(LB_RIGHT); down(5); press(LB_A);
+    expect(ui_screen() == SCREEN_POWEROFF_CONFIRM, "A on Power Off opens the hold-to-power-off screen");
+    ui_init();
+    down(8); press(LB_A); down(4); press(LB_A); down(11);   /* Settings > UI > Color Scheme */
+    expect(ui_list_selected() == 11, "Color Scheme is the last UI row");
+    press(LB_RIGHT);
+    {
+        char dump[8192];
+        ui_draw();
+        grid_dump(dump, sizeof dump);
+        expect(strstr(dump, "Color Scheme       < Amber >") != NULL, "Right picks the next scheme (Amber)");
+    }
+    ui_init();
+    down(8); press(LB_A); down(4); press(LB_A); down(11);
+    {
+        char dump[8192];
+        ui_draw();
+        grid_dump(dump, sizeof dump);
+        expect(strstr(dump, "< Amber >") != NULL, "the scheme is saved");
+    }
+    remove("/tmp/redux.theme");
 
     printf("%d failed\n", fails);
     return fails ? 1 : 0;

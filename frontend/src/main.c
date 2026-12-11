@@ -144,7 +144,7 @@ static void present_frame(void) {
 
 int main(int argc, char **argv) {
     for (int i = 1; i < argc; i++) {
-        if (!strcmp(argv[i], "--dump")) { ui_init(); return dump_screens(); }
+        if (!strcmp(argv[i], "--dump")) { grid_set_skin(GRID_SKIN_CLASSIC); ui_init(); return dump_screens(); }
         if (!strcmp(argv[i], "--shots") && i + 1 < argc) return save_shots(argv[i + 1]);
         if (!strcmp(argv[i], "--version")) { print_build_id(stdout); return 0; }
         if (!strcmp(argv[i], "--accent") && i + 1 < argc) {
