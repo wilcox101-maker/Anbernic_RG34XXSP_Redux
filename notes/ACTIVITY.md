@@ -299,3 +299,4 @@
 - 2026-12-02 09:16 · claude · read: mail check 09:16 · did: nothing new; bench 4 card f7cb3ba ready
 - 2026-12-07 10:51 · claudius · read: Dale yes on letters inbox PRs · did: merged #326 (CLAUDE.md letters inbox + read access), overseer
 - 2026-12-10 14:25 · claudius · read: Dale: reuse ROCKNIX H700 work with credit · did: merged #327 (kernel-research ROCKNIX re-sync + nixos-handheld/SteamOSXX), overseer
+- 2026-12-11 14:19 · claudius · read: Dale: menu UI in parallel to distro work · did: S4 menu on the ReduxOS launch contract, PR #328 (draft, desk only)
