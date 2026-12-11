@@ -43,6 +43,16 @@ This runs the binary with `--dump`, which prints the five F0 screens as text wit
 to 12:34, and compares them cell for cell with the mock-ups in `docs/ui-spec.md`. `▓▓` marks the
 selected row in both. Every screen must print `ok`.
 
+## Screenshots on a PC
+
+```bash
+./build/rg34xxsp-redux --shots out/    # main, systems, roms, settings, apps, sysinfo, eng-cpu as 720x480 BMPs
+```
+
+No window or display needed (SDL software renderer). A `-DREDUX_PLATFORM=mainline` build takes its systems
+from ReduxOS's `redux-run --list` (set `REDUX_RUN_LIST` to another command) and its games from `REDUX_ROMS`,
+so the shots show what a ReduxOS card would list. Contract: ReduxOS `docs/launch-contract.md`.
+
 ## Controls (desktop remap table, `src/remap.c`)
 
 | Key | Logical button |

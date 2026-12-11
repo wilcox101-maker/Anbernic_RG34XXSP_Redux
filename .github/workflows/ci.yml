@@ -53,6 +53,8 @@ jobs:
         run: ./build/test_platform_mainline && ./build/test_evdev_mainline && ./build/test_optpkg && ./build/test_optapps
       - name: Launcher tests
         run: ./build/test_launcher
+      - name: ReduxOS launch contract tests (menu side)
+        run: ./build/test_contract
       - name: Terminal screen model tests
         run: ./build/test_vt
       - name: OSK drawing tests

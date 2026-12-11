@@ -14,6 +14,8 @@ typedef enum {
     LAUNCH_SCRIPT,   /* a .sh from the card's Roms/PORTS: core = script path */
     LAUNCH_OPENBOR,  /* as stock dmenu.bin: openbor.sh "<pak>" (seeds cfg/controls), then
                         cd deep/openBOR && ./OpenBOR.dge "<pak>" (decision 2026-11-14, option A) */
+    LAUNCH_REDUX_RUN, /* ReduxOS launch contract: core = system id (systems.tsv folder); the request
+                        line is "SYSTEM<TAB>PATH" and the session runs `redux-run SYSTEM PATH` */
     LAUNCH_COUNT
 } launch_target_t;
 

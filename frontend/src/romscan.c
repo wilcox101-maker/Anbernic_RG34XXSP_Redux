@@ -116,6 +116,8 @@ static int icmp(const char *a, const char *b) {
 }
 
 static const char *title_for(const char *key) {
+    const char *label = systems_label(key);   /* ReduxOS: systems.tsv names it */
+    if (label) return label;
     for (size_t i = 0; i < sizeof titles / sizeof titles[0]; i++)
         if (strcmp(titles[i].key, key) == 0) return titles[i].title;
     return key;
@@ -142,6 +144,27 @@ static int skipped_ext(const char *name) {
     return 0;
 }
 
+/* ReduxOS: systems.tsv lists the extensions each system accepts, so only those are games (a Genesis
+   .md is a game there, not a readme). Without a list (stock, desktop), the skip list above decides. */
+static int ext_listed(const char *key, const char *name) {
+    const char *exts = systems_exts(key);
+    if (!exts || !exts[0]) return !skipped_ext(name);
+    const char *dot = strrchr(name, '.');
+    if (!dot || dot == name) return 0;
+    size_t ln = strlen(dot + 1);
+    for (const char *e = exts; *e; ) {
+        size_t k = strcspn(e, ";");
+        if (k == ln) {
+            size_t i = 0;
+            while (i < k && tolower((unsigned char)e[i]) == tolower((unsigned char)dot[1 + i])) i++;
+            if (i == k) return 1;
+        }
+        e += k;
+        if (*e == ';') e++;
+    }
+    return 0;
+}
+
 static void display_name(char *dst, size_t n, const char *file) {
     copy_trunc(dst, n, file);
     char *dot = strrchr(dst, '.');
@@ -162,14 +185,14 @@ static int cmp_sys(const void *a, const void *b) {
 }
 
 /* Read one system directory. Returns how many ROMs were appended. */
-static int scan_dir(const char *dirpath, int begin) {
+static int scan_dir(const char *dirpath, int begin, const char *key) {
     DIR *d = opendir(dirpath);
     if (!d) return 0;
     int n = 0;
     struct dirent *de;
     while ((de = readdir(d)) != NULL) {
         if (de->d_name[0] == '.') continue;
-        if (skipped_ext(de->d_name)) continue;
+        if (!ext_listed(key, de->d_name)) continue;
         if (rom_reserve(begin + n) != 0) break;
         char path[PATH_MAX_R];
         if (join2(path, sizeof path, dirpath, de->d_name) != 0) continue;
@@ -191,6 +214,7 @@ static int scan_dir(const char *dirpath, int begin) {
    .sh in the folder (below; always, Dale A 2026-11-16). */
 static int scan_ports(const char *dirpath, int begin) {
     int n = 0;
+#ifndef REDUX_PLATFORM_MAINLINE   /* the known-ports table names stock data paths; ReduxOS runs .sh only */
     for (int i = 0; i < ports_count(); i++) {
         const port_t *p = ports_get(i);
         char path[PATH_MAX_R];
@@ -205,6 +229,7 @@ static int scan_ports(const char *dirpath, int begin) {
         r->script = 0;
         n++;
     }
+#endif
     /* Every other top-level .sh (third-party ports, PortMaster), always (Dale A, 2026-11-16). A
        script named like a known port is skipped: the table already starts that port. */
     {
@@ -217,8 +242,10 @@ static int scan_ports(const char *dirpath, int begin) {
             struct stat st;
             display_name(name, sizeof name, de->d_name);
             int known = 0;
+#ifndef REDUX_PLATFORM_MAINLINE
             for (int i = 0; i < ports_count(); i++)
                 if (icmp(ports_get(i)->name, name) == 0) known = 1;
+#endif
             if (known) continue;
             if (join2(path, sizeof path, dirpath, de->d_name) != 0) continue;
             if (stat(path, &st) != 0 || !S_ISREG(st.st_mode)) continue;
@@ -275,7 +302,7 @@ void romscan_load_roots(const char *const *roots, int nroots) {
         for (int j = i; j < nfound; j++) {
             if (strcmp(found[j].key, found[i].key) != 0) continue;
             n += strcmp(found[i].key, "PORTS") == 0 ? scan_ports(found[j].path, begin + n)
-                                                     : scan_dir(found[j].path, begin + n);
+                                                     : scan_dir(found[j].path, begin + n, found[i].key);
             if (j != i) found[j].key[0] = '\0';
         }
         if (n > 1) qsort(g_rom + begin, (size_t)n, sizeof(rom_t), cmp_rom);
@@ -461,7 +488,7 @@ int romscan_load_roots_cached(const char *const *roots, int nroots, int scan_if_
     return 0;
 }
 
-#ifndef REDUX_PLATFORM_STOCK
+#if !defined(REDUX_PLATFORM_STOCK) && !defined(REDUX_PLATFORM_MAINLINE)
 /* Zero-byte names, not games. Lives in /tmp so nothing ROM-like is committed.
    The five names are the F0 ROM mock-up, in alphabetical order. */
 static void ensure_fixture(char *out, size_t n) {
@@ -523,6 +550,10 @@ void romscan_init(void) {
 #ifdef REDUX_PLATFORM_STOCK
     static const char *const stock_roots[] = { ROMSCAN_TF1, ROMSCAN_TF2 };
     romscan_load_roots_cached(stock_roots, 2, 1);   /* scans (cards changed) and saves the cache */
+#elif defined(REDUX_PLATFORM_MAINLINE)
+    /* ReduxOS: one games root, /roms (TF2 when present; docs/games-card.md in the ReduxOS repo). */
+    static const char *const mainline_roots[] = { "/roms" };
+    romscan_load_roots(mainline_roots, 1);
 #else
     char root[PATH_MAX_R];
     ensure_fixture(root, sizeof root);

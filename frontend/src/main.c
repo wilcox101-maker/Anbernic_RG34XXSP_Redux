@@ -30,6 +30,8 @@
 #if defined(REDUX_PLATFORM_STOCK) || defined(REDUX_PLATFORM_MAINLINE)
 #include "evdev_reader.h"   /* mainline: evdev_mainline.c implements it (H700 R21 I1-I6) */
 #include "launcher.h"
+#include "systems.h"
+#include <unistd.h>
 #endif
 
 #define VIDEO_RETRY_MS 30000u      /* keep trying to open the display this long at boot */
@@ -85,6 +87,43 @@ static int dump_screens(void) {
     return 0;
 }
 
+/* --shots DIR: draw review screens into DIR/<name>.bmp at the panel's size, with no window and no
+   display (SDL software renderer on a plain surface), so a PC or CI can show what the device would.
+   On mainline the systems come from redux-run --list (REDUX_RUN_LIST overrides the command) and the
+   games from REDUX_ROMS, so the shots show a real launch-contract table. Clock fixed at 12:34. */
+static int save_shots(const char *dir) {
+    static const struct { screen_t s; const char *name; } shots[] = {
+        { SCREEN_MAIN, "main" }, { SCREEN_SYSTEMS, "systems" }, { SCREEN_ROMS, "roms" },
+        { SCREEN_SETTINGS, "settings" }, { SCREEN_APPS, "apps" }, { SCREEN_SYSINFO, "sysinfo" },
+        { SCREEN_ENG, "eng-cpu" },
+    };
+    SDL_Surface *surf = SDL_CreateRGBSurfaceWithFormat(0, GRID_COLS * FONT_W, GRID_ROWS * FONT_H, 32,
+                                                       SDL_PIXELFORMAT_ARGB8888);
+    SDL_Renderer *ren = surf ? SDL_CreateSoftwareRenderer(surf) : NULL;
+    if (!ren) { fprintf(stderr, "--shots: %s\n", SDL_GetError()); return 1; }
+    platform_set_fixed_clock("12:34");
+#ifdef REDUX_PLATFORM_MAINLINE
+    if (systems_contract_init(getenv("REDUX_RUN_LIST")) < 0)
+        fprintf(stderr, "--shots: redux-run --list failed; no systems\n");
+#endif
+    ui_init();
+    int rc = 0;
+    char path[512];
+    for (size_t i = 0; i < sizeof shots / sizeof shots[0]; i++) {
+        ui_show(shots[i].s);
+        if (shots[i].s == SCREEN_ENG) ui_set_eng_tab(ENG_CPU);
+        ui_draw();
+        grid_present(ren);
+        SDL_RenderPresent(ren);
+        snprintf(path, sizeof path, "%s/%s.bmp", dir, shots[i].name);
+        if (SDL_SaveBMP(surf, path) != 0) { fprintf(stderr, "--shots: %s: %s\n", path, SDL_GetError()); rc = 1; }
+        else printf("%s\n", path);
+    }
+    SDL_DestroyRenderer(ren);
+    SDL_FreeSurface(surf);
+    return rc;
+}
+
 #if defined(REDUX_PLATFORM_STOCK) || defined(REDUX_PLATFORM_MAINLINE)
 static uint32_t last_input_ms;   /* screen timeout: last button press or release */
 
@@ -106,6 +145,7 @@ static void present_frame(void) {
 int main(int argc, char **argv) {
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--dump")) { ui_init(); return dump_screens(); }
+        if (!strcmp(argv[i], "--shots") && i + 1 < argc) return save_shots(argv[i + 1]);
         if (!strcmp(argv[i], "--version")) { print_build_id(stdout); return 0; }
         if (!strcmp(argv[i], "--accent") && i + 1 < argc) {
             Uint8 r, g, b;
@@ -116,7 +156,7 @@ int main(int argc, char **argv) {
             grid_set_accent(r, g, b);
             continue;
         }
-        fprintf(stderr, "usage: %s [--accent RRGGBB] [--dump] [--version]\n", argv[0]);
+        fprintf(stderr, "usage: %s [--accent RRGGBB] [--dump] [--shots DIR] [--version]\n", argv[0]);
         return 2;
     }
 
@@ -177,6 +217,17 @@ int main(int argc, char **argv) {
     if (evdev_open() != 0)
         fprintf(stderr, "warning: could not open /dev/input/event1\n");
 #elif defined(REDUX_PLATFORM_MAINLINE)
+    /* ReduxOS launch contract: the systems ReduxOS can run, and where a launch request goes. */
+    {
+        static char req[256];
+        const char *rt = getenv("XDG_RUNTIME_DIR");
+        if (rt && rt[0]) snprintf(req, sizeof req, "%s/redux-menu.request", rt);
+        else snprintf(req, sizeof req, "/tmp/redux-menu-%u.request", (unsigned)getuid());
+        launcher_set_next_path(req);
+        launcher_clear_next();
+        int n = systems_contract_init(getenv("REDUX_RUN_LIST"));
+        if (n < 0) fprintf(stderr, "warning: redux-run --list failed; no systems offered\n");
+    }
     if (evdev_open() != 0)
         fprintf(stderr, "warning: no gpio-keys-gamepad input device\n");
 #endif

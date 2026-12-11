@@ -825,7 +825,9 @@ static void launch_rom(const char *key, const char *path, const char *own_core, 
                        const char *name) {
     const system_entry_t *sys = systems_lookup(key);
     system_entry_t port_sys;
-    if (sys && own_core) {   /* Ports: the entry's own core */
+    if (sys && sys->target == LAUNCH_REDUX_RUN) {
+        /* ReduxOS: redux-run picks the runner for games, ports and apps alike. */
+    } else if (sys && own_core) {   /* Ports: the entry's own core */
         port_sys = *sys;
         port_sys.core_or_path = own_core;
         sys = &port_sys;
