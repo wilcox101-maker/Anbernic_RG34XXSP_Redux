@@ -115,7 +115,19 @@ int launcher_start_video(const char *bin) {
     return 0;
 }
 
+/* ReduxOS (docs/launch-contract.md in the ReduxOS repo): one request line, no shell. A tab or a newline
+   in either field would change its meaning, so both are refused. */
+static int start_redux_run(const char *sys, const char *path) {
+    if (!sys || !sys[0] || !path || !path[0]) return -1;
+    if (strpbrk(sys, "\t\n/") || strpbrk(path, "\t\n")) return -1;
+    FILE *f = fopen(next_path, "w");
+    if (!f) return -1;
+    fprintf(f, "%s\t%s\n", sys, path);
+    return fclose(f) == 0 ? 0 : -1;
+}
+
 int launcher_start(launch_target_t target, const char *core, const char *rom_path) {
+    if (target == LAUNCH_REDUX_RUN) return start_redux_run(core, rom_path);
     if (target == LAUNCH_OPENBOR && (!rom_path || !rom_path[0])) return -1;   /* the engine needs a pak */
     FILE *f = fopen(next_path, "w");
     if (!f) return -1;

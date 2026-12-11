@@ -57,6 +57,24 @@ void grid_plain_frame(void);
 /* Sizes grid_present will use for the current cells, after the fallback (tests). */
 void grid_effective_sizes(int *header, int *footer, int *window);
 
+/* ---- Setup Utility frame (the main menu's look, ReduxOS brand menu-main.png; Dale 2026-12-11) ----
+ * Render-time only: the 90 x 30 cells and grid_dump stay as above, so the F0 mock-up text tests
+ * are unchanged. In the Setup frame grid_present draws a double-line frame, the centred
+ * "RG34XXSP Redux Setup Utility - <page>" title, the body, a two-row key legend and a note line.
+ * Header/footer/window sizes other than Default draw the classic box. */
+#define GRID_SKIN_CLASSIC 0
+#define GRID_SKIN_SETUP   1
+void grid_set_skin(int skin);
+int  grid_skin(void);
+/* Texts for the frame, set by the screen each frame (grid_clear does not reset them):
+ * page = breadcrumb or version, right = status (battery, clock), help = "A:Open  B:Back ..." legend,
+ * note = one line under the legend (may be NULL). */
+void grid_set_frame_text(const char *page, const char *right, const char *help, const char *note);
+/* Two-column body (main menu): body rows [first, first+left) on the left, the rest on the right.
+ * left = 0 turns it off. grid_clear resets it. */
+void grid_set_columns(int first, int left);
+/* Body rows the Setup frame shows (21), or grid_body_capacity() when it draws the classic box. */
+
 /* Render all cells. Glyphs are cached in one texture per renderer. */
 void grid_present(SDL_Renderer *ren);
 

@@ -8,6 +8,10 @@ static SDL_Color accent = { 0, 255, 255, 255 };
 static SDL_Color col_text = { 255, 255, 255, 255 }, col_hf = { 255, 255, 255, 255 }, col_win = { 0, 0, 0, 255 };
 static int size_h, size_f, size_w;   /* requested (grid_set_sizes) */
 static int plain;                    /* this frame at Default sizes */
+static int skin = GRID_SKIN_SETUP;
+static char f_page[GRID_COLS + 1], f_right[GRID_COLS + 1], f_help[2 * GRID_COLS + 1], f_note[GRID_COLS + 1];
+static int col_first, col_left;      /* two-column body (main menu); col_left 0 = off */
+#define SETUP_CAP 21                 /* body rows inside the Setup frame */
 
 /* Glyph atlas: 256 glyphs side by side, white on transparent, built once per renderer. */
 static SDL_Texture *atlas;
@@ -20,13 +24,41 @@ static const struct { uint32_t cp; unsigned char cp437; } box_map[] = {
     { 0x250C, 0xDA }, /* ┌ */  { 0x2510, 0xBF }, /* ┐ */
     { 0x2514, 0xC0 }, /* └ */  { 0x2518, 0xD9 }, /* ┘ */
     { 0x2593, 0xB2 }, /* ▓ */
+    { 0x2550, 0xCD }, /* ═ */  { 0x2551, 0xBA }, /* ║ */
+    { 0x2554, 0xC9 }, /* ╔ */  { 0x2557, 0xBB }, /* ╗ */
+    { 0x255A, 0xC8 }, /* ╚ */  { 0x255D, 0xBC }, /* ╝ */
+    { 0x2560, 0xCC }, /* ╠ */  { 0x2563, 0xB9 }, /* ╣ */
+    { 0x255F, 0xC7 }, /* ╟ */  { 0x2562, 0xB6 }, /* ╢ */
+    { 0x25BA, 0x10 }, /* ► */  { 0x2191, 0x18 }, /* ↑ */
+    { 0x2193, 0x19 }, /* ↓ */  { 0x2192, 0x1A }, /* → */
+    { 0x2190, 0x1B }, /* ← */
 };
 
 void grid_clear(void) {
     memset(cells, ' ', sizeof cells);
     memset(invert, 0, sizeof invert);
     plain = 0;
+    col_left = 0;
 }
+
+void grid_set_skin(int k) { skin = k == GRID_SKIN_CLASSIC ? GRID_SKIN_CLASSIC : GRID_SKIN_SETUP; }
+int grid_skin(void) { return skin; }
+
+static void copy_str(char *d, size_t n, const char *s) {
+    size_t l = s ? strlen(s) : 0;
+    if (l >= n) l = n - 1;
+    if (l) memcpy(d, s, l);
+    d[l] = '\0';
+}
+
+void grid_set_frame_text(const char *page, const char *right, const char *help, const char *note) {
+    copy_str(f_page, sizeof f_page, page);
+    copy_str(f_right, sizeof f_right, right);
+    copy_str(f_help, sizeof f_help, help);
+    copy_str(f_note, sizeof f_note, note);
+}
+
+void grid_set_columns(int first, int left) { col_first = first; col_left = left > 0 ? left : 0; }
 
 void grid_set_sizes(int header, int footer, int window) {
     size_h = header == 1;
@@ -58,7 +90,9 @@ static layout_t layout_of(int h, int f, int w) {
     return L;
 }
 
-int grid_body_capacity(void) { return layout_of(size_h, size_f, size_w).cap; }
+static int setup_frame_on(void) { return skin == GRID_SKIN_SETUP && !size_h && !size_f && !size_w; }
+
+int grid_body_capacity(void) { return setup_frame_on() ? SETUP_CAP : layout_of(size_h, size_f, size_w).cap; }
 
 /* Body rows the current cells use (last non-blank or inverted body row + 1). */
 static int body_used(void) {
@@ -186,11 +220,14 @@ static void plain_row(SDL_Renderer *ren, int r, int y, int h, SDL_Color c) {
     }
 }
 
+static int present_setup(SDL_Renderer *ren);
+
 void grid_present(SDL_Renderer *ren) {
     static const SDL_Color black = { 0, 0, 0, 255 };
     SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);
     SDL_RenderClear(ren);
     if (build_atlas(ren) != 0) return;
+    if (!plain && setup_frame_on() && present_setup(ren) == 0) return;
 
     int h, f, w;
     grid_effective_sizes(&h, &f, &w);
@@ -199,6 +236,10 @@ void grid_present(SDL_Renderer *ren) {
 
     if (plain) {
         /* Pop-up: every row at Default, title and help rows in the header/footer colour. */
+        if (skin == GRID_SKIN_SETUP) {   /* on the Setup Utility's background, not black */
+            SDL_SetRenderDrawColor(ren, col_win.r, col_win.g, col_win.b, 255);
+            SDL_RenderClear(ren);
+        }
         for (int r = 0; r < GRID_ROWS; r++)
             plain_row(ren, r, r * FONT_H, FONT_H, (r == ROW_TITLE || r == ROW_HELP) ? col_hf : col_text);
         return;
@@ -272,4 +313,141 @@ size_t grid_dump(char *buf, size_t len) {
     }
     if (len) buf[at < len ? at : len - 1] = '\0';
     return at;
+}
+
+/* ---- Setup Utility frame ----------------------------------------------------------------------
+ * Rows (16 px each): 0 ╔═╗ · 1 title · 2 ╠═╣ · body · ╟─╢ · legend (2 rows) · ╟─╢ · note · ╚═╝.
+ * A screen whose body needs more rows first loses the note, then gets a one-row legend; past that
+ * the classic box is drawn (returns -1). */
+
+static void put_glyph(SDL_Renderer *ren, unsigned char ch, int col, int row, SDL_Color c) {
+    glyph(ren, ch, col * FONT_W, row * FONT_H, FONT_W, FONT_H, c);
+}
+
+static int put_text(SDL_Renderer *ren, int col, int row, const char *s, int max_col, SDL_Color c) {
+    uint32_t cp;
+    while (*s && col <= max_col) {
+        s += utf8_next(s, &cp);
+        put_glyph(ren, to_cp437(cp), col++, row, c);
+    }
+    return col;
+}
+
+static void hline(SDL_Renderer *ren, int row, unsigned char l, unsigned char m, unsigned char r, SDL_Color c) {
+    put_glyph(ren, l, 0, row, c);
+    for (int x = 1; x < GRID_COLS - 1; x++) put_glyph(ren, m, x, row, c);
+    put_glyph(ren, r, GRID_COLS - 1, row, c);
+}
+
+/* Text on the selection bar: black on a light bar, white on a dark one. */
+static SDL_Color bar_text(void) {
+    int lum = (accent.r * 299 + accent.g * 587 + accent.b * 114) / 1000;
+    SDL_Color c = { 0, 0, 0, 255 };
+    if (lum < 128) c.r = c.g = c.b = 255;
+    return c;
+}
+
+/* One body row of cells [c0, c1] drawn at grid position (dcol, drow). A row inverted across the
+   whole body (a list selection) gets a bar only behind its text, as in the BIOS menu. */
+static void body_row(SDL_Renderer *ren, int r, int c0, int c1, int dcol, int drow) {
+    int full = 1, first = -1, last = -1;
+    for (int c = 1; c < GRID_COLS - 1; c++) if (!invert[r][c]) { full = 0; break; }
+    for (int c = c0; c <= c1; c++) if (cells[r][c] != ' ') { if (first < 0) first = c; last = c; }
+    SDL_Color bt = bar_text();
+    for (int c = c0; c <= c1; c++) {
+        int inv = invert[r][c];
+        if (full) inv = first >= 0 && c >= first - 1 && c <= last + 1;
+        int x = (dcol + c - c0) * FONT_W, y = drow * FONT_H;
+        if (inv) bar(ren, x, y, FONT_W, FONT_H);
+        glyph(ren, cells[r][c], x, y, FONT_W, FONT_H, inv ? bt : col_text);
+    }
+}
+
+static int present_setup(SDL_Renderer *ren) {
+    const int W = GRID_COLS * FONT_W, H = GRID_ROWS * FONT_H;
+    int used = body_used();
+    int legend_rows = 2, note_on = 1;
+    if (used > SETUP_CAP) note_on = 0;
+    if (used > SETUP_CAP + 2) legend_rows = 1;
+    if (used > SETUP_CAP + 3) return -1;
+    /* rows: 0 top, 1 title, 2 sep, body 3.., sep, legend, [sep, note], bottom (row 29) */
+    int bottom = GRID_ROWS - 1;
+    int note_row = note_on ? bottom - 1 : -1;
+    int sep2 = note_on ? bottom - 2 : -1;
+    int legend0 = (note_on ? sep2 : bottom) - legend_rows;
+    int sep1 = legend0 - 1;
+    int body0 = 3, cap = sep1 - body0;
+
+    SDL_SetRenderDrawColor(ren, col_win.r, col_win.g, col_win.b, 255);
+    SDL_Rect all = { 0, 0, W, H };
+    SDL_RenderFillRect(ren, &all);
+
+    SDL_Color fc = col_hf;   /* frame, title, legend keys */
+    hline(ren, 0, 0xC9, 0xCD, 0xBB, fc);
+    hline(ren, 2, 0xCC, 0xCD, 0xB9, fc);
+    hline(ren, sep1, 0xC7, 0xC4, 0xB6, fc);
+    if (note_on) hline(ren, sep2, 0xC7, 0xC4, 0xB6, fc);
+    hline(ren, bottom, 0xC8, 0xCD, 0xBC, fc);
+    for (int r = 1; r < bottom; r++) {
+        if (r == 2 || r == sep1 || r == sep2) continue;
+        put_glyph(ren, 0xBA, 0, r, fc);
+        put_glyph(ren, 0xBA, GRID_COLS - 1, r, fc);
+    }
+
+    /* Title: centred "RG34XXSP Redux Setup Utility  -  <page>", status on the right. */
+    char title[2 * GRID_COLS];
+    snprintf(title, sizeof title, "RG34XXSP Redux Setup Utility  -  %s", f_page);
+    int rlen = (int)utf8_len(f_right), tlen = (int)utf8_len(title);
+    int tcol = (GRID_COLS - tlen) / 2;
+    int rcol = GRID_COLS - 2 - rlen;
+    if (tcol + tlen + 1 > rcol) tcol = 2;
+    put_text(ren, tcol, 1, title, rcol - 2, fc);
+    put_text(ren, rcol, 1, f_right, GRID_COLS - 2, col_text);
+
+    /* Body: one column, or two with a divider (main menu). */
+    if (col_left > 0) {
+        const int mid = GRID_COLS / 2;
+        for (int i = 0; i < cap; i++) put_glyph(ren, 0xB3, mid, body0 + i, fc);
+        for (int i = 0; i < BODY_ROWS; i++) {
+            int r = ROW_BODY0 + i;
+            if (i < col_first) { if (i < cap) body_row(ren, r, 1, mid - 1, 1, body0 + i); continue; }
+            int k = i - col_first;
+            if (k < col_left) { if (col_first + k < cap) body_row(ren, r, 1, mid - 2, 1, body0 + col_first + k); }
+            else if (col_first + k - col_left < cap)
+                body_row(ren, r, 1, mid - 3, mid + 1, body0 + col_first + k - col_left);
+        }
+    } else {
+        for (int i = 0; i < cap && i < BODY_ROWS; i++) body_row(ren, ROW_BODY0 + i, 1, GRID_COLS - 2, 1, body0 + i);
+    }
+
+    /* Legend: "A:Open  B:Back ..." as "A : Open" in columns, filled top to bottom. */
+    char help[sizeof f_help];
+    copy_str(help, sizeof help, f_help);
+    char *tok[16]; int n = 0;
+    for (char *p = help; *p && n < 16; ) {
+        while (*p == ' ') p++;
+        if (!*p) break;
+        tok[n++] = p;
+        char *e = strstr(p, "  ");
+        if (!e) break;
+        *e = '\0'; p = e + 2;
+    }
+    if (n > 0) {
+        int cols = (n + legend_rows - 1) / legend_rows, cw = (GRID_COLS - 4) / cols;
+        for (int i = 0; i < n; i++) {
+            int col = 2 + (i / legend_rows) * cw, row = legend0 + i % legend_rows;
+            char *colon = strchr(tok[i], ':');
+            if (colon && colon != tok[i]) {
+                *colon = '\0';
+                int x = put_text(ren, col, row, tok[i], col + cw - 2, fc);
+                x = put_text(ren, x, row, " : ", col + cw - 2, col_text);
+                put_text(ren, x, row, colon + 1, col + cw - 2, col_text);
+            } else put_text(ren, col, row, tok[i], col + cw - 2, col_text);
+        }
+    }
+    if (note_on && f_note[0]) {
+        int len = (int)utf8_len(f_note);
+        put_text(ren, len < GRID_COLS - 4 ? (GRID_COLS - len) / 2 : 2, note_row, f_note, GRID_COLS - 3, col_text);
+    }
+    return 0;
 }

@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L
 #include "systems.h"
 #include "launcher.h"
 #include <string.h>
@@ -71,7 +72,72 @@ static const system_entry_t systems[] = {
     { NULL,    0,                NULL }
 };
 
+/* Contract table (ReduxOS): filled by systems_load_contract, used instead of `systems` once loaded. */
+#define CONTRACT_MAX 128
+static char c_name[CONTRACT_MAX][32], c_label[CONTRACT_MAX][64], c_exts[CONTRACT_MAX][96];
+static system_entry_t contract[CONTRACT_MAX + 1];
+static int use_contract;
+
+int systems_load_contract(FILE *list) {
+    if (!list) return -1;
+    char line[512];
+    int n = 0;
+    while (n < CONTRACT_MAX && fgets(line, sizeof line, list)) {
+        line[strcspn(line, "\r\n")] = '\0';
+        char *f[5] = { line, NULL, NULL, NULL, NULL };
+        for (int i = 1; i < 5; i++) {
+            char *t = f[i - 1] ? strchr(f[i - 1], '\t') : NULL;
+            if (!t) break;
+            *t = '\0';
+            f[i] = t + 1;
+        }
+        if (!f[2] || strcmp(f[2], "ready") != 0) continue;
+        size_t ln = strlen(f[0]);
+        if (ln == 0 || ln >= sizeof c_name[0] || strchr(f[0], '/')) continue;
+        memcpy(c_name[n], f[0], ln + 1);
+        snprintf(c_label[n], sizeof c_label[n], "%s", f[1]);
+        snprintf(c_exts[n], sizeof c_exts[n], "%s", f[4] ? f[4] : "");
+        contract[n].name = c_name[n];
+        contract[n].target = LAUNCH_REDUX_RUN;
+        contract[n].core_or_path = c_name[n];
+        n++;
+    }
+    contract[n].name = NULL;
+    use_contract = 1;
+    return n;
+}
+
+int systems_contract_init(const char *cmd) {
+    /* Contract mode even on failure: an empty table offers nothing, never the stock paths. */
+    contract[0].name = NULL;
+    use_contract = 1;
+    FILE *p = popen(cmd ? cmd : "redux-run --list 2>/dev/null", "r");
+    if (!p) return -1;
+    int n = systems_load_contract(p);
+    if (pclose(p) != 0 && n <= 0) return -1;
+    return n;
+}
+
+const char *systems_label(const char *name) {
+    if (!use_contract || !name) return NULL;
+    for (int i = 0; contract[i].name; i++)
+        if (strcmp(contract[i].name, name) == 0) return c_label[i];
+    return NULL;
+}
+
+const char *systems_exts(const char *name) {
+    if (!use_contract || !name) return NULL;
+    for (int i = 0; contract[i].name; i++)
+        if (strcmp(contract[i].name, name) == 0) return c_exts[i][0] ? c_exts[i] : NULL;
+    return NULL;
+}
+
 const system_entry_t *systems_lookup(const char *name) {
+    if (use_contract) {
+        for (const system_entry_t *s = contract; s->name; s++)
+            if (strcmp(s->name, name) == 0) return s;
+        return NULL;
+    }
     for (const system_entry_t *s = systems; s->name; s++)
         if (strcmp(s->name, name) == 0)
             return s;

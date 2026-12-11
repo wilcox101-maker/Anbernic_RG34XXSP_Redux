@@ -264,6 +264,9 @@ target_include_directories(test_bootscreen PRIVATE src)
 # Ports known-ports table (no SDL needed): ./test_ports, exit code 0 = pass.
 add_executable(test_ports tests/test_ports.c src/romscan.c src/systems.c src/launcher.c src/ports.c)
 target_include_directories(test_ports PRIVATE src)
+# ReduxOS launch contract, menu side (redux-run --list, request line, extensions): ./test_contract.
+add_executable(test_contract tests/test_contract.c src/romscan.c src/systems.c src/launcher.c src/ports.c)
+target_include_directories(test_contract PRIVATE src)
 
 # Desktop test for the F2 launcher (no SDL needed): run ./test_launcher, exit code 0 = pass.
 add_executable(test_launcher tests/test_launcher.c src/launcher.c)

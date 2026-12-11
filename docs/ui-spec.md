@@ -101,21 +101,33 @@ Every mock-up is exactly 30 rows × 90 columns: title (row 0), box top border (r
 
 ## 3. Mock-up 1 — Main menu
 
+**On the device the menu draws the Setup Utility frame** (Dale 2026-12-11, hard-coded; reference
+ReduxOS `assets/brand/ui/menu-main.png`): a double-line frame, the centred title
+`RG34XXSP Redux Setup Utility  -  <page>` (Main: the version; other screens: the breadcrumb), the
+body, a two-row key legend (`A : Open`) and a one-line note. Main shows the twelve items below in
+two columns of six (`►` on items that open a page); Left/Right move between the columns. Colours
+come from **Settings > UI > Color Scheme** (Setup Blue default, Amber, Bronze, Green, Classic,
+Custom = the colour rows), as in the Windows 3.1 Colors panel. The frame is drawn at render time
+from the same 90 × 30 cells, so the mock-ups in this file (the text dump, `--dump`) are unchanged
+in shape; `--shots DIR` saves what the panel shows. Header/footer/window sizes other than Default
+draw the classic box below.
+
+
 ```
 RG34XXSP Redux  v0.1-dev - dev                                      BAT 87% CHG WIFI 12:34
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │▓▓ Game Room                                                                            │
+│   App Center                                                                           │
 │   Music                                                                                │
 │   Video                                                                                │
 │   Documents                                                                            │
 │   File Manager                                                                         │
-│   Apps                                                                                 │
 │   Internet                                                                             │
 │   Network                                                                              │
 │   Settings                                                                             │
 │   Engineering Mode                                                                     │
-│                                                                                        │
-│                                                                                        │
+│   Restart                                                                              │
+│   Power Off                                                                            │
 │                                                                                        │
 │                                                                                        │
 │                                                                                        │
