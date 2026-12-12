@@ -26,7 +26,7 @@ const uis_color_t uis_colors[UIS_COLORS] = {
 };
 
 static const char *const keys[UIS_COUNT] = { "header", "footer", "window", "text", "hftext", "wincolor" };
-/* Setup Utility colours (Dale 2026-12-11): yellow menu text, white title and frame, on VGA blue. */
+/* Setup Utility colours (the owner 2026-12-11): yellow menu text, white title and frame, on VGA blue. */
 static const int defaults[UIS_COUNT] = { 0, 0, 0, 14, UIS_WHITE, 1 };
 static const int maxes[UIS_COUNT] = { 1, 1, 2, UIS_COLORS - 1, UIS_COLORS - 1, UIS_COLORS - 1 };
 

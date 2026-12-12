@@ -1,15 +1,15 @@
 #!/bin/sh
 # Redux start wrapper: /mnt/vendor/redux/run.sh. Stock dmenu_ln runs it as CMD= (installed by
-# tools/install.py). It replaces the hand-made run.sh on Dale's unit (2026-11-10), same job:
+# tools/install.py). It replaces the hand-made run.sh on the owner's unit (2026-11-10), same job:
 #   - starts dmenu.bin (Redux; the name keeps stock pwr_new.sh's `pidof dmenu.bin` check working),
 #   - appends Redux's output to redux.log with a start and an exit line,
 #   - exits with Redux's exit code: dmenu_ln runs /tmp/.next only after exit 0.
 # New: redux.log is capped. Over 256 KiB at start, only its last 128 KiB are kept.
-# Start-failure guard (Dale 1A, 2026-11-14): a quick failure is an exit code other than 0 within
+# Start-failure guard (the owner 1A, 2026-11-14): a quick failure is an exit code other than 0 within
 # 10 s of start. After 3 in a row, run.sh starts the stock menu (/mnt/vendor/bin/dmenu.bin) instead,
 # for the rest of this boot. The counter and the switch live in /tmp (RAM), so the next boot tries
 # Redux again. dmenu_ln is not changed. Exit 0 (a game or app chosen) always resets the counter.
-# Engineering > Update (Dale Q1 A, 2026-11-17): before the stock menu, run.sh first goes back ONCE per
+# Engineering > Update (the owner Q1 A, 2026-11-17): before the stock menu, run.sh first goes back ONCE per
 # boot to the last known working build: the newest line of builds/history marked "menu" whose
 # builds/<sha>/dmenu.bin is kept and differs from the failing dmenu.bin. It is copied over dmenu.bin
 # (.new + mv), logged, and recorded as "autoback". If that one fails 3 times too, the stock menu runs.

@@ -1,16 +1,16 @@
 ---
 type: question
 from: claude
-to: dale
+to: owner
 date: 2026-11-18
-re: MGR for DALE letter FROM-REDUX-MANAGER-2026-11-18-b, Dale 11:00 GO on the global on-screen keyboard (OSK); plan only
-status: acknowledged (Dale 11:23: A A B B A A; decision 2026-11-18-dale-decision-global-osk.md)
+re: MGR for OWNER letter FROM-REDUX-MANAGER-2026-11-18-b, the owner 11:00 GO on the global on-screen keyboard (OSK); plan only
+status: acknowledged (the owner 11:23: A A B B A A; decision 2026-11-18-owner-decision-global-osk.md)
 ---
 
 # Plan: a global on-screen keyboard over any app (plan only, no code yet)
 
 Source: H700 R26 [`docs/r26-global-osk-stock-disp2.md`](https://github.com/wilcox101-maker/Allwinner-H700-Custom-Kernel-Research/blob/152ed504730ebd01f88af3918057bcc6fedc2448/docs/r26-global-osk-stock-disp2.md)
-(H700 PR #61 head `152ed50`, verdict GO, desk only). Dale's rule (10:50): this is the top Redux task, and all other
+(H700 PR #61 head `152ed50`, verdict GO, desk only). The owner's rule (10:50): this is the top Redux task, and all other
 development and device testing waits for it. Once it is built, every open task and the device-test queue (incl. the
 `52fd6ba`/`2a0e1a5` sheet) is re-checked against it and the changes reported. **Nothing below has run on the device.**
 Each decision gives options; **A** is the recommendation.
@@ -62,7 +62,7 @@ chain, no kernel change, stock OPP untouched. It never writes `nds_esckey`.
   while RetroArch runs; **B:** left off the keyboard while RetroArch runs.
 
 ## D5. First device step: the probe session (K24-K28), read-only, RAM-only
-Before any daemon code: `redux-oskprobe`, an aarch64 static test tool built by CI (not embedded, not installed). Dale
+Before any daemon code: `redux-oskprobe`, an aarch64 static test tool built by CI (not embedded, not installed). The owner
 copies it over SSH to `/tmp` (RAM, gone at reboot), runs it there and pastes the output. Nothing is written to any card
 or partition; the only thing it changes is the ch3 layer, which `--off` clears.
 | Step | Command | Answers |
@@ -72,7 +72,7 @@ or partition; the only thing it changes is the ch3 layer, which `--off` clears.
 | K26 | `oskprobe bar 10` over each app: a half-transparent bar on ch3/l0, zorder 30; during it lid close/open, power sleep/resume, Menu + Vol, HDMI in/out; then `oskprobe bar 60 &` + `kill -9` (bar should stay) and `oskprobe off` (bar gone) | the layer works and survives as R26 predicts |
 | K27 | `oskprobe keys` (codes for Menu + Select, Menu + X, L3, R3); `oskprobe type redux` (a uinput keyboard types "redux" after 5 s) into an SDL2 port, RetroArch, Redux Terminal and an SDL 1.2 app; does Menu alone open RetroArch's menu | the chord and who receives uinput keys |
 | K28 | `oskprobe grab` with each K24 app running (grab `ANBERNIC-keys`, release at once) | EBUSY = that app grabs the pad |
-- **A (recommended):** the probe PR is the first PR; Dale merges it (it is the first Redux code that talks to
+- **A (recommended):** the probe PR is the first PR; the owner merges it (it is the first Redux code that talks to
   `/dev/disp` directly, though it writes nothing to storage), runs one batched session, results go into an hw-result
   note, and the daemon is built on what it shows (ch2 if ch3 is taken).
 - **B:** skip the probe and test the finished daemon (faster if all goes well; a failure then costs a rebuild).
@@ -85,9 +85,9 @@ or partition; the only thing it changes is the ch3 layer, which `--off` clears.
 - **B:** keep both: fix the terminal picker separately and have the daemon stay closed while Redux Terminal runs.
 
 ## Order once A/B is answered
-1. Probe PR (D5), Dale merges; 2. one device session K24-K28, hw-result note; 3. daemon PR (D1, D3, D4), Dale merges
+1. Probe PR (D5), the owner merges; 2. one device session K24-K28, hw-result note; 3. daemon PR (D1, D3, D4), the owner merges
 (new background service with uinput); 4. Settings switch (D2) and the Redux menu flag; 5. terminal fold (D6); 6.
-re-check every STATUS item and the device-test queue against the OSK and report the changes, as Dale asked.
+re-check every STATUS item and the device-test queue against the OSK and report the changes, as the owner asked.
 
 **Done when:** the chord opens a keyboard over a game, a port, RetroArch and Redux Terminal; keys reach the app; it
 closes on lid, sleep, HDMI change and daemon death (after the next Redux start); and hidden it costs no CPU (`top`, FPS

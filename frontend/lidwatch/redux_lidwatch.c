@@ -1,5 +1,5 @@
 /* redux-lidwatch: runs beside a RetroArch game (F4 step 4, notes/2026-11-16-claude-decision-f4-save-flush.md, A).
-   Stock already suspends on lid close in a game (Dale, 2026-11-16 13:53); this only makes sure the
+   Stock already suspends on lid close in a game (the owner, 2026-11-16 13:53); this only makes sure the
    game's in-game saves reach the card first. On lid close (event0 KEY_INSERT down) it sends
    RetroArch "SAVE_FILES" over its network command port, then sync(). It never suspends, never
    writes a file itself and never grabs the device (stock keeps every event).

@@ -1,5 +1,5 @@
 /* redux_vsync: a small LD_PRELOAD library that waits for the next vertical blank before an SDL
-   app shows a frame. Redux preloads it only for SimpleTerminal (Dale's decision 2026-11-14, option B).
+   app shows a frame. Redux preloads it only for SimpleTerminal (the owner's decision 2026-11-14, option B).
    Stock SDL 2.0.12 presents without vsync and SDL_RENDER_VSYNC has no effect on the device.
 
    SimpleTerminal is a 32-bit ARM (armhf) program using SDL 1.2, so the copy embedded in the device

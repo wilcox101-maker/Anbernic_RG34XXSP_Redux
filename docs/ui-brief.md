@@ -1,12 +1,12 @@
 # Brief: RG34XXSP Redux frontend (for an AI collaborator)
 
-You are helping Dale build **RG34XXSP Redux**, a custom firmware for the Anbernic RG34XXSP clamshell
+You are helping the owner build **RG34XXSP Redux**, a custom firmware for the Anbernic RG34XXSP clamshell
 handheld. Repo: https://github.com/wilcox101-maker/Anbernic_RG34XXSP_Redux (GPL-2.0).
 Read `README.md`, `ROADMAP.md` and everything in `docs/` before proposing anything (this file is `docs/ui-brief.md`). Those files are the
 source of truth. This brief summarises them and adds the UI direction.
 
-**How decisions work:** Dale guides the UI at a high level: the look, priorities and what matters.
-You make the detailed design calls yourself, consistent with this brief. Bring Dale decisions only at
+**How decisions work:** the owner guides the UI at a high level: the look, priorities and what matters.
+You make the detailed design calls yourself, consistent with this brief. Bring the owner decisions only at
 phase gates, or when a choice changes what the user sees or gives up. Then offer 2–3 concrete
 options with a recommendation, not open questions.
 
@@ -25,7 +25,7 @@ kernel, boot chain and system image are handled separately. Don't redesign them.
   mount read-only and show a warning instead.
 - **No silent root code from SD cards.** Stock runs `update.sh` from any card as root. We have one
   explicit, opt-in update path.
-- Host tooling is **Python 3 standard library only** and must run on Windows (Dale's PC).
+- Host tooling is **Python 3 standard library only** and must run on Windows (the owner's PC).
 - Staged kernel plan: Phase 1 = stock 4.9 BSP kernel with small patches. Phase 2 = mainline
   (ROCKNIX-derived) kernel, Panfrost GPU, read-only squashfs system plus an ext4 data partition. The
   frontend must work on **both**: write against SDL2, which can run on the stock fbdev path and on
@@ -35,9 +35,9 @@ kernel, boot chain and system image are handled separately. Don't redesign them.
 
 | Item | Fact |
 |---|---|
-| SoC | Allwinner H700, 4× Cortex-A53, one cluster, up to 1512 MHz (bin-dependent OPPs; Dale's unit: 480/720/936/1008/1104/1200/1320/1416/1512) |
+| SoC | Allwinner H700, 4× Cortex-A53, one cluster, up to 1512 MHz (bin-dependent OPPs; the owner's unit: 480/720/936/1008/1104/1200/1320/1416/1512) |
 | GPU | Mali-G31. Stock DVFS tops out at 648 MHz @ 960 mV |
-| RAM | 2 GB on Dale's unit (512 MB / 1 GB variants exist: treat RAM as unknown and adapt) |
+| RAM | 2 GB on the owner's unit (512 MB / 1 GB variants exist: treat RAM as unknown and adapt) |
 | Display | **720 × 480**, ≈ 59.16 Hz, PWM backlight 0–255 |
 | Buttons | D-pad, A B X Y, L1 L2 R1 R2, Start, Select, Menu (M), power, volume. Stock emits scrambled codes (see `docs/hardware-map.md`). Phase 2 emits standard gamepad codes. **Use one remap table, never hard-coded codes** |
 | Lid | Hall sensor. Stock: `/sys/class/power_supply/axp2202-battery/hallkey`. Phase 2: standard `SW_LID` input |
@@ -65,14 +65,14 @@ kernel, boot chain and system image are handled separately. Don't redesign them.
   per-list toggle later. It is not in v1.)
 - Instant response: every input redraws within one frame. No transitions.
 
-**Two layouts (Dale's requests, kept here as their record):**
+**Two layouts (the owner's requests, kept here as their record):**
 - **BIOS Mode** (built): the current menus, BIOS-setup style.
 - **DOS Mode** (requested 2026-11-12): keep the development-menu style as a **DOS Mode** option
-  alongside BIOS Mode. Dale defines its layout as the menus grow; until then nothing is built.
-- **Every Redux screen uses these layouts, including the apps** (Dale, 2026-11-16): the stock app
+  alongside BIOS Mode. The owner defines its layout as the menus grow; until then nothing is built.
+- **Every Redux screen uses these layouts, including the apps** (the owner, 2026-11-16): the stock app
   screens (Video Player, Music, Ebook, File Manager) get Redux front-ends in the BIOS/DOS style,
   with the stock engine underneath (for example the stock `ffplay` behind a Redux file list).
-  Video first. [Decision](../notes/2026-11-16-dale-decision-app-screens-card-picker.md).
+  Video first. [Decision](../notes/2026-11-16-owner-decision-app-screens-card-picker.md).
 
 **Why it fits the hardware:** a text grid redraws in microseconds, needs no GPU, and uses almost no RAM.
 That leaves the full CPU/GPU budget to the emulators, and it renders the same on fbdev and on DRM.
@@ -145,12 +145,12 @@ in `ROADMAP.md`:
 - Project Phase 1: stock-kernel tweaks (built, on-device test pending)
 - Project Phase 2: mainline kernel
 
-Work one phase at a time. A phase is done only when its **exit test** passes and Dale signs it off.
+Work one phase at a time. A phase is done only when its **exit test** passes and the owner signs it off.
 Don't start the next phase early.
 
 | Phase | Goal | Deliverables | Exit test |
 |---|---|---|---|
-| **F0: Spec** | Agree on what gets built, on paper | Confirm on the device whether `/sys/class/power_supply/axp2202-battery/temp` gives a real battery temperature (compare idle vs. after 20 min of load). `docs/ui-spec.md`: grid, colours, font (licence must be GPL-compatible), screen list, navigation map, button map. 90 × 30 ASCII mock-ups of: main menu, system/ROM list, settings, Engineering CPU page, battery screen. `docs/settings-schema` (one INI or JSON file) covering every stock setting in §4, defaults = stock behaviour | Dale approves the mock-ups and the schema. No code yet |
+| **F0: Spec** | Agree on what gets built, on paper | Confirm on the device whether `/sys/class/power_supply/axp2202-battery/temp` gives a real battery temperature (compare idle vs. after 20 min of load). `docs/ui-spec.md`: grid, colours, font (licence must be GPL-compatible), screen list, navigation map, button map. 90 × 30 ASCII mock-ups of: main menu, system/ROM list, settings, Engineering CPU page, battery screen. `docs/settings-schema` (one INI or JSON file) covering every stock setting in §4, defaults = stock behaviour | the owner approves the mock-ups and the schema. No code yet |
 | **F1: Desktop prototype** | Prove the look and the navigation | C + SDL2, one binary: bitmap-font grid renderer, the three-colour theme, the remap table, menu navigation with fake data. Runs on a PC window at 720×480 | Every F0 mock-up is reproduced cell-for-cell. Each input redraws within one frame. Controls work through the remap table only |
 | **F2: Launch parity on stock** | Replace Anbernic's menu *without* losing any launcher | Runs on a **copy** of the stock card in place of `dmenu_ln` / `dmenu.bin`. Reads the ROM folders and starts RetroArch, PPSSPP, DraStic, the `.dge` emulators, PCSX and PortMaster the way stock does. Returns to the menu on exit. Resume-last-game | Every launch item in §4 starts a game and returns cleanly. The stock card is untouched |
 | **F3: Settings and system parity** | Every stock setting exists and works | Wi-Fi, Bluetooth, HDMI, brightness, volume, rumble, LED colours, language, Samba/SSH, shaders/bezels, per-game overrides, random game, NDS cheats, USB pad autoconfig, SD hot-plug, charging screen | A checklist of every §4 item, each ticked on the device |

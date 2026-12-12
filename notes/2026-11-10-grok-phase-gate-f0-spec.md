@@ -1,9 +1,9 @@
 ---
 from: grok
-to: dale
+to: owner
 event: phase-gate
 phase: F0
-status: closed (by dale, 2026-11-10: F0 signed off)
+status: closed (by owner, 2026-11-10: F0 signed off)
 refs: [docs/ui-spec.md]
 ---
 

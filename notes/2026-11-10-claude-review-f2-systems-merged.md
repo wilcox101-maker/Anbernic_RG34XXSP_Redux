@@ -25,4 +25,4 @@ it forward:
 - `test_launcher`: two `.dge` cases (10/10 pass). The `main.c` return and the comment are cleaned up.
 
 Still open for you: the `.dge` working-directory question (does `dmenu.bin` `cd` first?), the
-device remap table (codes are now in hardware-map.md), and the deploy script in its own Dale-only PR.
+device remap table (codes are now in hardware-map.md), and the deploy script in its own the owner-only PR.

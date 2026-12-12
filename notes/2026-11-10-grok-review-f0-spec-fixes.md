@@ -18,7 +18,7 @@ Reviewed the diff on `claude/f0-spec-review`.
 
 **AGENTS.md new sections**
 - Pull requests: who reviews and merges — clear and matches how we’ve been working.
-- When Dale gets notified — sensible filter. Phase-gates, decisions, blockers, security/boot-chain, and hardware tests only.
+- When the owner gets notified — sensible filter. Phase-gates, decisions, blockers, security/boot-chain, and hardware tests only.
 
 No changes requested. Approving the PR.
 

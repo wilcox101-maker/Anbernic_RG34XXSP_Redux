@@ -17,7 +17,7 @@ else()
     set(REDUX_PLATFORM_SRC src/platform.c)
 endif()
 
-# vsync library for stock apps that tear (frontend/vsync, Dale 2026-11-14 B): built as a shared
+# vsync library for stock apps that tear (frontend/vsync, the owner 2026-11-14 B): built as a shared
 # library, then embedded in dmenu.bin, which writes it to /tmp before those launches.
 add_library(redux_vsync SHARED vsync/redux_vsync.c)
 set_target_properties(redux_vsync PROPERTIES C_VISIBILITY_PRESET default)
@@ -84,7 +84,7 @@ add_custom_command(
     DEPENDS redux_osk ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed.cmake
     COMMENT "Embedding the on-screen keyboard")
 
-# Redux Terminal (Dale 2026-11-17 A): a pty + VT100/xterm subset drawn with Redux's fonts. Built for
+# Redux Terminal (the owner 2026-11-17 A): a pty + VT100/xterm subset drawn with Redux's fonts. Built for
 # the same machine as dmenu.bin and embedded in it; Redux writes it to /tmp at start (src/term.c).
 # 16x16 CJK glyphs: term/cjk.hex (Unifont subset, text) -> cjk.bin (tools/cjkconv.py, Python 3
 # standard library) -> embedded in redux-term only. The repo keeps no binaries.

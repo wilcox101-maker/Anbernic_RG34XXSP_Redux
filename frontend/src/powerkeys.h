@@ -3,7 +3,7 @@
 
 /* Power key and lid on event0, as plain logic (no device, testable on the desktop).
    Feed it every event0 EV_KEY event; it says when to run stock's power-key path or its
-   lid/timeout path (pwr_new.sh / pwr_new.sh auto). F4 step 1, notes/2026-11-16-dale-decision-f4-plan.md. */
+   lid/timeout path (pwr_new.sh / pwr_new.sh auto). F4 step 1, notes/2026-11-16-owner-decision-f4-plan.md. */
 
 #define POWERKEYS_BOOT_IGNORE_MS 5000   /* a lid closing this soon after start is ignored until
                                            it opens and closes again (stuck sensor at boot) */

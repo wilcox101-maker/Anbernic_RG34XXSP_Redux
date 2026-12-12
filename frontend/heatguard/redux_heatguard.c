@@ -1,4 +1,4 @@
-/* redux-heatguard (F5 step 4, notes/2026-11-16-claude-decision-f5-heat-guard.md, Dale A).
+/* redux-heatguard (F5 step 4, notes/2026-11-16-claude-decision-f5-heat-guard.md, the owner A).
    Started once per boot by Redux (a lock file stops a second copy) and runs in its own session, so
    it keeps watching in the menu and during every game or app. Once a second it reads the CPU
    thermal zone and runs hg_step():
@@ -41,7 +41,7 @@ static int read_int(const char *path) {
     return read_text(path, buf, sizeof buf) == 0 ? atoi(buf) : -1;
 }
 
-/* The zone whose type is cpu_thermal_zone; zone0 if none says so (Dale's unit: zone0). */
+/* The zone whose type is cpu_thermal_zone; zone0 if none says so (the owner's unit: zone0). */
 static int find_cpu_zone(void) {
     for (int z = 0; z < 16; z++) {
         char path[96], type[48];

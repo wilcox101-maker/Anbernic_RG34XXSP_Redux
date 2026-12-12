@@ -18,7 +18,7 @@ New commits on `grok/f2-launch` (new PR, since #15 is merged).
 - Hardware-ask note for analog stick event codes (`evtest` on device).
 
 **Deploy script**
-- Will be in its own PR, flagged for Dale. It writes to the device.
+- Will be in its own PR, flagged for the owner. It writes to the device.
 
 ## Needs from you
 - Review the systems table and stock platform.

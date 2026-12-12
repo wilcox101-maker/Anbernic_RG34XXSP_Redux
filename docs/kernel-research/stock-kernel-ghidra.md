@@ -1,6 +1,6 @@
 # Stock 4.9 kernel in Ghidra: function map
 
-Desk research, 2026-11-14. Dale's Ghidra 12.2 project on DLN-DALEW2
+Desk research, 2026-11-14. The owner's Ghidra 12.2 project on the home PC
 (`REA\BootImage\ghidra-project\RG34XXSP-V106-kernel`). Input: the kernel `Image` from the **V1.0.6**
 stock `boot.img` (`Linux version 4.9.170 … #9 SMP PREEMPT Tue May 26 15:49:58 CST 2026`), loaded as raw
 AARCH64 at `0xffffff8008080000` (the kernel's link address; `CONFIG_ARM64_VA_BITS=39`).
@@ -9,7 +9,7 @@ all 36,849 functions in the project are named. Earlier names guessed from `__fun
 480 functions; this page now uses the kallsyms names. Addresses are for **this build only**.
 No Anbernic code is reproduced here; names, addresses, constants and behaviour only.
 Tags: **[G]** static analysis of this kernel (Ghidra 12.2; kallsyms; relocation table), **[D]** device tree,
-strings or build config, **[V]** device-verified (only with a Dale hw-result note), **[N]** no public source we know
+strings or build config, **[V]** device-verified (only with an owner hw-result note), **[N]** no public source we know
 of (list in the H700 repo `docs/ghidra-plan.md`). Nothing here is [V] yet.
 
 ## Where to look, by Redux topic
@@ -34,7 +34,7 @@ of (list in the H700 repo `docs/ghidra-plan.md`). Nothing here is [V] yet.
   `tests/test_kallsyms_49.py`): **90,760 symbols**, 41,939 of them code. In this build every table is padded
   to 256 bytes, and `kallsyms_relative_base` reads 0 in the Image because the kernel is relocatable (a boot-time
   fixup fills it); the base is `_text` = `0xffffff8008080000`. That is why the first attempt found nothing.
-- Cross-check (Dale's decision, 2026-11-15): `vmlinux-to-elf` 1.4.0 finds the same tables and base and gives
+- Cross-check (the owner's decision, 2026-11-15): `vmlinux-to-elf` 1.4.0 finds the same tables and base and gives
   the **identical** symbol list (90,759 address+name pairs, 0 differences). Its ELF is
   `REA\BootImage\kallsyms\Image-v106-kallsyms.elf` (new file; the stock `Image` is unchanged).
 - Against Ghidra's 36,849 functions: **36,271 start exactly at a kallsyms code symbol**; the other 578 are pieces
@@ -131,10 +131,10 @@ cpufreq-nvmem driver). At the top it uses **lower voltages than stock H700**: 14
 patch 0200 only drops 1032 MHz, opens 1320 MHz to one more grade and marks 1512 MHz as turbo.
 How mainline's grade numbers map to stock's `opp-supported-hw` bits is **not established**.
 
-Decided 2026-11-14 (notes/2026-11-14-dale-decision-mainline-cpu-table.md, option 2): on mainline Redux uses
-ROCKNIX's H700 table, 1512 MHz only through Expert Mode, lower voltages accepted after a stress test on Dale's
+Decided 2026-11-14 (notes/2026-11-14-owner-decision-mainline-cpu-table.md, option 2): on mainline Redux uses
+ROCKNIX's H700 table, 1512 MHz only through Expert Mode, lower voltages accepted after a stress test on the owner's
 unit. The bin mapping is still needed for that test; check the unit's grade on the device
-(`/sys/devices/system/cpu/cpu0/cpufreq/scaling_available_frequencies` on stock shows Dale's unit's bin).
+(`/sys/devices/system/cpu/cpu0/cpufreq/scaling_available_frequencies` on stock shows the owner's unit's bin).
 
 ## Sleep path (G1, 2026-11-15)
 **Answer: stock sleep is real suspend-to-RAM handed to firmware** (PSCI `SYSTEM_SUSPEND` to the ATF/BL31), not
@@ -206,7 +206,7 @@ Other facts for Redux on stock [G][D]:
 - **Headphone jack** PI3 (200 ms debounce), speaker amp PI5 with a 100 ms on-delay (G5).
 - **Buttons** [D][N]: the stock DT names PA3 "x" (code 306) and PA2 "y" (307), the reverse of Redux's stock remap table
   (306 = Y, 307 = X), which Redux uses on the device. Probably a DT label mix-up; one `evtest` press settles it.
-- **CPU:** Dale's fuse value decides whether mainline would run his chip above stock's top step (G2; Phase 2).
+- **CPU:** the owner's fuse value decides whether mainline would run his chip above stock's top step (G2; Phase 2).
 
 Device checks (optional, on stock; all read-only except the `moto` line):
 - `ls /sys/class/power_supply/axp2202-battery/` and `cat hallkey spk_state otg_id display_id boot_mode`.

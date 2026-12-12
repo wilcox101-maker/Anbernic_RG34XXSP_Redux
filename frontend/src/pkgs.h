@@ -2,7 +2,7 @@
 #define REDUX_PKGS_H
 #include <stddef.h>
 
-/* Settings > System > Packages (Dale 2026-11-17 A): install or remove the Ubuntu packages listed in
+/* Settings > System > Packages (the owner 2026-11-17 A): install or remove the Ubuntu packages listed in
    tools/extras.ini (embedded at build time), on the device, over Wi-Fi. Same safety as
    tools/extras.py: apt-get update, simulate, REFUSE if anything already installed would change
    version, never upgrade, --no-install-recommends. Remove: only a catalog package, and only if the
@@ -17,7 +17,7 @@ int  pkgs_count(void);
 const char *pkgs_name(int i);
 const char *pkgs_desc(int i);
 
-/* Apps row for a catalog package (Dale 2026-11-17 A): `app = <row name>` and `launch = <redux-term
+/* Apps row for a catalog package (the owner 2026-11-17 A): `app = <row name>` and `launch = <redux-term
    arguments>` in extras.ini; empty when the package has none. `binary` is the program the
    functional check runs; Apps uses it to see whether the package is installed. */
 const char *pkgs_app(int i);
@@ -38,7 +38,7 @@ typedef int (*pkgs_run_fn)(const char *cmd);
 void pkgs_set_run(pkgs_run_fn fn);
 void pkgs_set_log(const char *path);
 
-/* Install or remove in Redux Terminal (Dale 2026-11-17 A): write a bash script with the same safety
+/* Install or remove in Redux Terminal (the owner 2026-11-17 A): write a bash script with the same safety
    steps whose output goes to the screen and to packages.log, for `redux-term --hold -e /bin/bash
    <path>`. Exit 0 done, 2 no package list, 3 refused, else apt failed. */
 #define PKGS_SCRIPT "/tmp/redux-pkg.sh"

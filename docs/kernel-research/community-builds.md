@@ -1,7 +1,7 @@
 # Community mainline builds for H700 handhelds
 
 Deep reads of other people's mainline builds, to reuse what they learned. Read-only clones,
-2026-11-13. Nothing copied into this repo; nothing run on Dale's device.
+2026-11-13. Nothing copied into this repo; nothing run on the owner's device.
 
 ## GregoryPletnev/rg35xxh-debian13 (High)
 https://github.com/GregoryPletnev/rg35xxh-debian13 — `5861b51`, 2026-10-29, 2 commits, MIT.
@@ -24,7 +24,7 @@ both Phase 2 and the Ubuntu track (U2): a plain distro userland on our own kerne
 | Image | MBR: p1 FAT32 256 MiB (`Image`, DTBs, `boot.scr`), p2 ext4 rootfs; U-Boot at 8 KiB | Different from stock (p1 = Roms on ours). Never reuse its `dd` on a stock card |
 | Rootfs | `mmdebstrap --variant=minbase` trixie: systemd, networkd/resolved/timesyncd, **zram via `systemd-zram-generator` (ram/2)**, openssh, wpa_supplicant, alsa, triggerhappy (volume keys), first-boot units (grow root, SSH keys, mixer, Wi-Fi from `/boot/wifi.txt`) | A ready pattern for track U2. ZRAM works on mainline here (Redux decided ZRAM for 1.x) |
 | GPU | Mesa from **trixie-backports (26.x)**: panvk about 3× faster than trixie's 25.0.7 on the Mali-G31 (author's Shadeburn test); `cage` Wayland kiosk | For the Ubuntu track: Noble's stock Mesa is older; plan on a newer Mesa (PPA or own build) |
-| Security | Root password default `rg35xxh`, root SSH login, baked-in keys | Not acceptable for Redux (security items need Dale) |
+| Security | Root password default `rg35xxh`, root SSH login, baked-in keys | Not acceptable for Redux (security items need the owner) |
 
 **Not reproducible from the repo alone:** the scripts expect a TF-A build, a base kernel `.config`
 (`build/k712/.config`), firmware from a Buildroot tree and a ROCKNIX checkout in `$W`, none of which
@@ -54,7 +54,7 @@ touches the same stock system Beta runs on.
 |---|---|---|
 | System Booster | Timezone UTC + `en_US.UTF-8`; replaces `sources.list` with `ports.ubuntu.com` jammy (drops the stock mirrors); removes `unattended-upgrades`; sysctl (`swappiness 10`, `vfs_cache_pressure 50`, dirty ratios 15/5, NMI watchdog off); journald in RAM (4 MiB cap); `/tmp` and `/var/tmp` as tmpfs; disables ModemManager, rsyslog, cron, timesyncd, NM-wait-online, apt-daily, motd-news; on every boot sets the governor (schedutil first), `mq-deadline` and `read_ahead_kb 128` on mmcblk0/1, renices `dmenu.bin`, drops caches; backs up configs once | Good list to measure in Phase 1 (boot time, idle drain). Overlaps Redux: Redux's initramfs already sets schedutil. **Conflicts:** it turns Wi-Fi power save **on**, while ROCKNIX turns it off for rtw88/8821CS; check on our chip before copying |
 | — partition step | `parted resizepart 7 100%` + `resize2fs` on `mmcblk0p7`, assuming p1 = FAT32 boot … p7 = user data | **Wrong layout for the RG34XXSP**: here p1 is the exFAT Roms partition and p7 is `UDISK` (`docs/stock-boot-chain.md`). Its guards (devices exist, ≥ 1 MiB free) probably make it skip on our cards, but Redux must never run it. Hard rule: never touch p1, never auto-format |
-| SSH Enabler | Installs `openssh-server`, `PermitRootLogin yes`, `StrictModes no`, password auth, **sets root's password to `root`** | Not acceptable for Redux (security items need Dale; the PC-link decision requires a password and local network only) |
+| SSH Enabler | Installs `openssh-server`, `PermitRootLogin yes`, `StrictModes no`, password auth, **sets root's password to `root`** | Not acceptable for Redux (security items need the owner; the PC-link decision requires a password and local network only) |
 | The Real Retro theme | Copies its `res1`/`res2` icons, wallpapers, loading screens over `/mnt/vendor`, and mounts `mmcblk0p2` to replace `bootlogo.bmp`, **without a backup**. Its logo is 640×480 **32-bit** BMP (1,228,938 bytes) | Confirms the community uses p2 for the boot logo, as Redux's Boot Screen manager does (with a backup). Stock's logo is 24-bit (921,654 bytes); whether u-boot shows a 32-bit BMP on our unit is unverified, so keep Redux's 24-bit output |
 
 ## mporrato/alpine-h700 and its issue #2 (Medium)

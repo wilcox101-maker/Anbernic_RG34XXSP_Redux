@@ -17,7 +17,7 @@ static int fake_online[4] = { 1, 1, 1, 1 };
 int platform_cpu_online(int cpu)      { return cpu >= 0 && cpu < 4 ? fake_online[cpu] : 0; }
 
 /* Engineering fakes: the CPU mock-up's values (docs/ui-spec.md mock-up 4). */
-static const int fake_opps[] = { 480, 720, 936, 1008, 1104, 1200, 1320, 1416, 1512 };   /* Dale's unit */
+static const int fake_opps[] = { 480, 720, 936, 1008, 1104, 1200, 1320, 1416, 1512 };   /* the owner's unit */
 static const char *fake_govs[] = { "interactive", "conservative", "ondemand", "userspace",
                                    "powersave", "performance", "schedutil" };
 static char fake_gov[ENG_NAME] = "schedutil";
@@ -107,7 +107,7 @@ void platform_sticks(int out[4]) { out[0] = 120; out[1] = -4096; out[2] = 0; out
 int platform_led_rumble_test(void) { return 0; }
 int platform_fsck(const char *dev) { (void)dev; return 0; }
 
-/* F5 step 5 fakes: Dale's unit (hw-result 2026-11-16). */
+/* F5 step 5 fakes: the owner's unit (hw-result 2026-11-16). */
 int platform_gpu_info(eng_gpu_t *g) {
     static const int f[] = { 420, 456, 504, 552, 600, 648 };
     memset(g, 0, sizeof *g);

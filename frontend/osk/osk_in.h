@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * osk_in (KR-3, input side): reads the stock keypad (`ANBERNIC-keys`) without a grab, spots the OSK chord
- * (Menu held, then Select; Dale 2026-11-18 12:47), and while the OSK is open holds EVIOCGRAB and turns the pad into
+ * (Menu held, then Select; the owner 2026-11-18 12:47), and while the OSK is open holds EVIOCGRAB and turns the pad into
  * OSK events (D-pad moves, A types, L1/R1 change page, B or the chord closes; Redux keyboard UI A).
  *
  * Grab timing: EVIOCGRAB is applied (or released) only when no key is held. Taking the grab while Menu/X are down

@@ -32,8 +32,8 @@ prints a check for every catalog and stock tool, and `--check --run` runs it.
 ## Adding a package
 Add a section to `tools/extras.ini` (package name, binary, a version argument, a description).
 
-## Seen on Dale's unit (2026-11-13)
-`--select htop --run` from DLN-DALEW2: apt skipped htop (already installed), 0 upgraded, 0 newly
+## Seen on the owner's unit (2026-11-13)
+`--select htop --run` from the home PC: apt skipped htop (already installed), 0 upgraded, 0 newly
 installed; check `htop | /usr/bin/htop | missing-libs=0 | htop 3.0.5`. The REFUSED path has not
 run on the device (tests only).
 

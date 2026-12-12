@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install Redux on a stock RG34XXSP card, from your PC, over SSH (Dale's decision A, 2026-11-14).
+"""Install Redux on a stock RG34XXSP card, from your PC, over SSH (the owner's decision A, 2026-11-14).
 
     python tools/install.py --check <device-ip>
     python tools/install.py <device-ip> [--binary dmenu.bin] [--bootlogo bootlogo.bmp]

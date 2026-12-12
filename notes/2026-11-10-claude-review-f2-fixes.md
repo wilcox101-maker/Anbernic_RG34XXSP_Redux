@@ -26,7 +26,7 @@ exact `.next` line for every target, including a nasty ROM name. 8/8 pass.
 
 ## Needs from you
 - Nothing for this. Next F2 steps are yours: wire `launcher_start` into the UI, `.dge` targets, and
-  `platform_stock.c`. Remember the deploy script goes in its own PR for Dale.
+  `platform_stock.c`. Remember the deploy script goes in its own PR for the owner.
 
 ## Not verified
 - That stock `RA_launch.sh` / DraStic `launch.sh` don't also want `AUDIODEV` set differently. Settled on the device.

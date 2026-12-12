@@ -213,9 +213,9 @@ int main(int argc, char **argv) {
     launcher_clear_next();
     if (lidwatch_install() == 0) launcher_set_lidwatch(lidwatch_path());   /* F4 step 4 */
     else fprintf(stderr, "warning: could not write %s; no save flush on lid close\n", lidwatch_path());
-    /* Bluetooth chip: stock's menu runs setBluetooth.sh init at boot; Redux does the same (Dale A). */
+    /* Bluetooth chip: stock's menu runs setBluetooth.sh init at boot; Redux does the same (the owner A). */
     if (btchip_at_start()) fprintf(stderr, "bluetooth: setBluetooth.sh init started\n");
-    /* Global on-screen keyboard (Dale 2026-11-18): only when Settings > On-screen Keyboard is On. */
+    /* Global on-screen keyboard (the owner 2026-11-18): only when Settings > On-screen Keyboard is On. */
     if (oskd_at_start() < 0) fprintf(stderr, "warning: on-screen keyboard not started (%s)\n", oskd_path());
     /* Redux Terminal: Apps lists it only while this copy exists (apps_launch checks the path). */
     if (term_install() != 0) fprintf(stderr, "warning: could not write %s\n", term_path());
@@ -252,7 +252,7 @@ int main(int argc, char **argv) {
             ui_draw();
             /* Draw the same frame into every buffer the display backend flips between. On the
                device (Anbernic SDL 2.0.12, page-flipped framebuffer) presenting once left the
-               previous frame in the other buffer, so two highlights showed (Dale, 2026-11-10). */
+               previous frame in the other buffer, so two highlights showed (the owner, 2026-11-10). */
             for (int i = 0; i < PRESENT_BUFFERS; i++) present_frame();
 #ifdef REDUX_PLATFORM_STOCK
             static int menu_seen;

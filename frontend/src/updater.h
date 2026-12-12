@@ -2,15 +2,15 @@
 #define REDUX_UPDATER_H
 #include <stddef.h>
 
-/* Engineering > Update, step 2 (notes/2026-11-17-dale-decision-eng-update.md; security item, Dale
+/* Engineering > Update, step 2 (notes/2026-11-17-owner-decision-eng-update.md; security item, the owner
    merges). Downloads the newest dev build of this repo only, over HTTPS, checks it against the
    release's SHA256SUMS.txt, keeps it in /mnt/vendor/redux/builds/<sha>/, and installs it as
-   dmenu.bin.new + rename, with that build's bootlogo.bmp beside it (Dale 2026-11-17 A). Never
+   dmenu.bin.new + rename, with that build's bootlogo.bmp beside it (the owner 2026-11-17 A). Never
    touches the cards or run.sh; the boot partition is written by bootscreen_install, called by the UI. */
 
 #define UPDATER_URL      "https://github.com/wilcox101-maker/Anbernic_RG34XXSP_Redux/releases/download/dev"
 #define UPDATER_REDUX    "/mnt/vendor/redux"
-#define UPDATER_KEEP     3      /* builds kept (Dale Q2 A) */
+#define UPDATER_KEEP     3      /* builds kept (the owner Q2 A) */
 
 /* Tests: another Redux folder (builds/ goes inside it) and a fetch function instead of wget.
    fetch(url, dest) returns 0 when dest was written. NULL restores the defaults. */

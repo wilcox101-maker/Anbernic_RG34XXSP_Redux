@@ -10,20 +10,20 @@
 #include <dirent.h>
 #include <sys/stat.h>
 
-/* Status column: "verified" only where a device result note backs it (Dale, 2026-11-17: update it as
-   apps pass on the device). Music: notes/2026-11-13-dale-hw-result-app-center-ports-boot.md and
+/* Status column: "verified" only where a device result note backs it (the owner, 2026-11-17: update it as
+   apps pass on the device). Music: notes/2026-11-13-owner-hw-result-app-center-ports-boot.md and
    #185 check 13. Video: #185 check 9 (plays, no buttons). Ebook (TF1): #185 check 16. Terminal and
-   Task Monitor: 11-13 note and #185 check 13. The five Tools: notes/2026-11-13-dale-hw-result-143.md
+   Task Monitor: 11-13 note and #185 check 13. The five Tools: notes/2026-11-13-owner-hw-result-143.md
    (#150). PDF: the stock launch.sh exits without a file argument, so it waits for a file picker. */
 typedef struct {
     const char *name, *status;
     const char *dge;              /* .dge app (launch_target LAUNCH_DGE), or NULL */
     const char *bin, *env, *args; /* or a program run from its own folder (launcher_start_app) */
 } app_t;
-/* Terminal programs run in Redux Terminal (frontend/term; Dale 2026-11-17 A, PR 3 of 3: the apps
+/* Terminal programs run in Redux Terminal (frontend/term; the owner 2026-11-17 A, PR 3 of 3: the apps
    moved over from the stock SimpleTerminal, which Redux no longer starts). main writes it to /tmp
    at start (term.c); it takes -e <command> and --hold (wait for a button after the command ends),
-   and MENU quits. Task Monitor runs htop (/usr/bin/htop, Ubuntu package htop; Dale installed it
+   and MENU quits. Task Monitor runs htop (/usr/bin/htop, Ubuntu package htop; the owner installed it
    with apt, decision 2026-11-13 is htop for all: Settings > System > Packages supplies it). */
 #define TERM_BIN "/tmp/redux-term"
 static const app_t apps[APP_COUNT] = {
@@ -31,14 +31,14 @@ static const app_t apps[APP_COUNT] = {
     [APP_VIDEO]     = { "Video Player", "plays; no buttons", "/mnt/vendor/bin/video/vp.dge" },
     [APP_EBOOK_TF1] = { "Ebook Reader", "verified", "/mnt/vendor/bin/ebook/reader_mmc.dge" },
     [APP_EBOOK_TF2] = { "Ebook Reader", "not verified", "/mnt/vendor/bin/ebook/reader_sdcard.dge" },
-    /* File Manager is Midnight Commander (Dale 2026-11-17: replaces the stock dinguxCommander; mc
+    /* File Manager is Midnight Commander (the owner 2026-11-17: replaces the stock dinguxCommander; mc
        installed with apt, works, shows Chinese file names). Statuses below are "verified" only once
        a device result backs the Redux Terminal launch (they were verified in SimpleTerminal). */
     [APP_FILES]     = { "File Manager", "not verified", NULL, TERM_BIN, "HOME=/root", "-e mc" },
     [APP_PDF]       = { "PDF Reader", "later (needs a file picker)", NULL },
     [APP_TERMINAL]  = { "Terminal", "not verified", NULL, TERM_BIN, "HOME=/root", NULL },
     [APP_TOP]       = { "Task Monitor (htop)", "not verified", NULL, TERM_BIN, "HOME=/root", "-e htop" },
-    /* Tools: stock Ubuntu programs, each seen present with no missing libraries on Dale's unit
+    /* Tools: stock Ubuntu programs, each seen present with no missing libraries on the owner's unit
        (2026-11-13 check). The default ALSA card is the one Redux's volume (amixer) already uses.
        evtest reads the buttons device without grabbing it, so MENU still quits the terminal. */
     [APP_MIXER]        = { "Audio Mixer", "not verified", NULL, TERM_BIN, "HOME=/root", "-e alsamixer" },
@@ -46,7 +46,7 @@ static const app_t apps[APP_COUNT] = {
     [APP_BLUETOOTH]    = { "Bluetooth", "not verified", NULL, TERM_BIN, "HOME=/root", "-e bluetoothctl" },
     [APP_INPUT_TEST]   = { "Input Test", "not verified", NULL, TERM_BIN, "HOME=/root", "-e evtest /dev/input/event1" },
     [APP_SPEAKER_TEST] = { "Speaker Test", "not verified", NULL, TERM_BIN, "HOME=/root", "--hold -e speaker-test -t wav -c 2 -l 1" },
-    /* --off: no logo, so the text fits the terminal width (Dale 12:56: the logo ran off the right).
+    /* --off: no logo, so the text fits the terminal width (the owner 12:56: the logo ran off the right).
        --hold keeps it on screen until a button. */
     [APP_NEOFETCH]     = { "NeoFetch", "not verified", NULL, TERM_BIN, "HOME=/root", "--hold -e neofetch --off" },
 };
@@ -115,9 +115,9 @@ static void card_scan(void) {
 }
 
 /* Rows of the Apps list. File Manager, Music Player and Video Player are left out: they are on Main
-   (Dale, 2026-11-13 12d: A; 2026-11-17: Music and Video too). Audio Mixer and Speaker Test live in
-   Settings > Audio; Task Monitor, Bluetooth, Input Test and Network Setup in Settings (Dale,
-   2026-11-17 11:49). Rows are sorted by name (Dale, 2026-11-17). */
+   (the owner, 2026-11-13 12d: A; 2026-11-17: Music and Video too). Audio Mixer and Speaker Test live in
+   Settings > Audio; Task Monitor, Bluetooth, Input Test and Network Setup in Settings (the owner,
+   2026-11-17 11:49). Rows are sorted by name (the owner, 2026-11-17). */
 static int listed(int i) {
     switch (i) {
     case APP_FILES: case APP_MUSIC: case APP_VIDEO:
@@ -130,7 +130,7 @@ static int listed(int i) {
 }
 
 /* Rows: the hand-written apps above plus every catalog package (tools/extras.ini) that has an
-   `app =` name and a `launch =` line and whose binary is installed (Dale 2026-11-17 A). Those get
+   `app =` name and a `launch =` line and whose binary is installed (the owner 2026-11-17 A). Those get
    ids APP_COUNT + catalog index. The list is rebuilt when Apps opens (apps_rescan). */
 static int order[APPS_MAX_ROWS];
 

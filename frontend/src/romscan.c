@@ -18,7 +18,7 @@ typedef struct {
     char name[ROM_NAME_MAX];
     char path[PATH_MAX_R];
     const char *core;   /* per-entry RetroArch core (Ports); NULL = the system's own */
-    int script;         /* 1 = a card .sh from Roms/PORTS (always listed, Dale A 2026-11-16) */
+    int script;         /* 1 = a card .sh from Roms/PORTS (always listed, the owner A 2026-11-16) */
 } rom_t;
 
 typedef struct {
@@ -30,7 +30,7 @@ typedef struct {
 
 static sys_t g_sys[SYS_MAX];
 static int g_nsys;
-/* Grows as needed: Dale's card has well over 10,000 ROMs across 50+ folders, so a fixed
+/* Grows as needed: the owner's card has well over 10,000 ROMs across 50+ folders, so a fixed
    cap silently dropped whole systems (scan order decided which). */
 static rom_t *g_rom;
 static int g_nrom;
@@ -80,7 +80,7 @@ static const struct { const char *key; const char *title; } titles[] = {
 };
 
 /* Folder name on the card -> systems-table key, used only when the folder
-   name itself is not already a key. Not verified against Dale's card listing. */
+   name itself is not already a key. Not verified against the owner's card listing. */
 static const struct { const char *folder; const char *key; } aliases[] = {
     /* PS goes to RetroArch pcsx_rearmed: the standalone PCSX launch dropped
        straight back to the menu on the device (2026-11-11). NEOGEO is the
@@ -211,7 +211,7 @@ static int scan_dir(const char *dirpath, int begin, const char *key) {
 }
 
 /* PORTS: rows from the known-ports table whose data file exists, plus every other top-level
-   .sh in the folder (below; always, Dale A 2026-11-16). */
+   .sh in the folder (below; always, the owner A 2026-11-16). */
 static int scan_ports(const char *dirpath, int begin) {
     int n = 0;
 #ifndef REDUX_PLATFORM_MAINLINE   /* the known-ports table names stock data paths; ReduxOS runs .sh only */
@@ -230,7 +230,7 @@ static int scan_ports(const char *dirpath, int begin) {
         n++;
     }
 #endif
-    /* Every other top-level .sh (third-party ports, PortMaster), always (Dale A, 2026-11-16). A
+    /* Every other top-level .sh (third-party ports, PortMaster), always (the owner A, 2026-11-16). A
        script named like a known port is skipped: the table already starts that port. */
     {
         DIR *d = opendir(dirpath);
@@ -336,7 +336,7 @@ static const char *g_cache;   /* desktop: off unless a test sets it */
 #endif
 void romscan_set_cache_path(const char *path) { g_cache = path; }
 
-/* Card picker (Dale, 2026-11-16: "Card selection is preferred like stock OS offers").
+/* Card picker (the owner, 2026-11-16: "Card selection is preferred like stock OS offers").
    g_card -1 = all roots merged (one card, REDUX_ROMS, desktop); 0 = TF1; 1 = TF2.
    Each card has its own cache file (<cache>.tf1 / .tf2). */
 #ifdef REDUX_PLATFORM_STOCK

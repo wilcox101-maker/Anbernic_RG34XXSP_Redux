@@ -54,7 +54,7 @@ opening the lid**. Lid-open is not a wake source on stock.
 - A faint flicker on some 1 GB units, "like 50 Hz on 60 Hz". That could be a panel timing mismatch on the new panel
 - The screen is physically 4:3 behind the bezel (the visible area is 3:2)
 
-## Dale's unit (first-hand)
+## The owner's unit (first-hand)
 
 - 2 GB RAM, confirmed in software (original revision)
 - Otherwise stock: no hardware mods. All measurements and limits use stock hardware.

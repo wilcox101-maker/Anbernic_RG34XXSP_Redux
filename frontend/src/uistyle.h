@@ -1,8 +1,8 @@
 #ifndef REDUX_UISTYLE_H
 #define REDUX_UISTYLE_H
 
-/* Settings > UI text sizes and colours (Dale 2026-11-17, plan A:
- * notes/2026-11-17-dale-decision-ui-text-sizes.md).
+/* Settings > UI text sizes and colours (the owner 2026-11-17, plan A:
+ * notes/2026-11-17-owner-decision-ui-text-sizes.md).
  *   Header, footer: Default or Large (twice as tall, same width).
  *   Window (body):  Default, Large (twice as tall), Largest (twice as tall and wide).
  *   Colours: menu text, header/footer text, window background, from the 16 standard VGA colours.

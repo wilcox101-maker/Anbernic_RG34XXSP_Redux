@@ -1,6 +1,6 @@
 # RAM and CPU probe (bench)
 
-Dale's harness, brought over from his StockOS-Modification fork (PRs #7 spec, #8 harness, merged
+The owner's harness, brought over from his StockOS-Modification fork (PRs #7 spec, #8 harness, merged
 there 2026-11-05). Standard-library Python only; runs on Windows and Linux.
 
 ## What it does

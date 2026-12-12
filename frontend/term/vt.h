@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-/* Redux Terminal, screen model (Dale 2026-11-17 A, notes/2026-11-17-claude-question-terminal-apps.md).
+/* Redux Terminal, screen model (the owner 2026-11-17 A, notes/2026-11-17-claude-question-terminal-apps.md).
    A VT100/xterm subset on a fixed 90 x 30 grid of CP437 cells, enough for the curses programs Redux
    runs (mc, htop, alsamixer, nmtui, bluetoothctl, neofetch, a shell). Pure: bytes in, cells out, no
    SDL and no pty, so tests can drive it. UTF-8 in; anything the 8x16 fonts cannot show is '?'.

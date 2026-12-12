@@ -3,7 +3,7 @@
 
 #include "remap.h"
 
-/* Device remap for the RG34XXSP. Codes from Dale's evtest on ANBERNIC-keys (event1).
+/* Device remap for the RG34XXSP. Codes from the owner's evtest on ANBERNIC-keys (event1).
    Both sticks and the D-pad produce the same logical buttons. */
 
 /* Absolute axis codes. */
@@ -15,7 +15,7 @@
 #define DEV_ABS_HAT0Y   17
 
 /* event0 (axp2202-pek) codes. The lid (Hall sensor) arrives as keys on the power-key device
-   (Dale's evtest, #185 row 28): close = KEY_INSERT down + auto-repeat, open = KEY_INSERT up plus a
+   (the owner's evtest, #185 row 28): close = KEY_INSERT down + auto-repeat, open = KEY_INSERT up plus a
    short KEY_DELETE tap. Any other event0 key is treated as the power key (stock: KEY_POWER). */
 #define DEV_KEY_LID      110   /* KEY_INSERT */
 #define DEV_KEY_LID_TAP  111   /* KEY_DELETE */

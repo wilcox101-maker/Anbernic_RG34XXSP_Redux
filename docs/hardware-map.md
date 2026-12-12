@@ -12,7 +12,7 @@ decompiled to [`reference/stock-202505/board.dts`](../reference/stock-202505/boa
 - **Allwinner H700**, which the tree identifies as `allwinner,h616` / `sun50iw9p1`
 - 4× Cortex-A53. The CPU operating points are **bin-aware** (`opp-supported-hw`): each chip's
   fuses select the voltage set Allwinner validated for that silicon.
-  - Ceiling: **1512 MHz** (best bin). On Dale's unit `scaling_available_frequencies` lists **480 / 720 / 936 / 1008 / 1104 / 1200 / 1320 / 1416 / 1512 MHz** (9 steps; [hw-result](../notes/2026-11-16-dale-hw-result-f5-steps-1-2.md)). Other bins may differ; Redux reads the list from the chip.
+  - Ceiling: **1512 MHz** (best bin). On the owner's unit `scaling_available_frequencies` lists **480 / 720 / 936 / 1008 / 1104 / 1200 / 1320 / 1416 / 1512 MHz** (9 steps; [hw-result](../notes/2026-11-16-owner-hw-result-f5-steps-1-2.md)). Other bins may differ; Redux reads the list from the chip.
 - **GPU** devfreq: `simple_ondemand` only, 420 / 456 / 504 / 552 / 600 / 648 MHz; `min_freq`/`max_freq` read 0 (same hw-result).
 - **Mali-G31** GPU, driven by Arm's closed kernel driver (the tree says `arm,mali-midgard`)
 - **2 GB RAM.** The memory node reads `0x20000000` (512 MB) and the DRAM settings say
@@ -31,7 +31,7 @@ decompiled to [`reference/stock-202505/board.dts`](../reference/stock-202505/boa
 
 Driver: `gpio-keys-polled`, label `ANBERNIC-keys`, device `/dev/input/event1` (js0),
 **poll-interval 20 ms**. That alone adds up to a frame of input lag (a Phase 2 item). All buttons are
-active-low GPIOs. Codes in the last column were read with `evtest` on Dale's unit (2026-11-10).
+active-low GPIOs. Codes in the last column were read with `evtest` on the owner's unit (2026-11-10).
 Where they differ from what the DT says, the device wins; the DT value is noted.
 
 | Button | Pin | Event | Code on device |
@@ -52,7 +52,7 @@ Where they differ from what the DT says, the device wins; the DT value is noted.
 | L3 / R3 | PE8 / PE9 | EV_KEY | BTN_TR2 (313) / BTN_MODE (316), confirmed 2026-11-12 |
 | Volume + / − | — | EV_KEY | KEY_VOLUMEUP (115) / KEY_VOLUMEDOWN (114), on event1 |
 
-**Correction (2026-11-12):** Dale's evtest (Select, Start, L2, R2, Menu pressed in order) gave 310, 311,
+**Correction (2026-11-12):** the owner's evtest (Select, Start, L2, R2, Menu pressed in order) gave 310, 311,
 314, 315, 312. The device follows the DT. The 2026-11-10 table had Select/L2 and Start/R2 swapped, which
 is why Start did nothing in Redux. A full sweep the same day (A, B, X, Y, L1, R1, L2, R2, L3, R3, D-pad,
 volume) also showed **X = 307 and Y = 306**, the reverse of the old table. Everything else matched.
@@ -116,7 +116,7 @@ Matches the stock DTS setting `pmu_bat_temp_enable = <0x0>`.
 | Pixel clock | 26 MHz |
 | H total / V total | 820 / 536 |
 | **Refresh** | 26 MHz ÷ (820 × 536) ≈ **59.16 Hz** |
-| Backlight | PWM0, 50 kHz, max 255 (DT). **No `/sys/class/backlight` on the device** (Dale, 2026-11-12). The AXP2202 attribute `/sys/class/power_supply/axp2202-battery/brightness` is **storage only**: it keeps 0–100, silently rejects anything above, and nothing in the kernel applies it (Ghidra, 2026-11-14, [stock-kernel-ghidra.md](kernel-research/stock-kernel-ghidra.md)). The real control is `/dev/disp` ioctl `DISP_LCD_SET_BRIGHTNESS` (0x102), 0–255, which Redux uses. Full attribute path: `.../twi5/i2c-5/5-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/brightness`). Measured on Dale's unit 2026-11-12: reads 5 after boot, writing 20 sticks, writing 255 is ignored (255 > 100 is rejected; the value never reached the backlight anyway). Redux uses 1–20, never 0 (`frontend/src/brightness.h`, saved to `/mnt/data/redux/brightness`. Where stock saves its own value: not checked (no `bright` key in `system.cfg`) |
+| Backlight | PWM0, 50 kHz, max 255 (DT). **No `/sys/class/backlight` on the device** (the owner, 2026-11-12). The AXP2202 attribute `/sys/class/power_supply/axp2202-battery/brightness` is **storage only**: it keeps 0–100, silently rejects anything above, and nothing in the kernel applies it (Ghidra, 2026-11-14, [stock-kernel-ghidra.md](kernel-research/stock-kernel-ghidra.md)). The real control is `/dev/disp` ioctl `DISP_LCD_SET_BRIGHTNESS` (0x102), 0–255, which Redux uses. Full attribute path: `.../twi5/i2c-5/5-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/brightness`). Measured on the owner's unit 2026-11-12: reads 5 after boot, writing 20 sticks, writing 255 is ignored (255 > 100 is rejected; the value never reached the backlight anyway). Redux uses 1–20, never 0 (`frontend/src/brightness.h`, saved to `/mnt/data/redux/brightness`. Where stock saves its own value: not checked (no `bright` key in `system.cfg`) |
 
 720×480 is exactly **3× GBA** (240×160) and 3× Game Boy vertically (144 lines). That makes integer
 scaling the native mode. GBA runs at 59.73 Hz, so audio/video sync should target the panel's real
@@ -126,7 +126,7 @@ rate. The panel driver may override these timings at runtime (to verify on devic
 
 - USB-C, VBUS detect on PH13, battery temperature table, fuel gauge
 - Charge LEDs: `work_led` PI12, `low_pwr_led` PI11
-- `moto_pwm_gpio` PH2 (rumble motor: **present on the SP**, runs from `/sys/class/power_supply/axp2202-battery/moto`; device-checked, [result](../notes/2026-11-17-dale-hw-result-2917a5c.md) #7)
+- `moto_pwm_gpio` PH2 (rumble motor: **present on the SP**, runs from `/sys/class/power_supply/axp2202-battery/moto`; device-checked, [result](../notes/2026-11-17-owner-hw-result-2917a5c.md) #7)
 - Power key: long-press 1.5 s, forced-off 6 s; wakes on both edges
 - **Battery-temperature protection is disabled:** `pmu_bat_temp_enable = <0x0>`. Confirmed dummy
   on device (see above).

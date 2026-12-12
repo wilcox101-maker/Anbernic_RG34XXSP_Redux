@@ -26,7 +26,7 @@ struct osk_in {
 void osk_in_default_keymap(osk_in_keymap_t *km)
 {
 	km->menu = BTN_TL2;
-	km->chord = BTN_TL;         /* Select (Dale 12:47: Menu + Select; Menu + X pauses RetroArch) */
+	km->chord = BTN_TL;         /* Select (the owner 12:47: Menu + Select; Menu + X pauses RetroArch) */
 	km->press = BTN_SOUTH;
 	km->close = BTN_EAST;
 	km->shift = 0;              /* none: Shift is a key on the keyboard (Select is the chord) */

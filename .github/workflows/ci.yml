@@ -258,7 +258,7 @@ jobs:
           cp build-arm64/rg34xxsp-redux dmenu.bin
       - name: Boot logo for the dev release (stock format)
         run: |
-          # Stamped with this build, like the title bar (Dale 2026-11-17 A); the Update tab installs
+          # Stamped with this build, like the title bar (the owner 2026-11-17 A); the Update tab installs
           # it together with the matching dmenu.bin.
           python3 tools/make_bootlogo.py --version "0.1-dev $(echo "$GITHUB_SHA" | cut -c1-7)" --out bootlogo.bmp
           python3 tools/make_bootlogo.py --check bootlogo.bmp

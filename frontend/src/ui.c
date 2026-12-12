@@ -29,13 +29,13 @@
 #include <sys/stat.h>
 #include <errno.h>
 
-#define HOLD_TO_ENTER_MS 3000   /* Engineering Mode: hold A this long (Dale 2026-11-17: 3 s, like every other hold) */
+#define HOLD_TO_ENTER_MS 3000   /* Engineering Mode: hold A this long (the owner 2026-11-17: 3 s, like every other hold) */
 #define HOLD_DESTRUCT_MS 3000   /* destructive confirms: Stock Menu, and later Restart / Power Off */
 #define IDLE_WAIT_MS     1000   /* wake once a second so the clock can roll over */
 #define HOLD_WAIT_MS     50     /* smooth progress bar while A is held */
 #define BACK_MAX 8              /* back stack depth; deeper than any menu we have */
 
-/* Main menu = the Setup Utility (Dale 2026-12-11, ReduxOS assets/brand/ui/menu-main.png): two columns
+/* Main menu = the Setup Utility (the owner 2026-12-11, ReduxOS assets/brand/ui/menu-main.png): two columns
    of six, the left column first. Restart and Power Off open their hold-to-confirm screens. */
 static const char *main_items[] = {
     "Game Room", "App Center", "Music", "Video", "Documents", "File Manager",
@@ -59,17 +59,17 @@ static const char *settings_items[] = {
     "Audio", "Power & Lid", "System", "Emulation", "UI",
     "Bluetooth", "Input Test", "Network Setup", "Task Monitor", "SSH", "SMB (Samba)", "Bluetooth Radio", "Keyboard"
 };
-/* Settings rows 9-10: SSH and SMB on/off, the stock system.cfg way (Dale 2026-11-17 A).
-   Row 11: the Bluetooth chip init at start, on by default (Dale 2026-11-17 A, btchip.h).
+/* Settings rows 9-10: SSH and SMB on/off, the stock system.cfg way (the owner 2026-11-17 A).
+   Row 11: the Bluetooth chip init at start, on by default (the owner 2026-11-17 A, btchip.h).
    Row 12: the global on-screen keyboard (Menu + Select over apps), off by default (oskd.h). */
 enum { SETTINGS_SSH = 9, SETTINGS_SMB = 10, SETTINGS_BT_RADIO = 11, SETTINGS_OSK = 12 };
-/* Settings rows 5-8 open stock terminal tools (moved from Apps, Dale 2026-11-17 11:49). */
+/* Settings rows 5-8 open stock terminal tools (moved from Apps, the owner 2026-11-17 11:49). */
 static const int settings_app[] = { -1, -1, -1, -1, -1, APP_BLUETOOTH, APP_INPUT_TEST, APP_NETWORK, APP_TOP, -1, -1, -1, -1 };
 static const char *audio_items[] = { "Audio Mixer", "Speaker Test" };
 static const int audio_app[] = { APP_MIXER, APP_SPEAKER_TEST };
-/* No Input row: button tests live on the Engineering Input tab (Dale, 2026-11-17). */
-/* No Display row: Brightness, Screen Timeout and Font live in Settings > UI (Dale, 2026-11-17 A). */
-enum { SETTINGS_AUDIO = 0, SETTINGS_SYSTEM = 2, SETTINGS_UI = 4 };   /* Network lives on the main menu only (Dale, 2026-11-12) */
+/* No Input row: button tests live on the Engineering Input tab (the owner, 2026-11-17). */
+/* No Display row: Brightness, Screen Timeout and Font live in Settings > UI (the owner, 2026-11-17 A). */
+enum { SETTINGS_AUDIO = 0, SETTINGS_SYSTEM = 2, SETTINGS_UI = 4 };   /* Network lives on the main menu only (the owner, 2026-11-12) */
 enum { SYSTEM_STOCK = 0, SYSTEM_TOOLS = 1, SYSTEM_RESTART = 2, SYSTEM_POWEROFF = 3, SYSTEM_BOOT = 5, SYSTEM_RESET = 6, SYSTEM_PACKAGES = 7 };
 typedef struct { const char *label; int selectable; int action; } system_row_t;
 static const system_row_t system_rows[] = {
@@ -77,9 +77,9 @@ static const system_row_t system_rows[] = {
     { "Restart",              1, SYSTEM_RESTART },
     { "Power Off",            1, SYSTEM_POWEROFF },
     { "Boot Screen",          1, SYSTEM_BOOT },      /* label gets Stock/Redux when drawn */
-    { "",                     0, -1 },               /* was Card Scripts (removed, Dale A 2026-11-16) */
+    { "",                     0, -1 },               /* was Card Scripts (removed, the owner A 2026-11-16) */
     { "",                     0, -1 },
-    { "Packages",             1, SYSTEM_PACKAGES },  /* apt install/remove (Dale 2026-11-17 A) */
+    { "Packages",             1, SYSTEM_PACKAGES },  /* apt install/remove (the owner 2026-11-17 A) */
     { "Stock Menu",           1, SYSTEM_STOCK },
     { "Reset All",            1, SYSTEM_RESET }
 };
@@ -153,7 +153,7 @@ static char fav_msg[80];   /* ROM list and Favorites: result of the last X */
 #define THEME_PATH "/tmp/redux.theme"
 #endif
 typedef struct { const char *name; uint8_t r, g, b; } theme_preset_t;
-/* The first four keep their saved index. Then the 16 standard VGA text-mode colours (Dale 2026-11-17),
+/* The first four keep their saved index. Then the 16 standard VGA text-mode colours (the owner 2026-11-17),
    without black: a black accent on the black background would hide the pointer and the bars. */
 static const theme_preset_t presets[] = {
     { "BIOS cyan", 0, 255, 255 },
@@ -171,9 +171,9 @@ static const theme_preset_t presets[] = {
 };
 #define N_PRESETS ((int)(sizeof(presets) / sizeof(presets[0])))
 static int theme_index;
-#define THEME_DEFAULT 7   /* VGA Red: the Setup Utility's selection bar (Dale 2026-12-11) */
+#define THEME_DEFAULT 7   /* VGA Red: the Setup Utility's selection bar (the owner 2026-12-11) */
 
-/* Settings > UI page (Dale 2026-11-17, plan A; Display folded in, Dale A 11:44).
+/* Settings > UI page (the owner 2026-11-17, plan A; Display folded in, the owner A 11:44).
    Rows 4-9 are uistyle items. */
 enum { UI_ROW_BRIGHT = 0, UI_ROW_TIMEOUT = 1, UI_ROW_FONT = 2, UI_ROW_ACCENT = 3,
        UI_ROW_STYLE0 = 4, UI_ROW_STYLE9 = 9, UI_ROW_RESET = 10, UI_ROW_SCHEME = 11, UI_ROWS = 12 };
@@ -183,7 +183,7 @@ static const char *const ui_row_label[UI_ROWS] = {
     "Brightness", "Screen Timeout", "Font", "Accent Color", "Menu Text", "Header/Footer Text",
     "Window Color", "Header Size", "Footer Size", "Window Size", "Reset Fonts", "Color Scheme" };
 
-/* Colour schemes, as in the Windows 3.1 Colors panel (Dale 2026-12-11): one pick sets the menu text,
+/* Colour schemes, as in the Windows 3.1 Colors panel (the owner 2026-12-11): one pick sets the menu text,
    the frame/title, the window and the selection bar. Custom = the rows above (Accent Color, Menu Text,
    Header/Footer Text, Window Color); changing one of those rows switches to Custom. Saved as the second
    number in THEME_PATH; a theme file from before schemes (one number) means Custom, so a saved look stays. */
@@ -304,7 +304,7 @@ const char *ui_last_busy(void) { return last_busy; }
 
 static void box_char(int col, int row, const char *ch) { grid_puts(col, row, ch, 0); }
 
-/* full = 1: the window fills the screen (game and app launches, Dale 2026-11-17); 0: a centred box. */
+/* full = 1: the window fills the screen (game and app launches, the owner 2026-11-17); 0: a centred box. */
 static void busy_draw(const char *title, const char *detail, int full) {
     char store[8][88];
     int n = 0, saw_wait = 0;
@@ -504,7 +504,7 @@ static void page(int dir) {
 
 /* Just before /tmp/.next: so the next start opens this list instead of Main.
    Four lines: screen, system key, row, scroll. "roms" (key = system) and "apps" (key = "-")
-   are restored. Dale 2026-11-13: apps returned to Main instead of the Apps list. */
+   are restored. The owner 2026-11-13: apps returned to Main instead of the Apps list. */
 static void resume_save(void) {
     FILE *f = fopen(UI_RESUME_PATH, "w");
     if (!f) return;
@@ -877,7 +877,7 @@ static void launch_rom(const char *key, const char *path, const char *own_core, 
         port_sys.core_or_path = own_core;
         sys = &port_sys;
     } else if (sys && is_script) {
-        /* A .sh from the card's Roms/PORTS: always listed and run (Dale A, 2026-11-16). */
+        /* A .sh from the card's Roms/PORTS: always listed and run (the owner A, 2026-11-16). */
         port_sys = *sys;
         port_sys.target = LAUNCH_SCRIPT;
         port_sys.core_or_path = path;
@@ -962,7 +962,7 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
             eng_cpu_button(btn);
         return;
     }
-    /* Logs: Left/Right pick the log. Tabs change only with L1/R1, never A (Dale, 2026-11-17). */
+    /* Logs: Left/Right pick the log. Tabs change only with L1/R1, never A (the owner, 2026-11-17). */
     if (screen == SCREEN_ENG && eng_tab == ENG_LOGS && (btn == LB_LEFT || btn == LB_RIGHT)) {
         eng_log_src = (eng_log_src + (btn == LB_RIGHT ? 1 : 2)) % 3;
         dirty = 1;
@@ -1341,7 +1341,7 @@ void ui_tick(uint32_t now_ms) {
                 int rc = platform_update_install(upd_sha, REDUX_BUILD, upd_rollback ? "rollback" : "update");
                 stock_started = 1;
                 if (rc == 0) {
-                    /* Boot logo follows the build (Dale 2026-11-17 A; 13:44: it comes with dmenu.bin) unless the
+                    /* Boot logo follows the build (the owner 2026-11-17 A; 13:44: it comes with dmenu.bin) unless the
                        user put the stock logo back. Same checked in-place write as Boot Screen; a failure
                        leaves the old logo (bootscreen writes the old bytes back) and still reboots. */
                     if (platform_update_logo_changed() && !bootscreen_chose_stock()) {
@@ -1356,7 +1356,7 @@ void ui_tick(uint32_t now_ms) {
                     snprintf(stock_msg, sizeof stock_msg, "Install failed: the running build stays.");
                 }
             } else if (screen == SCREEN_PKG_CONFIRM) {
-                /* apt runs in Redux Terminal so its progress is visible (Dale 2026-11-17 A); Redux
+                /* apt runs in Redux Terminal so its progress is visible (the owner 2026-11-17 A); Redux
                    restarts on this list afterwards (resume token "pkgs"). */
                 pkg_resume_row = pkg_index;
                 if (pkgs_write_script(pkg_index, pkg_remove, PKGS_SCRIPT) == 0) {
@@ -1790,7 +1790,7 @@ void ui_draw(void) {
         char id[32], title[GRID_COLS];
         snprintf(id, sizeof id, REDUX_ID_FMT, REDUX_BUILD);
         snprintf(title, sizeof title, "RG34XXSP Redux  %s", id);
-        frame(title, "A:Select  M:Menu  Start:Search", 1, 0);   /* no B: nothing to go back to (Dale 2026-11-17) */
+        frame(title, "A:Select  M:Menu  Start:Search", 1, 0);   /* no B: nothing to go back to (the owner 2026-11-17) */
         if (grid_skin() == GRID_SKIN_SETUP) {
             /* Setup Utility: two columns of six with a ► on items that open a page, one blank row above. */
             for (int i = 0; i < COUNT(main_items); i++) {

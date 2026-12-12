@@ -1,11 +1,11 @@
 #ifndef REDUX_NETSVC_H
 #define REDUX_NETSVC_H
 
-/* SSH and SMB on/off in Settings (Dale 2026-11-17 A; security item, Dale merges).
+/* SSH and SMB on/off in Settings (the owner 2026-11-17 A; security item, the owner merges).
    The stock way: the StockOS Mod keeps the switches in /mnt/mod/ctrl/configs/system.cfg
    (global.ssh, global.samba) and its autostart applies them at boot with
    handle_service "global.samba" "smbd" / "nmbd" and handle_service "global.ssh" "ssh"
-   (read on Dale's unit, 2026-11-17). Redux sets the same key, then starts or stops the same
+   (read on the owner's unit, 2026-11-17). Redux sets the same key, then starts or stops the same
    services at once, so the choice holds after a reboot too. Only that one line of system.cfg
    changes (written to a .new file, fsync, rename). */
 

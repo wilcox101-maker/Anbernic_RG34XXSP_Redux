@@ -1,7 +1,7 @@
 # Installing Redux on a stock RG34XXSP card
 
-> **Pre-Beta.** Check, install, upgrade and uninstall were device-checked on Dale's unit on 2026-11-16
-> ([result](../notes/2026-11-16-dale-hw-result-185.md), checks 1-4). Only that one unit has run it:
+> **Pre-Beta.** Check, install, upgrade and uninstall were device-checked on the owner's unit on 2026-11-16
+> ([result](../notes/2026-11-16-owner-hw-result-185.md), checks 1-4). Only that one unit has run it:
 > keep a backup of your card.
 
 Redux replaces the stock menu. Games, saves, RetroArch and the stock apps stay as they are. The
@@ -31,10 +31,10 @@ Find the handheld's IP address in the stock Wi-Fi settings.
 ## Compatibility
 | | Tested | Notes |
 |---|---|---|
-| Hardware | **Original revision, 2 GB LPDDR4** (Dale's unit; 1979 MB seen by Linux, [survey](../notes/2026-11-12-dale-hw-result-device-survey.md)) | Revised "Metallic Blue" units (512 MB / 1 GB LPDDR3, different panel) are **untested**; see [field-reports.md](field-reports.md) |
+| Hardware | **Original revision, 2 GB LPDDR4** (the owner's unit; 1979 MB seen by Linux, [survey](../notes/2026-11-12-owner-hw-result-device-survey.md)) | Revised "Metallic Blue" units (512 MB / 1 GB LPDDR3, different panel) are **untested**; see [field-reports.md](field-reports.md) |
 | Stock firmware | `rg34xxsp-fw-sd_202505` for the Phase 1 boot test (2026-11-10). The firmware version on the card the Redux frontend was tested on is not recorded yet | V1.0.6 (2026-05-26) has been read on the PC only ([diff](../notes/2026-11-12-claude-message-stock-v106-diff.md)); not run with Redux |
-| Stock OS Mod | Required. The Mod version on Dale's unit is not recorded yet | Whether a factory-fresh Anbernic image has `/mnt/mod` at all: **not tested** |
-| SD cards | The stock card in TF1 (system plus the Roms partition); a FAT (vfat) ROM card in TF2 (117 GB on Dale's unit) | Redux's own code never writes to either ROM card. Other card sizes and formats are untested |
+| Stock OS Mod | Required. The Mod version on the owner's unit is not recorded yet | Whether a factory-fresh Anbernic image has `/mnt/mod` at all: **not tested** |
+| SD cards | The stock card in TF1 (system plus the Roms partition); a FAT (vfat) ROM card in TF2 (117 GB on the owner's unit) | Redux's own code never writes to either ROM card. Other card sizes and formats are untested |
 
 ## Install
 Open PowerShell in that folder:
@@ -107,7 +107,7 @@ boot tries Redux again; nothing on the card is changed. (Between failures the st
 If it keeps happening, look at `/mnt/vendor/redux/redux.log`, and go back to stock **over SSH** (the
 handheld still boots and SSH still works):
 1. From the PC: `python install.py --uninstall <ip>`, then restart.
-2. Or, logged in over SSH, the one-liner **S7** from [dale-scripts.md](process/dale-scripts.md) (copies
+2. Or, logged in over SSH, the one-liner **S7** from [owner-scripts.md](process/owner-scripts.md) (copies
    `dmenu_ln.bak` back and reboots).
 3. If the Redux boot screen is installed: [Boot logo by hand](#boot-logo-by-hand).
 

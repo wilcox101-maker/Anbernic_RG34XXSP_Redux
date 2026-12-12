@@ -1,6 +1,6 @@
 # Agent prompts: copy and paste
 
-Short openers Dale sends. The rules live in `AGENTS.md` and `CLAUDE.md`. Who does what:
+Short openers the owner sends. The rules live in `AGENTS.md` and `CLAUDE.md`. Who does what:
 [`roles.md`](roles.md) (Claude is the lead; Grok suspended; helpers are added with `ADD`).
 
 ## Claude: new owning chat (after SWAP)

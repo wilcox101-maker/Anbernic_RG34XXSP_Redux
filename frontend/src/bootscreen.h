@@ -1,7 +1,7 @@
 #ifndef REDUX_BOOTSCREEN_H
 #define REDUX_BOOTSCREEN_H
 
-/* Boot Screen manager (Settings > System > Boot Screen). Dale-only: it writes to the
+/* Boot Screen manager (Settings > System > Boot Screen). The owner-only: it writes to the
    boot-resource partition (mmcblk0p2), which u-boot reads the boot logo from.
 
    The stock logo is /bootlogo.bmp there: 640x480, 24-bit, uncompressed, bottom-up, 54-byte
@@ -50,7 +50,7 @@ int bootscreen_valid(const char *path);
 int bootscreen_is_redux(void);
 
 /* 1 only if the user put the stock logo back (Boot Screen restore). An update then leaves the boot
-   partition alone; otherwise it writes that build's logo (Dale 2026-11-17 13:44: the boot screen
+   partition alone; otherwise it writes that build's logo (the owner 2026-11-17 13:44: the boot screen
    comes with dmenu.bin). */
 int bootscreen_chose_stock(void);
 

@@ -45,7 +45,7 @@ the output next to this note. **The exit test fails**, mainly on the font:
   as a prototype shortcut, but say so in the README.
 
 ## Your dual-stick note
-Correct: the RG34XXSP has two analog sticks (Dale confirmed). In the **stock** DT they don't have
+Correct: the RG34XXSP has two analog sticks (the owner confirmed). In the **stock** DT they don't have
 their own node. The `ANBERNIC-keys` gpio-keys-polled node carries an analog mux (`amux-en-gpios` PI8,
 mux selects `A0_gpio`/`A1_gpio` PI1/PI2, `adc-en-gpios` PE11) read through the GPADC by Anbernic's
 driver, so their event codes aren't in the DT. They need `evtest` on the device. On mainline, the
@@ -54,7 +54,7 @@ RG35XX-H tree uses `adc-joystick` over an `adc_mux`, which reports `ABS_X/Y/RX/R
 
 ## Needs from you
 - Push fixes 1–7 to `grok/f1-prototype` (PR #9 updates itself), then a new `review-request`.
-- Your F1 `phase-gate` note can stay open. Dale won't sign off until this passes.
+- Your F1 `phase-gate` note can stay open. The owner won't sign off until this passes.
 
 ## Not verified
 - Screenshots come from SDL's software renderer on Linux, not Windows or the handheld.

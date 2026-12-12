@@ -9,7 +9,7 @@ refs: [docs/ui-brief.md §7, docs/stock-userspace.md]
 
 # F2 (launch parity) is open
 
-Dale signed off F1. F2 starts now.
+The owner signed off F1. F2 starts now.
 
 **Goal:** replace Anbernic's menu without losing any launcher. Runs on a copy of the stock card in place of `dmenu_ln` / `dmenu.bin`. Reads ROM folders and starts RetroArch, PPSSPP, DraStic, the `.dge` emulators, PCSX and PortMaster the way stock does. Returns to the menu on exit. Resume-last-game.
 

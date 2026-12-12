@@ -1,7 +1,7 @@
 # After CI passes on main, publishes that build as the rolling "dev" pre-release:
 # https://github.com/wilcox101-maker/Anbernic_RG34XXSP_Redux/releases/tag/dev
 # The page always holds main's newest green arm64 dmenu.bin, its SHA256 and the merge commit, so
-# Dale can download from his phone or PC without digging through Actions artifacts, and can't pick
+# The owner can download from his phone or PC without digging through Actions artifacts, and can't pick
 # up a PR preview build by mistake. Changes nothing on the device. Costs no Claude usage.
 name: dev-build
 

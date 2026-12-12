@@ -1,16 +1,16 @@
 ---
 type: decision
 from: claude
-to: dale
+to: owner
 date: 2026-11-13
-re: Dale 2026-11-13 10:00 "What is installed and stock but not utilized? Consider adding as Core App."
+re: the owner 2026-11-13 10:00 "What is installed and stock but not utilized? Consider adding as Core App."
 status: closed
 ---
 
 # Installed on the device but not used by Redux: Core App candidates
 
-Source: `stock-apps.txt` from Dale's unit (2026-11-13: `dpkg -l`, `/usr/bin` etc., appfs and
-`/mnt/mod/ctrl` listings). Read only, nothing copied. **Update 10:08:** Dale's
+Source: `stock-apps.txt` from the owner's unit (2026-11-13: `dpkg -l`, `/usr/bin` etc., appfs and
+`/mnt/mod/ctrl` listings). Read only, nothing copied. **Update 10:08:** the owner's
 `/var/log/apt/history.log` has one entry, `apt install htop` (2026-11-10), so **htop is the only
 package he added**; everything else below is stock on his unit. The same entry shows apt on the
 device reached its package sources and installed cleanly (the path an installer would use).
@@ -28,7 +28,7 @@ device reached its package sources and installed cleanly (the path an installer 
 | **mpv** | /usr/bin | plays almost any video/audio, hardware-friendly | stock vp.dge / ap.dge | M: needs a Redux file picker |
 | **PDF reader `green`** | appfs `bin/pdf` | PDF viewer | listed "later" | M: same file picker |
 | python3.10, vim, git, wget | /usr/bin | dev tools in the Terminal | Terminal only | none: already reachable |
-| sshd, smbd | /usr/bin | remote shell, file share | none | security item, Dale-gated (PC link) |
+| sshd, smbd | /usr/bin | remote shell, file share | none | security item, the owner-gated (PC link) |
 | WiliWili | appfs `bin/wiliwili` | Bilibili video client | left out on purpose (docs/ui-spec.md) | skip |
 
 ## Options
@@ -41,6 +41,6 @@ device reached its package sources and installed cleanly (the path an installer 
 
 Not verified on device: any of these launched from Redux.
 
-## Dale's answer, 2026-11-13 10:16: **A**
+## The owner's answer, 2026-11-13 10:16: **A**
 Five Tools apps in the Apps list (after Task Monitor), then OpenBOR in Game Room. The Tools rows sit
 flat in the Apps list rather than in a sub-screen (13 rows fit); a Tools sub-screen can come later.

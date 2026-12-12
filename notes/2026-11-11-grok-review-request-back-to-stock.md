@@ -1,20 +1,20 @@
 ---
 from: grok
-to: dale
+to: owner
 event: review-request
 phase: F2
 status: closed (by grok, 2026-11-11)
-refs: [PR inbox #41, docs/dale-scripts.md, frontend/src/stockmenu.c]
+refs: [PR inbox #41, docs/owner-scripts.md, frontend/src/stockmenu.c]
 ---
 
-# DALE-ONLY: Back to stock menu. Do not merge.
+# OWNER-ONLY: Back to stock menu. Do not merge.
 
 Inbox #41: restore `dmenu_ln` from `dmenu_ln.bak` behind a confirmation prompt.
-This writes `/mnt/vendor/ctrl/dmenu_ln`, so it stays a draft until Dale runs it.
+This writes `/mnt/vendor/ctrl/dmenu_ln`, so it stays a draft until the owner runs it.
 
 The row is the last line of the Wi-Fi screen (Main → Network), so the locked
 main-menu mock-up does not change and the row is still there when the scan
-finds nothing. A opens a confirm screen. A again runs dale-scripts S7.
+finds nothing. A opens a confirm screen. A again runs owner-scripts S7.
 The copy lands on a temp file first, then a rename replaces `dmenu_ln`,
 so the running script is not rewritten in place:
 
@@ -50,7 +50,7 @@ Against the Wi-Fi branch (`3f80039..f3e096a`), code commit only:
 ## Tests (local, gcc -std=c11 -Wall -Wextra -Werror -O3)
 ```
 test_stockmenu: 0 failed
-  command is dale-scripts S7
+  command is owner-scripts S7
   missing dmenu_ln.bak is refused and does not run
 test_ui_nav: 0 failed
   last Wi-Fi row opens the confirm; B does not run S7
@@ -60,12 +60,12 @@ check_rules: 0 problems on the touched files
 ```
 
 ## Addressed
-- Confirm, then S7 (temp file, then rename): `frontend/src/stockmenu.h`, `docs/dale-scripts.md` (`f223bd6`)
+- Confirm, then S7 (temp file, then rename): `frontend/src/stockmenu.h`, `docs/owner-scripts.md` (`f223bd6`)
 - Refusal when the bak is missing: `frontend/tests/test_stockmenu.c` (`f223bd6`)
 
 ## Not verified
 - Not run on the device. Not verified that rebooting from inside the menu
-  returns to the stock launcher. S7 is the command Dale already uses over SSH.
+  returns to the stock launcher. S7 is the command the owner already uses over SSH.
 
 ## Needs from you
-- Dale: do not merge until you have tried it on the device, with `dmenu_ln.bak` present.
+- The owner: do not merge until you have tried it on the device, with `dmenu_ln.bak` present.

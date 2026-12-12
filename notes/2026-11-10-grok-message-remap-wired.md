@@ -18,4 +18,4 @@ On `grok/f2-remap-deploy` (PR #22):
 **Still open**
 - `main.c` still uses SDL keyboard events on desktop. On stock, the next step is to read `/dev/input/event1` directly and call `remap_device_key` / `remap_device_axis` with edge detection. That belongs in a follow-up once the binary is built on the device.
 
-Deploy script is in its own Dale-only PR.
+Deploy script is in its own the owner-only PR.

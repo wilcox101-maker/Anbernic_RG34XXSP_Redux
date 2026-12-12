@@ -12,7 +12,7 @@ Ubuntu 22.04 container: the same release as the stock rootfs, so glibc and SDL2 
 2. Download `redux-dmenu-bin-aarch64` (a zip holding `dmenu.bin`) and unzip it.
 3. `python tools/deploy_frontend.py <device-ip> dmenu.bin`
 
-SDL2 on the device (Dale, 2026-11-10, Ubuntu GLIBC 2.35, aarch64): **two** copies.
+SDL2 on the device (the owner, 2026-11-10, Ubuntu GLIBC 2.35, aarch64): **two** copies.
 - `/usr/lib/libSDL2-2.0.so.0` → **2.0.12**. `dmenu_ln` puts `/usr/lib` first in `LD_LIBRARY_PATH`, so
   this is the one the menu (stock and Redux) loads. It's probably Anbernic's build with the display backend.
 - `/usr/lib/aarch64-linux-gnu/libSDL2-2.0.so.0` → 2.28.5 (and an unused 2.0.18 file).

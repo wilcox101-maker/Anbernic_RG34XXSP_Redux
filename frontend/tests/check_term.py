@@ -78,7 +78,7 @@ def main():
     check("???? box" in text.split("--- other screen ---")[1], "line drawing landed on the alternate screen")
 
     # Scripted buttons: Select opens the picker, A types the highlighted key (q) into the shell, B
-    # closes it; the event log records each step (what Dale reads back from the device).
+    # closes it; the event log records each step (what the owner reads back from the device).
     rc, text, took = run(term, 'read x; echo "got:$x"; sleep 2.2',
                          script="300 SELECT 1;400 SELECT 0;600 A 1;700 A 0;900 B 1;1000 B 0;1200 A 1;1300 A 0")
     check("picker opened" in LOG and "picker closed" in LOG and "frame osk=1" in LOG, "the log shows the picker opening, a frame with it, and closing")

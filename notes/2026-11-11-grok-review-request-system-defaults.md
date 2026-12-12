@@ -9,7 +9,7 @@ refs: [PR #49, notes/2026-11-11-grok-review-request-back-to-stock.md, frontend/s
 
 # Stock Menu moved to Settings → System Defaults
 
-Dale's choice: take Back to stock off the Wi-Fi screen. Settings → System
+The owner's choice: take Back to stock off the Wi-Fi screen. Settings → System
 opens System Defaults. Stock Menu keeps the same confirm prompt and the same
 atomic restore command. Boot Screen and Reset All are drawn on that screen
 and are not selectable. The grid has no grey, so they are plain text ending

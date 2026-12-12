@@ -1,5 +1,5 @@
 # When a PR merges into main, copies its "Not verified on device" bullets into one pinned issue,
-# "Device test queue", as tickable boxes tagged with the merge commit. Dale works through the queue
+# "Device test queue", as tickable boxes tagged with the merge commit. The owner works through the queue
 # in batches on the device and ticks what passes; Claude reads the issue to write hw-result notes.
 # Comments and issue edits only; costs no Claude usage.
 name: device-test-queue
@@ -70,7 +70,7 @@ jobs:
             gh api "repos/$REPO/labels" -f name=device-test -f color=d93f0b \
               -f description="Needs a run on the real RG34XXSP" >/dev/null 2>&1 || true
             num=$(gh api "repos/$REPO/issues" -f title="Device test queue" -f labels[]=device-test \
-              -f body="Untested items from merged PRs. Run them in batches on main's newest dev build (Releases → dev), tick what passes, and comment \`DALE:\` with anything that fails." \
+              -f body="Untested items from merged PRs. Run them in batches on main's newest dev build (Releases → dev), tick what passes, and comment \`OWNER:\` with anything that fails." \
               --jq .number)
           fi
           {

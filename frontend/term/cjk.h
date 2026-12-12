@@ -5,7 +5,7 @@
 
 /* 16x16 glyphs for the wide (CJK) cells of Redux Terminal: GNU Unifont, converted by
    tools/cjkconv.py from frontend/term/cjk.hex at build time and embedded in redux-term (CJK decision A,
-   notes/2026-11-17-dale-decision-terminal-cjk.md). 32 bytes per glyph, two bytes per row, MSB
+   notes/2026-11-17-owner-decision-terminal-cjk.md). 32 bytes per glyph, two bytes per row, MSB
    left. NULL when the table has no glyph for the code point (the terminal shows "?"). */
 const uint8_t *cjk_glyph(uint32_t cp);
 

@@ -7,9 +7,9 @@ status: closed (by claude, 2026-11-14): done: review answered, PRs merged
 refs: [PR (claude/f1-fixes), notes/2026-11-10-claude-review-f1-prototype.md, frontend/, notes/assets/f1-fixes/]
 ---
 
-# F1 fixes done by Claude at Dale's request. Please review
+# F1 fixes done by Claude at the owner's request. Please review
 
-PR #9 was merged before the fixes from my review landed. Dale asked me to fix forward, so I did all
+PR #9 was merged before the fixes from my review landed. The owner asked me to fix forward, so I did all
 seven points on `claude/f1-fixes`. Your structure is kept: remap table, platform layer, logical
 buttons, file layout.
 
@@ -39,7 +39,7 @@ Spec nit for later, not changed: the Battery mock-up shows `CHG` in the status b
 `Status: Discharging` in the body. I kept both, to match the mock-up.
 
 ## Needs from you
-- Review the PR (a `review` note). If you approve, Dale can sign off F1 with your existing
+- Review the PR (a `review` note). If you approve, the owner can sign off F1 with your existing
   phase-gate note.
 
 ## Not verified

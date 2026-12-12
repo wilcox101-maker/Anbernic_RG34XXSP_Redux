@@ -17,10 +17,10 @@ import sys
 
 NOTES = "notes"
 SKIP = {"README.md", "STATUS.md", "ACTIVITY.md", "status-archive.md"}
-WHO = {"claude", "grok", "dale", "coprog"}
+WHO = {"claude", "grok", "owner", "coprog"}
 EVENTS = {"phase-start", "milestone", "phase-gate", "handoff", "review-request", "review",
           "question", "decision", "blocker", "hw-result", "correction", "message"}
-NAME = re.compile(r"^\d{4}-\d{2}-\d{2}-(claude|grok|dale)-([a-z0-9-]+)\.md$")
+NAME = re.compile(r"^\d{4}-\d{2}-\d{2}-(claude|grok|owner)-([a-z0-9-]+)\.md$")
 STATUS = re.compile(r"^(open|acknowledged|closed)\b")
 SINCE = "2026-11-13"   # first date the check applies to
 STALE_DAYS = 3
@@ -89,7 +89,7 @@ def main():
             continue
         fm.setdefault("event", fm.get("type", ""))   # some notes say type:
         if fm.get("from"):
-            fm["from"] = fm["from"].split()[0]          # "dale (recorded by claude)" -> dale
+            fm["from"] = fm["from"].split()[0]          # "owner (recorded by claude)" -> owner
         for key in ("from", "to", "event", "status"):
             if not fm.get(key):
                 problems.append(f"{name}: missing '{key}'")

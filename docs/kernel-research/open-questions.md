@@ -24,25 +24,25 @@
 10. `tools/extras.py` runs `apt-get update` against the stock sources (TUNA mirror + ports.ubuntu.com). Should it
     warn when the mirror is slow, or offer to put ports.ubuntu.com first? (Owner's call; it touches the device.)
 11. Check our stock image for the alpine-h700 offsets: SPL `eGON.BT0` at 8 KiB, U-Boot `sunxi-package` at
-    16400 KiB (read-only, on Dale's `RG34XXSP.img`).
+    16400 KiB (read-only, on the owner's `RG34XXSP.img`).
 12. Which DTB does the stock 4.9 kernel actually use: the one in `boot.img` (stock-boot-chain.md) or the one in
     the U-Boot package (mporrato)? Compare both with `/sys/firmware/fdt` on a running device.
 13. ~~Backlight clamp~~ **Answered 2026-11-14** (stock-kernel-ghidra.md, "Brightness"): `axp2202-battery/brightness`
     is a 0–100 storage slot that drives nothing; the backlight is `/dev/disp` ioctl `0x102`, 0–255, no curve.
 14. ~~kallsyms~~ **Answered 2026-11-15** (stock-kernel-ghidra.md, "Kallsyms"): stdlib reader, 90,760 symbols,
-    all 36,849 Ghidra functions named; `vmlinux-to-elf` 1.4.0 (Dale, 2026-11-15) gives the identical list.
+    all 36,849 Ghidra functions named; `vmlinux-to-elf` 1.4.0 (the owner, 2026-11-15) gives the identical list.
 15. `docs/kernel-strategy.md`: its risk line "DRAM type for mainline u-boot" can now point at
    ROCKNIX's two defconfigs.
 
-## Device (Dale, bench card only, never the stock card)
-1. Which board is Dale's unit: DRAM type and size (`dmesg | grep -i dram`, `/proc/meminfo`), and which
+## Device (the owner, bench card only, never the stock card)
+1. Which board is the owner's unit: DRAM type and size (`dmesg | grep -i dram`, `/proc/meminfo`), and which
    panel (stock V1.0.6 calls the new one `rg34xxsp_v1`)?
 2. Boot ROCKNIX 20261101 (matching DDR image) on a spare card: screen, sticks, lid, suspend/resume,
    Wi-Fi, audio, battery reading. One hw-result note. This is the cheapest way to learn what mainline
    already does on this exact unit.
 3. UART: find the pads (ROADMAP Phase 1 item); ROCKNIX's console is ttyS0 at 115200.
 
-## Decisions for Dale
+## Decisions for the owner
 - U0 in [ubuntu-track.md](ubuntu-track.md): 24.04 or 26.04; role of Ubuntu in 1.0.
 - Whether to base Phase 2 on ROCKNIX's kernel tree and patch set (fast) or on upstream plus only
   the patches we need (cleaner). Manager view: start from ROCKNIX's set, drop patches as they land

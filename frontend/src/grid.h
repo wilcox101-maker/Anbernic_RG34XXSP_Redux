@@ -60,7 +60,7 @@ void grid_plain_frame(void);
 /* Sizes grid_present will use for the current cells, after the fallback (tests). */
 void grid_effective_sizes(int *header, int *footer, int *window);
 
-/* ---- Setup Utility frame (the main menu's look, ReduxOS brand menu-main.png; Dale 2026-12-11) ----
+/* ---- Setup Utility frame (the main menu's look, ReduxOS brand menu-main.png; the owner 2026-12-11) ----
  * Render-time only: the 90 x 30 cells and grid_dump stay as above, so the F0 mock-up text tests
  * are unchanged. In the Setup frame grid_present draws a double-line frame, the centred
  * "RG34XXSP Redux Setup Utility - <page>" title, the body, a two-row key legend and a note line.

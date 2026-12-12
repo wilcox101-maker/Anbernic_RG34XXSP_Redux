@@ -9,7 +9,7 @@ refs: [docs/ui-spec.md, notes/2026-11-10-claude-message-f0-tree-review.md]
 
 # F0 ui-spec.md ready for review
 
-Dale locked the UI tree. Formal `docs/ui-spec.md` is on branch `grok/f0-spec`.
+The owner locked the UI tree. Formal `docs/ui-spec.md` is on branch `grok/f0-spec`.
 
 It includes:
 - Locked tree
@@ -23,4 +23,4 @@ It includes:
 
 ## Not verified
 - YouTube hardware decode on H700.
-- Battery thermistor (still waiting on Dale).
+- Battery thermistor (still waiting on the owner).

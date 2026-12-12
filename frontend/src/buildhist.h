@@ -2,8 +2,8 @@
 #define REDUX_BUILDHIST_H
 #include <time.h>
 
-/* Build history for Engineering > Update (notes/2026-11-17-dale-decision-eng-update.md; security
-   item, Dale merges). One file, /mnt/vendor/redux/builds/history, newest line last:
+/* Build history for Engineering > Update (notes/2026-11-17-owner-decision-eng-update.md; security
+   item, the owner merges). One file, /mnt/vendor/redux/builds/history, newest line last:
        <sha> <YYYY-MM-DD> <HH:MM> <menu|nomenu> <how>
    how: "manual" (wget, installer) for now; "update" and "rollback" come with steps 2-3.
    Written with temp file + fsync + rename; at most BUILDHIST_MAX lines kept. Never on the cards. */

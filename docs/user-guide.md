@@ -1,7 +1,7 @@
 # RG34XXSP Redux: user guide
 
 > Drafted by the read-only Redux chat against main `3bfc6e9` (2026-11-14); screens re-checked by
-> the owner chat against main `97210d8`. **[device-checked]** passed on Dale's unit ·
+> The owner chat against main `97210d8`. **[device-checked]** passed on the owner's unit ·
 > **[not yet on device]** built, not tested · **[placeholder]** on screen but does nothing yet.
 > To install Redux, see [install.md](install.md).
 
@@ -73,7 +73,7 @@ Sorted by name. Music Player, Video Player and File Manager are on Main, not in 
 Audio Mixer (`alsamixer`) and Speaker Test are in **Settings > Audio**; Bluetooth (`bluetoothctl`),
 Input Test (`evtest`), Network Setup (`nmtui`) and Task Monitor (htop) are rows of **Settings**
 (moved 2026-11-17). All were device-checked from Apps. Network Setup: choosing Edit freezes it, and
-it stays frozen when opened again (Dale 2026-11-17; a Redux network page is planned).
+it stays frozen when opened again (the owner 2026-11-17; a Redux network page is planned).
 
 | App | What it is | Status |
 |---|---|---|
@@ -131,8 +131,8 @@ connected. **[not yet on device]** since the #88 fix.
 ## Rumble
 Redux unlocks rumble, a hidden firmware feature: the stock launcher never offers it. The RG34XXSP
 has a vibration motor, and Redux's Engineering Mode LED/rumble test runs it
-**[device-checked]** ([result](../notes/2026-11-17-dale-hw-result-070427e.md) #2; by hand:
-[result](../notes/2026-11-17-dale-hw-result-2917a5c.md) #7). **[not yet on device]**: rumble inside
+**[device-checked]** ([result](../notes/2026-11-17-owner-hw-result-070427e.md) #2; by hand:
+[result](../notes/2026-11-17-owner-hw-result-2917a5c.md) #7). **[not yet on device]**: rumble inside
 games (RetroArch force feedback), and strength levels other than the ones tested.
 
 ## Engineering Mode
@@ -201,6 +201,6 @@ launcher plus its own folder ([what changes](install.md#what-exactly-changes-on-
 
 ## Known problems (2026-11-14)
 - Video Player crashes when you play a video (12a).
-- The stock SimpleTerminal tore and looked soft (Dale 2026-11-17); Redux Terminal replaces it for
+- The stock SimpleTerminal tore and looked soft (the owner 2026-11-17); Redux Terminal replaces it for
   every terminal app **[not yet on device]**.
 - Placeholders listed above.

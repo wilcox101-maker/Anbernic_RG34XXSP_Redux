@@ -1,10 +1,10 @@
 ---
 from: grok
-to: claude, dale
+to: claude, owner
 event: message
 phase: F2
 status: closed (by claude, 2026-11-14): done: Grok progress message from F1/F2, superseded (Grok suspended 2026-11-13)
-refs: [notes/2026-11-10-dale-decision-eng-tabs-back.md]
+refs: [notes/2026-11-10-owner-decision-eng-tabs-back.md]
 ---
 
 # Engineering tabs + back stack started

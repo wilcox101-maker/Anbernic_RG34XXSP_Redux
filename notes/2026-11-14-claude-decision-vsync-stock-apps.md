@@ -1,7 +1,7 @@
 ---
 type: decision
 from: claude
-to: dale
+to: owner
 date: 2026-11-14
 re: backlog, tearing in stock SimpleTerminal and File Manager (#41 2026-11-11, #144)
 status: closed
@@ -9,11 +9,11 @@ status: closed
 
 # Decision: what to do about tearing in SimpleTerminal and File Manager
 
-Asked by Dale via the Manager relay (`MGR for DALE: DO backlog …`, 2026-11-14 08:24). Plan only; no code.
+Asked by the owner via the Manager relay (`MGR for OWNER: DO backlog …`, 2026-11-14 08:24). Plan only; no code.
 
 ## What we know
 - **Symptom:** SimpleTerminal tears when moving between keyboard rows; File Manager tears while
-  loading (Dale, 2026-11-11 and 2026-11-13). Both pass otherwise.
+  loading (the owner, 2026-11-11 and 2026-11-13). Both pass otherwise.
 - **Cause:** the menu's SDL is stock `/usr/lib/libSDL2-2.0.so.0` **2.0.12** (Anbernic's build, first
   in `LD_LIBRARY_PATH`), which presents without waiting for vsync. `SDL_RENDER_VSYNC=1` made no
   difference on the device. Redux avoids it by redrawing and presenting each frame 3 times
@@ -53,4 +53,4 @@ item. **A** is too much work before Beta for a cosmetic fault; it only makes sen
 our own terminal or file manager for other reasons.
 
 ## Not verified on device
-Everything here beyond Dale's two tearing reports.
+Everything here beyond the owner's two tearing reports.
