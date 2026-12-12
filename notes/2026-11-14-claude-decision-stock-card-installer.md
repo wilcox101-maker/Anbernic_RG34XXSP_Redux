@@ -1,16 +1,16 @@
 ---
 type: decision
 from: claude
-to: dale
+to: owner
 date: 2026-11-14
-re: Beta "Stock-card install" (ROADMAP), relayed as MGR for DALE PLAN stock-card installer (2026-11-14 13:36); Dale A (13:37)
-status: closed (by dale, 2026-11-14)
+re: Beta "Stock-card install" (ROADMAP), relayed as MGR for OWNER PLAN stock-card installer (2026-11-14 13:36); the owner A (13:37)
+status: closed (by owner, 2026-11-14)
 ---
 
 # Decision: how Redux gets onto a stock card (Beta installer)
 
 Plan only, no code. Beta needs "one explicit, opt-in installer, a documented way back to stock, the
-640×480 boot logo", installable by someone other than Dale (ROADMAP). Read Only's user-doc draft for
+640×480 boot logo", installable by someone other than the owner (ROADMAP). Read Only's user-doc draft for
 the installer was not in `Claude Files` yet; it goes into `docs/` when it arrives and doesn't change
 the choice below.
 
@@ -41,7 +41,7 @@ the stock logo back. Last resort: reflash the stock image (the user's own downlo
 | How | `tools/install.py <ip>` (+ `--uninstall`, `--check`), Python stdlib, Windows `ssh`/`scp`. Grows out of `deploy_frontend.py` | `redux-install/` folder copied to **TF2**, run by stock's `update/update.sh` hook at boot. It shows a Redux screen: **hold A 3 s** to install, B skips. It never writes to the card | `tools/` patches the user's own stock `.img` (appfs ext4 edited offline), flashed with Rufus/Etcher |
 | User needs | PC with Python, Wi-Fi, SSH switched on (StockOS Mod `global.ssh=1`), the root password | A second card (TF2), a PC to copy one folder | A PC, Rufus, a spare card; reflash wipes the card |
 | Opt-in | Running the command | The hold-A screen (stock runs the hook; Redux does nothing without the hold) | Flashing |
-| Risk | Lowest: the same steps Dale has run since 11-10, proven restore | Medium: runs before the menu as root; must be idempotent (re-runs every boot while the card is in, see below) | Highest: an ext4 writer in Python stdlib is new, untested code; image size issues on big cards |
+| Risk | Lowest: the same steps the owner has run since 11-10, proven restore | Medium: runs before the menu as root; must be idempotent (re-runs every boot while the card is in, see below) | Highest: an ext4 writer in Python stdlib is new, untested code; image size issues on big cards |
 | Effort | Small (1 PR + docs) | Medium (installer screen, script, tests) | Large |
 | Also gives | Uninstall and `--check` for support | The easiest path for people without SSH | A one-file "flash and go" |
 
@@ -52,13 +52,13 @@ folder off TF2 afterwards. TF2 only, because a package on the Roms card (p1) can
 marked done by Redux. The user's own file copy there is fine, but the docs keep it simple: TF2.
 
 **Not in any option:** the Phase 1 kernel tweaks (boot partition). They write the boot chain, so
-they're a separate Dale-gated step with its own plan and a Fable checkpoint. The Beta exit test
+they're a separate the owner-gated step with its own plan and a Fable checkpoint. The Beta exit test
 can run without them, and they stay a Beta box of their own.
 
 ## Recommendation: A now, B next
 A first: it's small, appfs-only and already proven by every dev deploy. It's enough for the Beta
 installer box with a written user guide. B after that, as the no-PC-tools route, since "someone other
-than Dale" mostly won't have SSH set up. B reuses A's install steps (one shell script, `install.sh`,
+than the owner" mostly won't have SSH set up. B reuses A's install steps (one shell script, `install.sh`,
 called both by `install.py` over SSH and by the TF2 hook), so B is the A code plus a confirm screen.
 C: no.
 
@@ -74,7 +74,7 @@ C: no.
 
 ## Not verified
 Nothing here has run. The `update.sh` hook and the V1.0.6 `dmenu_ln` are known from stock scripts only.
-Whether SSH is on by default on a fresh stock card is unknown (Dale's unit had it switched on).
+Whether SSH is on by default on a fresh stock card is unknown (the owner's unit had it switched on).
 
-## Needs from Dale
+## Needs from the owner
 Reply **A**, **B** or **C** (or "A then B").

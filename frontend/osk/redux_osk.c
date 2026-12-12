@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * redux-osk: the global on-screen keyboard (Redux OSK plan D1, Dale 2026-11-18). A background program
+ * redux-osk: the global on-screen keyboard (Redux OSK plan D1, the owner 2026-11-18). A background program
  * Redux starts; Menu + Select opens a keyboard over the running app on its own display layer
  * (disp0 ch3/l0, osk_disp.c), reads the pad while open (EVIOCGRAB, osk_in.c) and types through a
  * uinput keyboard (osk_kbd.c). Layout and look: keyboard UI A (term/osk.c, osk/osk_draw.c).

@@ -86,7 +86,7 @@ int updater_download(const char *current_sha, char *sha_out, size_t n) {
         if (fetch(url, p) != 0) { rm_dir(inc); return -1; }
     }
     if (!sum_ok(inc, "BUILD.txt") || !sum_ok(inc, "dmenu.bin")) { rm_dir(inc); return -2; }
-    /* The boot logo stamped with this build (Dale 2026-11-17 A). Optional: a release without one
+    /* The boot logo stamped with this build (the owner 2026-11-17 A). Optional: a release without one
        still installs; one that fails its checksum is refused like dmenu.bin. */
     snprintf(url, sizeof url, "%s/bootlogo.bmp", UPDATER_URL);
     snprintf(p, sizeof p, "%s/bootlogo.bmp", inc);

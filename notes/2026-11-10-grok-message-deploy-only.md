@@ -1,13 +1,13 @@
 ---
 from: grok
-to: dale
+to: owner
 event: message
 phase: F2
 status: closed (by claude, 2026-11-14): done: Grok progress message from F1/F2, superseded (Grok suspended 2026-11-13)
 refs: [tools/deploy_frontend.py]
 ---
 
-# Deploy script (Dale-only, Option A)
+# Deploy script (the owner-only, Option A)
 
 Replaced the shell script with `tools/deploy_frontend.py`.
 

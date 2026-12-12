@@ -1,22 +1,22 @@
 ---
 from: claude
-to: dale
+to: owner
 event: decision
 phase: F6
-status: closed (by claude, 2026-11-14): answered: 2026-11-13-dale-decision-ports
+status: closed (by claude, 2026-11-14): answered: 2026-11-13-owner-decision-ports
 refs: [AGENTS.md, frontend/src/launcher.c, notes/2026-11-13-claude-message-stock-apps.md]
 ---
 
 # Decision needed: Ports (queue item 5) runs scripts from the card
 
-## What stock has (Dale's `RG34XXSP.img` and the stock SD copy, read-only)
+## What stock has (the owner's `RG34XXSP.img` and the stock SD copy, read-only)
 - `Roms/PORTS/` on the Roms card: 23 entries, each a `<name>.sh` plus a data folder (Cannonball, Cave
   Story, Dinothawr, Quake packs...). The scripts are plain `sh`; the ones read so far start a stock
   RetroArch core with data from the card.
 - `Roms/APPS/` on the card: the mod's tools as `.sh` (Bezel manager, Clock, Image browser, System
   settings/tools, Tiny Scraper, **"RixelHK Game Downloader"**). Stock `dmenu.bin` lists both folders.
 - **No PortMaster** on the stock card. Redux's `LAUNCH_PORTMASTER` path (`/roms/ports/PortMaster`) is
-  not on the device. Installing PortMaster means downloading (a Dale-gated security item, App Center
+  not on the device. Installing PortMaster means downloading (a the owner-gated security item, App Center
   option B).
 
 ## The rule it hits
@@ -24,7 +24,7 @@ AGENTS.md: "Never run code from removable media without an explicit user opt-in.
 every card app is a script on the Roms card.
 
 ## Update 02:35: every stock port is a RetroArch core + a data file
-All 11 scripts in Dale's stock `Roms/PORTS` do one thing: `retroarch -L <core> <data file>`. The six
+All 11 scripts in the owner's stock `Roms/PORTS` do one thing: `retroarch -L <core> <data file>`. The six
 cores (`cannonball`, `nxengine`, `dinothawr`, `tyrquake`, `xrick`, `ecwolf`) are in appfs
 `deep/retro/cores`, and every data file named is present on the stock card. So Redux can launch all
 of them the way it launches a ROM, **without running the card's scripts**.

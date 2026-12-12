@@ -19,7 +19,7 @@ typedef enum {
     LB_SELECT,
     LB_VOL_UP,
     LB_VOL_DOWN,
-    /* No menu action; shown on the Engineering Input tab (Dale 2026-11-17). */
+    /* No menu action; shown on the Engineering Input tab (the owner 2026-11-17). */
     LB_L2,
     LB_R2,
     LB_L3,

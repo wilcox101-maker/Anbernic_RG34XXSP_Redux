@@ -1,7 +1,7 @@
 #ifndef REDUX_GOVRESTORE_H
 #define REDUX_GOVRESTORE_H
 
-/* CPU governor restore (F4 step 2, notes/2026-11-16-dale-decision-f4-plan.md).
+/* CPU governor restore (F4 step 2, notes/2026-11-16-owner-decision-f4-plan.md).
    Redux restarts after every game or app (dmenu_ln runs /tmp/.next, then run.sh again), so the
    check lives at Redux start, which covers every launch type, including the video player's exec:
    - first start this boot (no state file in /tmp): save the governor and min/max frequency;

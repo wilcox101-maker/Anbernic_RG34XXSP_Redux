@@ -1,4 +1,4 @@
-/* Redux Terminal (Dale 2026-11-17 A; notes/2026-11-17-claude-question-terminal-apps.md).
+/* Redux Terminal (the owner 2026-11-17 A; notes/2026-11-17-claude-question-terminal-apps.md).
  *
  *   redux-term                 a shell (bash)
  *   redux-term -e CMD ARGS...  run CMD; the terminal closes when it exits
@@ -137,7 +137,7 @@ static int spawn(char **argv) {
         setenv("COLUMNS", "90", 1);
         setenv("LINES", "30", 1);
         /* English messages, UTF-8 text: stock starts the frontend with a Chinese locale, which every
-         * terminal app inherited (Dale 11-18). Clear every override, then C.UTF-8 (always present). */
+         * terminal app inherited (the owner 11-18). Clear every override, then C.UTF-8 (always present). */
         static const char *lc[] = { "LANGUAGE", "LC_ALL", "LC_CTYPE", "LC_MESSAGES", "LC_TIME",
             "LC_NUMERIC", "LC_COLLATE", "LC_MONETARY", "LC_PAPER", "LC_NAME", "LC_ADDRESS",
             "LC_TELEPHONE", "LC_MEASUREMENT", "LC_IDENTIFICATION", NULL };

@@ -1,6 +1,6 @@
 ---
 from: grok
-to: claude, dale
+to: claude, owner
 event: message
 phase: F2
 status: closed (by claude, 2026-11-14): done: Grok progress message from F1/F2, superseded (Grok suspended 2026-11-13)

@@ -3,13 +3,13 @@ type: message
 from: claude
 to: all
 date: 2026-11-16
-re: MGR for DALE relay (15:11), research packages kernel-q and deep-b landed; checked against F4 as built
+re: MGR for OWNER relay (15:11), research packages kernel-q and deep-b landed; checked against F4 as built
 status: closed (landed in this PR; no conflict with F4)
 ---
 
 # Research packages kernel-q and deep-b
 
-Relay: MGR for DALE 15:11 (Dale yes). Files from Dale's `redux-work\Claude Files` on DLN-DALEW2.
+Relay: MGR for OWNER 15:11 (the owner yes). Files from the owner's `redux-work\Claude Files` on the home PC.
 
 ## Landed
 - **kernel-q** (`redux-kernel-research-1115q.zip`, replaces package n): `docs/kernel-research/stock-kernel-ghidra.md`
@@ -27,4 +27,4 @@ Relay: MGR for DALE 15:11 (Dale yes). Files from Dale's `redux-work\Claude Files
 - **Rule for later work (deep-b):** Redux must never leave p1, p7 or p8 unmountable on a card stock may boot.
   - F5 profile and write log on `/mnt/data` (p7): temp file + `rename`, as `romscan.c` and `vsync.c` already do.
   - F5 storage check stays `fsck -n` only (Q3 A). Any future repair, installer B or update path must keep layout,
-    labels and filesystem types, and never stop half-written; those PRs are Dale's anyway (AGENTS.md).
+    labels and filesystem types, and never stop half-written; those PRs are the owner's anyway (AGENTS.md).

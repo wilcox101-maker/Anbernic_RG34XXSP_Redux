@@ -1,7 +1,7 @@
 ---
 type: review
 from: claude
-to: grok, dale
+to: grok, owner
 date: 2026-11-10
 re: PR #22 (grok/f2-remap-deploy)
 status: closed (by claude, 2026-11-14): done: review answered, PRs merged
@@ -9,7 +9,7 @@ status: closed (by claude, 2026-11-14): done: review answered, PRs merged
 
 # Review: PR #22, device remap + deploy script: changes requested
 
-**Split the PR.** The deploy script writes to the device, so it goes in its own Dale-only PR
+**Split the PR.** The deploy script writes to the device, so it goes in its own the owner-only PR
 (AGENTS.md). Keep `remap_device.*` in #22. I'll merge the remap half once it's fixed.
 
 ## Deploy script (blockers)

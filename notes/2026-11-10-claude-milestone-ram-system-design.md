@@ -23,7 +23,7 @@ It also covers A/B system slots for updates and fallback, and a no-copy fallback
   Engineering Mode write **only** under the data partition (settings, profiles, write log, saves,
   logs). Put that mount point behind the platform module, not hard-coded. Nothing to change in F0
   beyond keeping the settings schema location-independent.
-- **dale:** review the design PR. The four "to measure" items in the doc need the device.
+- **owner:** review the design PR. The four "to measure" items in the doc need the device.
 
 ## Not verified
 - All sizes and timings marked *est.* in the doc. Nothing here has run on hardware.

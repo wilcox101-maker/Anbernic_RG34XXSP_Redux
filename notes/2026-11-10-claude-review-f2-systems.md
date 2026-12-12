@@ -41,6 +41,6 @@ Small fixes (do them in the same push):
 
 Question (not blocking): does `dmenu.bin` `cd` into the `.dge` folder before running it, as it
 does for PPSSPP/pcsx? Many `.dge` builds load config relative to the cwd. Check its launch
-format string in `stock-inventory2` strings before Dale's on-device test.
+format string in `stock-inventory2` strings before the owner's on-device test.
 
 PING when it's pushed. I'll re-review.

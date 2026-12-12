@@ -509,7 +509,7 @@ int main(void) {
         expect(p >= 0 && romscan_roms(p) == 2, "PS (TF1) and PSX (TF2) merge into PS1");
         unsetenv("REDUX_ROMS");
 
-        /* Card picker (Dale 2026-11-16): with both cards, Game Room asks TF1 or TF2 first and each
+        /* Card picker (the owner 2026-11-16): with both cards, Game Room asks TF1 or TF2 first and each
            list holds one card's games; a resume comes back to the same card. */
         romscan_set_card_roots("/tmp/redux-tf1", "/tmp/redux-tf2");
         expect(romscan_card_count() == 2, "both fixture cards hold systems");
@@ -913,7 +913,7 @@ int main(void) {
     }
     remove("/tmp/redux.theme");
 
-    /* Settings > UI: sizes and colours (Dale 2026-11-17, plan A). */
+    /* Settings > UI: sizes and colours (the owner 2026-11-17, plan A). */
     remove("/tmp/redux.uistyle");
     ui_init();
     down(8); press(LB_A); down(4); press(LB_A);
@@ -982,7 +982,7 @@ int main(void) {
            && uistyle_get(UIS_HFTEXT) == UIS_WHITE, "Reset All: colours back to yellow on blue");
     remove("/tmp/redux.uistyle");
 
-    /* SSH / SMB rows (Dale 2026-11-17 A): A flips the stock system.cfg key (desktop: a /tmp copy;
+    /* SSH / SMB rows (the owner 2026-11-17 A): A flips the stock system.cfg key (desktop: a /tmp copy;
        systemctl is never run on desktop). */
     {
         FILE *f = fopen("/tmp/redux.system.cfg", "w");
@@ -1001,7 +1001,7 @@ int main(void) {
         press(LB_UP); press(LB_A);         /* SSH */
         expect(netsvc_get(NETSVC_SSH) == 0, "A on SSH switches it off");
         remove("/tmp/redux.system.cfg");
-        /* Bluetooth Radio (Dale 2026-11-17 A): on by default; A switches it off and back on. */
+        /* Bluetooth Radio (the owner 2026-11-17 A): on by default; A switches it off and back on. */
         remove("/tmp/redux.bluetooth");
         btchip_set_paths("/tmp/redux.bluetooth", "/tmp/redux-no-hci0");
         ui_draw();
@@ -1016,7 +1016,7 @@ int main(void) {
         expect(btchip_enabled() == 1, "A again switches it on");
         remove("/tmp/redux.bluetooth");
         btchip_set_paths(NULL, NULL);
-        /* On-screen keyboard (Dale 2026-11-18): off by default; A switches it on and off. */
+        /* On-screen keyboard (the owner 2026-11-18): off by default; A switches it on and off. */
         remove("/tmp/redux.osk");
         oskd_set_paths("/tmp/redux.osk", "/tmp/redux-osk-test-program");
         ui_draw();
@@ -1033,7 +1033,7 @@ int main(void) {
         oskd_set_paths(NULL, NULL);
     }
 
-    /* Brightness: Settings → UI row 0 (Display menu removed, Dale 2026-11-17 A); Left/Right steps 1-20. */
+    /* Brightness: Settings → UI row 0 (Display menu removed, the owner 2026-11-17 A); Left/Right steps 1-20. */
     remove("/tmp/redux.brightness");
     ui_init();
     down(8); press(LB_A);          /* Settings */
@@ -1339,7 +1339,7 @@ int main(void) {
     write_empty("/tmp/redux-apps/tmp/redux-term");
     ui_init();
     down(8); press(LB_A);              /* Settings */
-    down(8); press(LB_A);              /* Task Monitor (moved from Apps, Dale 2026-11-17) */
+    down(8); press(LB_A);              /* Task Monitor (moved from Apps, the owner 2026-11-17) */
     expect(ui_should_exit() == 1, "Task Monitor launches from Settings");
     {
         char line[256] = "";
@@ -1438,7 +1438,7 @@ int main(void) {
         remove("/tmp/redux-next-apps");
         remove(UI_RESUME_PATH);
     }
-    /* Catalog packages that are installed appear in Apps (Dale 2026-11-17 A): btop's binary in the
+    /* Catalog packages that are installed appear in Apps (the owner 2026-11-17 A): btop's binary in the
        fixture root adds "BTop Monitor", launched in Redux Terminal with its launch line. */
     mkdir("/tmp/redux-apps/usr", 0755); mkdir("/tmp/redux-apps/usr/bin", 0755);
     write_empty("/tmp/redux-apps/usr/bin/btop");
@@ -1462,7 +1462,7 @@ int main(void) {
     remove("/tmp/redux-apps/tmp/redux-term");
     apps_set_root("");
 
-    /* Card Scripts switch removed (Dale A, 2026-11-16): no row for it any more. */
+    /* Card Scripts switch removed (the owner A, 2026-11-16): no row for it any more. */
     ui_init();
     down(8); press(LB_A); down(2); press(LB_A);       /* Settings > System */
     {
@@ -1535,7 +1535,7 @@ int main(void) {
     expect(ui_screen() == SCREEN_MAIN && ui_list_selected() == 0, "M on UI goes to Main");
     press(LB_B);
     expect(ui_screen() == SCREEN_MAIN, "B on Main after M stays on Main (back stack cleared)");
-    /* Settings > System > Packages (Dale 2026-11-17 A): desktop builds never run apt. */
+    /* Settings > System > Packages (the owner 2026-11-17 A): desktop builds never run apt. */
     ui_init();
     down(8); press(LB_A); down(2); press(LB_A); down(4); press(LB_A);
     expect(ui_screen() == SCREEN_PACKAGES, "System > Packages opens the package list");
@@ -1551,7 +1551,7 @@ int main(void) {
     expect(ui_screen() == SCREEN_PKG_CONFIRM, "A on a missing package asks for the 3 s hold");
     press(LB_B);
     expect(ui_screen() == SCREEN_PACKAGES, "B cancels back to the list");
-    /* Hold A 3 s: apt runs in Redux Terminal (Dale 2026-11-17 A); Redux resumes on this row. */
+    /* Hold A 3 s: apt runs in Redux Terminal (the owner 2026-11-17 A); Redux resumes on this row. */
     launcher_set_next_path("/tmp/redux-next-apps");
     remove("/tmp/redux-next-apps");
     down(2); press(LB_A);
@@ -1580,7 +1580,7 @@ int main(void) {
     press(LB_MENU);
     expect(ui_screen() == SCREEN_SYSTEM_DEFAULTS, "M on a confirm screen cancels back one level");
 
-    /* Setup Utility frame (Dale 2026-12-11): the main menu in two columns, Restart and Power Off on it,
+    /* Setup Utility frame (the owner 2026-12-11): the main menu in two columns, Restart and Power Off on it,
        colour schemes in Settings > UI. */
     remove("/tmp/redux.theme"); remove("/tmp/redux.uistyle"); remove(UI_RESUME_PATH);
     grid_set_skin(GRID_SKIN_SETUP);

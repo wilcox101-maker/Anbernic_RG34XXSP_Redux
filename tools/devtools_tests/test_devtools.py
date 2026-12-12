@@ -31,8 +31,8 @@ class EasternTime(unittest.TestCase):
         self.assertEqual(log_activity.eastern_now(dt.datetime(2026, 11, 1, 6, 0)).hour, 1)
 
     def test_line_format(self):
-        line = log_activity.line_for("claude", "Dale GO", "nothing", dt.datetime(2026, 11, 14, 9, 5))
-        self.assertEqual(line, "- 2026-11-14 09:05 · claude · read: Dale GO · did: nothing")
+        line = log_activity.line_for("claude", "the owner GO", "nothing", dt.datetime(2026, 11, 14, 9, 5))
+        self.assertEqual(line, "- 2026-11-14 09:05 · claude · read: the owner GO · did: nothing")
 
 
 @unittest.skipUnless(HAVE_GIT, "needs git")
@@ -68,12 +68,12 @@ class LogToMain(unittest.TestCase):
                               capture_output=True, text=True, check=True).stdout
 
     def test_pushes_one_line_without_touching_the_branch(self):
-        rc = log_activity.main(["--read", "Dale HELLO", "--did", "took ownership",
+        rc = log_activity.main(["--read", "the owner HELLO", "--did", "took ownership",
                                 "--trailer", "Co-Authored-By: X <x@x>"])
         self.assertEqual(rc, 0)
         text = self.main_activity()
         self.assertTrue(text.startswith("# Activity\n- old line\n- "))
-        self.assertIn(" · claude · read: Dale HELLO · did: took ownership\n", text)
+        self.assertIn(" · claude · read: the owner HELLO · did: took ownership\n", text)
         branch = subprocess.run(["git", "branch", "--show-current"], cwd=self.work,
                                 capture_output=True, text=True).stdout.strip()
         self.assertEqual(branch, "claude/topic")

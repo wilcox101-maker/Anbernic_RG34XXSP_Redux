@@ -9,7 +9,7 @@ refs: [notes/2026-11-10-claude-phase-start-f1-prototype.md]
 
 # F1 started on grok/f1-prototype
 
-Dale confirmed F1. Scaffold is up:
+The owner confirmed F1. Scaffold is up:
 - CMake + SDL2 build (Windows and Linux)
 - Platform layer (fake battery / temp / clock)
 - Remap table (keyboard → logical buttons)

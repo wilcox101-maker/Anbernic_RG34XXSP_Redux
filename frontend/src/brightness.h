@@ -3,7 +3,7 @@
 
 /* Persistent display brightness.
    The backlight is set with the sunxi display driver: ioctl(/dev/disp, DISP_LCD_SET_BRIGHTNESS
-   0x102, {screen 0, value 0-255}). Device-checked by Dale 2026-11-13: 40 dims, 200 brightens.
+   0x102, {screen 0, value 0-255}). Device-checked by the owner 2026-11-13: 40 dims, 200 brightens.
    The AXP2202 attribute /sys/class/power_supply/axp2202-battery/brightness only stores 0-100 and
    the kernel never applies it (Ghidra 2026-11-14, docs/kernel-research); Redux still writes the level there too,
    in case a stock script reads it. Levels 1-20, never 0.
@@ -42,7 +42,7 @@ void brightness_reset(void);
 /* Backlight value 0-255 for a level: 16 at level 1 (never dark), 255 at level 20. */
 int brightness_disp_value(int level);
 
-/* Menu idle dimming (F4 step 3, notes/2026-11-10-dale-decision-power-management.md): after
+/* Menu idle dimming (F4 step 3, notes/2026-11-10-owner-decision-power-management.md): after
    BRIGHTNESS_DIM_AFTER_MS without input the backlight drops to BRIGHTNESS_DIM_PERCENT of the
    current level (never below BRIGHTNESS_MIN); any button restores it. Nothing is saved. */
 #define BRIGHTNESS_DIM_AFTER_MS 60000u

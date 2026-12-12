@@ -50,7 +50,7 @@ int main(void) {
     next_rc = 100; expect(pkgs_install(0) == PKGS_E_FAIL, "apt error");
     expect(pkgs_install(99) == PKGS_E_BAD, "out of range: not in the catalog");
 
-    /* The terminal script (Dale 2026-11-17 A: apt runs in Redux Terminal): same safety steps, output
+    /* The terminal script (the owner 2026-11-17 A: apt runs in Redux Terminal): same safety steps, output
        to the screen and the log, exit code kept through tee. */
     {
         const char *path = "/tmp/redux-pkg-test.sh";
@@ -74,7 +74,7 @@ int main(void) {
     pkgs_set_catalog("[ok-pkg]\ndesc = one\n[stock]\nbinaries = x\n[Bad;Name]\ndesc = no\n[two]\n");
     expect(pkgs_count() == 2 && !strcmp(pkgs_name(1), "two") && !strcmp(pkgs_desc(0), "one"), "custom catalog parsed, bad names skipped");
 
-    /* Apps rows from the catalog (Dale 2026-11-17 A): app, launch and binary; a launch line with
+    /* Apps rows from the catalog (the owner 2026-11-17 A): app, launch and binary; a launch line with
        shell characters is dropped. */
     pkgs_set_catalog("[btop]\nbinary = btop\napp = BTop Monitor\nlaunch = -e btop\n"
                      "[evil]\nbinary = evil\napp = Evil\nlaunch = -e sh -c 'rm -rf /'\n"

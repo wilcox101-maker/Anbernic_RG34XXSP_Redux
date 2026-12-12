@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Append one line to notes/ACTIVITY.md on main and push it. The only direct-to-main push (AGENTS.md).
 
-    python tools/log_activity.py --who claude --read "Dale HELLO" --did "took ownership"
+    python tools/log_activity.py --who claude --read "the owner HELLO" --did "took ownership"
     python tools/log_activity.py ... --trailer "Co-Authored-By: ..." --dry-run
 
 - The time comes from the clock, in America/New_York (computed here, so no tzdata is needed on
@@ -71,7 +71,7 @@ def commit_on_main(line, message, remote="origin"):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--who", default="claude")
-    ap.add_argument("--read", required=True, help="what you read (Dale's command, notes, PRs)")
+    ap.add_argument("--read", required=True, help="what you read (the owner's command, notes, PRs)")
     ap.add_argument("--did", required=True, help="what you did, or 'nothing'")
     ap.add_argument("--trailer", action="append", default=[], help="commit trailer line (repeatable)")
     ap.add_argument("--remote", default="origin")

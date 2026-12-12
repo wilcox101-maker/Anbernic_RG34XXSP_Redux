@@ -27,7 +27,7 @@
 - For each review item: addressed in `<file>` (`<commit>`)
 
 ## Not verified on device
-<!-- One bullet per thing Dale must check on the RG34XXSP. Merging copies these into the
+<!-- One bullet per thing the owner must check on the RG34XXSP. Merging copies these into the
      "Device test queue" issue automatically. Write "- none" for docs/CI-only PRs. -->
 - 
 
@@ -36,4 +36,4 @@
 
 ## Review
 - [ ] Self-review done (solo mode, CLAUDE.md): CI green, hard rules checked against the diff
-- [ ] Dale required (phase-gate, hard-rule change, boot chain/partition write, security item)
+- [ ] the owner required (phase-gate, hard-rule change, boot chain/partition write, security item)

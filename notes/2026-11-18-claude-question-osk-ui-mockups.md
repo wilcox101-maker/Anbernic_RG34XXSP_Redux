@@ -1,10 +1,10 @@
 ---
 type: question
 from: claude
-to: dale
+to: owner
 date: 2026-11-18
-re: MGR for DALE 13:36, rebuilt keyboard UI ("Uncrowded keys, buttons framed like a key, BIOS/DOS UI is good"); mock-ups for A/B before code
-status: acknowledged (Dale 13:42: A; decision 2026-11-18-dale-decision-osk-ui.md)
+re: MGR for OWNER 13:36, rebuilt keyboard UI ("Uncrowded keys, buttons framed like a key, BIOS/DOS UI is good"); mock-ups for A/B before code
+status: acknowledged (the owner 13:42: A; decision 2026-11-18-owner-decision-osk-ui.md)
 ---
 
 # Keyboard UI: three mock-ups
@@ -25,5 +25,5 @@ Python/PIL on the desk; nothing on the device). Images: [`docs/img/osk-mockups/`
 - **B:** fewest page flips (digits always there), smaller caps, 1x labels on most keys.
 - **C:** the biggest caps, but the letter rows no longer match a keyboard and two more page flips.
 
-Paging: L1/R1 (or the tab). Shift/Ctrl stay latched across pages. Done when Dale picks; then one shared layout table
+Paging: L1/R1 (or the tab). Shift/Ctrl stay latched across pages. Done when the owner picks; then one shared layout table
 replaces `frontend/term/osk.c`'s rows and #297's flat drawing (`osk_draw`) gets the cap style.

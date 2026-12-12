@@ -3,7 +3,7 @@
 # dev-build.yml publishes), so a release is byte-for-byte a dev build that passed. Attaches the files
 # plus SHA256SUMS, and takes the notes from the matching "## [version]" section of CHANGELOG.md.
 # Published as a pre-release while the version is 0.x (until Beta and 1.0). Changes nothing on the
-# device. Dale decides when to tag. CI artifacts are kept 30 days, so tag within 30 days of the
+# device. The owner decides when to tag. CI artifacts are kept 30 days, so tag within 30 days of the
 # merge (or re-run ci on main for that commit first).
 name: release
 

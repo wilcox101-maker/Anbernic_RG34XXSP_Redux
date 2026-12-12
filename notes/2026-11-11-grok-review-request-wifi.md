@@ -9,7 +9,7 @@ refs: [PR inbox #41, frontend/src/wifi.c, frontend/src/ui.c, notes/STATUS.md]
 
 # Wi-Fi setup screen, ready for review
 
-Inbox #41 (2026-11-11): a Wi-Fi screen so Dale can join a network without SSH.
+Inbox #41 (2026-11-11): a Wi-Fi screen so the owner can join a network without SSH.
 Main → Network and Settings → Network open the same screen (ui-spec rule 5).
 The locked main/settings mock-ups are unchanged.
 
@@ -21,7 +21,7 @@ The password is stars on screen, an argv for that one call, then wiped. It is
 not printed and not written to a file by this UI. `/etc/NetworkManager/system-connections/`
 is not read.
 
-Back to stock is not in this PR. It writes `dmenu_ln`, so it is its own Dale-only draft.
+Back to stock is not in this PR. It writes `dmenu_ln`, so it is its own the owner-only draft.
 
 ## Head
 `3f80039b057c75d58ce7d3c0b709474953f51632` is the code. The branch tip adds this note only.

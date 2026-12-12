@@ -56,7 +56,7 @@ int main(void) {
            "launches through RA_launch.sh with the port's core and data file");
     remove(next);
 
-    /* Other .sh files are always listed (Dale A, 2026-11-16); a script named like a known port
+    /* Other .sh files are always listed (the owner A, 2026-11-16); a script named like a known port
        is not added. */
     int u = -1;
     for (int i = 0; p >= 0 && i < romscan_roms(p); i++)

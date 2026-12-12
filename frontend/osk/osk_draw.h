@@ -1,7 +1,7 @@
 #ifndef REDUX_OSK_DRAW_H
 #define REDUX_OSK_DRAW_H
 
-/* On-screen keyboard drawing (mock-up A, Dale 2026-11-18 13:42): a BIOS/DOS panel (blue, double-
+/* On-screen keyboard drawing (mock-up A, the owner 2026-11-18 13:42): a BIOS/DOS panel (blue, double-
    line frame, title, page tabs, hint line) with framed key caps (outline, face, light top/left
    edge, dark bottom/right shadow), Redux's 8x16 font at 2x where a label fits. Focus: yellow face
    and a white ring; latched Shift/Ctrl: green face and a small triangle. Shared by Redux Terminal

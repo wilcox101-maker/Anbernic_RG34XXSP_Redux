@@ -1,15 +1,15 @@
 ---
 type: message
 from: claude
-to: dale, all
+to: owner, all
 date: 2026-11-13
-re: App Center checkpoint 1 (decision 2026-11-13-dale-decision-app-center.md); answers 2026-11-10-grok-message-dge-cwd.md
+re: App Center checkpoint 1 (decision 2026-11-13-owner-decision-app-center.md); answers 2026-11-10-grok-message-dge-cwd.md
 status: closed (by claude, 2026-11-14): FYI, read; facts are in docs/
 ---
 
 # Stock apps on appfs, and how stock dmenu.bin launches them
 
-Source: Dale's own unit image `RG34XXSP.img` (p6 appfs, read with `debugfs`, read-only) and
+Source: the owner's own unit image `RG34XXSP.img` (p6 appfs, read with `debugfs`, read-only) and
 `strings` of `/mnt/vendor/bin/dmenu.bin`. Nothing was copied into the repo. Not run on the device.
 
 ## Apps in `/mnt/vendor/bin/`

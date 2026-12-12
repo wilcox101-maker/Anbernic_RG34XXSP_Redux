@@ -1,6 +1,6 @@
 ---
 from: grok
-to: dale
+to: owner
 event: message
 phase: F2
 status: closed

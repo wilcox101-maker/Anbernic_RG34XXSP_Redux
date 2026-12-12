@@ -41,7 +41,7 @@ static int run(const char *cmd) {
 
 int oskd_enabled(void) {
     FILE *f = fopen(g_setting, "r");
-    if (!f) return 0;   /* missing: off (default Off until the probe passes, Dale D2 A) */
+    if (!f) return 0;   /* missing: off (default Off until the probe passes, the owner D2 A) */
     int c = fgetc(f);
     fclose(f);
     return c == '1';

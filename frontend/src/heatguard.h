@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-/* Heat guard (F5 step 4, notes/2026-11-16-claude-decision-f5-heat-guard.md, Dale A 16:12).
+/* Heat guard (F5 step 4, notes/2026-11-16-claude-decision-f5-heat-guard.md, the owner A 16:12).
    There is no battery sensor, so it watches the CPU thermal zone:
    - >= 75 C for 30 s: warn and cap the CPU max at 1200 MHz (in the chip's list) until below 65 C;
    - >= 90 C for 10 s: RetroArch SAVE_FILES, sync, power off.

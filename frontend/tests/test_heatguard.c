@@ -24,7 +24,7 @@ int main(void) {
     uint32_t t = 0, at = 0;
 
     memset(&s, 0, sizeof s);
-    expect(run(&s, &t, 600, 64900, NULL) == HG_NONE, "Dale's 10 min peak (64.9 C) does nothing");
+    expect(run(&s, &t, 600, 64900, NULL) == HG_NONE, "the owner's 10 min peak (64.9 C) does nothing");
     expect(run(&s, &t, 29, 76000, NULL) == HG_NONE, "75+ C for 29 s: not yet");
     expect(run(&s, &t, 2, 76000, &at) == HG_CAP && s.capped, "75+ C for 30 s caps");
     expect(run(&s, &t, 60, 70000, NULL) == HG_NONE && s.capped, "stays capped at 70 C (above 65)");

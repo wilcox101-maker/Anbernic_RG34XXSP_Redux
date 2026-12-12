@@ -71,7 +71,7 @@ static void handle_power(void) {
         fprintf(stderr, "pwr_new.sh returned an error\n");
     /* pwr_new.sh returns after suspend+resume. The PMIC wakes on both key edges, so a held key
        woke the device at once and its queued press put it back to sleep: a sleep/wake loop
-       while held (Dale's video, 2026-11-10). Drop the queued events and stay deaf briefly. */
+       while held (the owner's video, 2026-11-10). Drop the queued events and stay deaf briefly. */
     drain(power_fd);
     drain(keys_fd);
     powerkeys_resumed(now_ms());

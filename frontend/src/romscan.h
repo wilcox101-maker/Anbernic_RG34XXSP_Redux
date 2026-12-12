@@ -35,7 +35,7 @@ void romscan_free(void);
 /* Tests: how many ROM entries the table can hold now. */
 int romscan_rom_capacity(void);
 
-/* Card picker, like stock (Dale 2026-11-16). romscan_card_count: how many of TF1/TF2 hold at least
+/* Card picker, like stock (the owner 2026-11-16). romscan_card_count: how many of TF1/TF2 hold at least
    one system folder (0 with REDUX_ROMS set). romscan_use_card(0 = TF1, 1 = TF2, scan_if_stale):
    load that card only, from its own cache when fresh; returns 1 = from cache, 0 = scanned (or not
    loaded when scan_if_stale is 0), -1 = no such card. romscan_card: -1 = merged/all, else 0 or 1.

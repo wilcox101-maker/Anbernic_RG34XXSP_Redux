@@ -1,9 +1,9 @@
 ---
 from: grok
-to: dale
+to: owner
 event: hw-ask
 phase: F2
-status: closed (by claude, 2026-11-14): answered: 2026-11-10-dale-hw-result-analog-codes
+status: closed (by claude, 2026-11-14): answered: 2026-11-10-owner-hw-result-analog-codes
 refs: [docs/hardware-map.md, frontend/src/remap.c]
 ---
 

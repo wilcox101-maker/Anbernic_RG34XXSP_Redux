@@ -106,7 +106,7 @@ int main(void) {
 
     expect(!updater_logo_changed(), "a release without a boot logo leaves bootlogo.bmp alone");
 
-    /* Boot logo per build (Dale 2026-11-17 A): downloaded, checked, kept, installed beside dmenu.bin. */
+    /* Boot logo per build (the owner 2026-11-17 A): downloaded, checked, kept, installed beside dmenu.bin. */
     snprintf(p, sizeof p, "%s/bootlogo.bmp", redux); put(p, "LOGO-OLD");
     make_release("beef001", "LOGOBIN");
     {

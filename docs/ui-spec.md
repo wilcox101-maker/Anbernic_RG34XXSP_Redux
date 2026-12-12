@@ -79,9 +79,9 @@ RG34XXSP Redux
 **Claude review flags incorporated**:
 1. Deliberate removals recorded above.
 2. YouTube marked "if feasible", no earlier than F6.
-3. Engineering Mode requires deliberate confirm (hold A for 3 s, like every other hold; Dale 2026-11-17).
+3. Engineering Mode requires deliberate confirm (hold A for 3 s, like every other hold; the owner 2026-11-17).
 4. SSH / Samba / WebUI default Off. First enable requires password. No default credentials. WebUI local-network only while On.
-5. ~~Top-level Network and Settings → Network open the same screen.~~ Settings → Network removed as redundant (Dale, 2026-11-12); Network is on the main menu only.
+5. ~~Top-level Network and Settings → Network open the same screen.~~ Settings → Network removed as redundant (the owner, 2026-11-12); Network is on the main menu only.
 
 ---
 
@@ -101,7 +101,7 @@ Every mock-up is exactly 30 rows × 90 columns: title (row 0), box top border (r
 
 ## 3. Mock-up 1 — Main menu
 
-**On the device the menu draws the Setup Utility frame** (Dale 2026-12-11, hard-coded; reference
+**On the device the menu draws the Setup Utility frame** (the owner 2026-12-11, hard-coded; reference
 ReduxOS `assets/brand/ui/menu-main.png`): a double-line frame, the centred title
 `RG34XXSP Redux Setup Utility  -  <page>` (Main: the version; other screens: the breadcrumb), the
 body, a two-row key legend (`A : Open`) and a one-line note. Main shows the twelve items below in
@@ -148,7 +148,7 @@ A:Select  M:Menu  Start:Search
 
 ## 4. Mock-up 2 — System / ROM list
 
-ROMs come from both cards, read only: TF1 `/mnt/mmc/Roms` and TF2 `/mnt/sdcard/Roms` (skipped if no card is in). When both cards hold systems, Game Room opens a **card picker** first (`Game Room > Card`: TF1, TF2; Dale 2026-11-16, like stock) and `Game Room > TF1 > Systems` / `> TF2 > Systems` list that card only; each card's scan is cached in `/tmp` separately. With one card (or `REDUX_ROMS`) there is no picker and the same system from several roots is one merged list, sorted by name. The Loading screen shows which card a game is on. `REDUX_ROMS` overrides the roots (one path, or several joined with `:`).
+ROMs come from both cards, read only: TF1 `/mnt/mmc/Roms` and TF2 `/mnt/sdcard/Roms` (skipped if no card is in). When both cards hold systems, Game Room opens a **card picker** first (`Game Room > Card`: TF1, TF2; the owner 2026-11-16, like stock) and `Game Room > TF1 > Systems` / `> TF2 > Systems` list that card only; each card's scan is cached in `/tmp` separately. With one card (or `REDUX_ROMS`) there is no picker and the same system from several roots is one merged list, sorted by name. The Loading screen shows which card a game is on. `REDUX_ROMS` overrides the roots (one path, or several joined with `:`).
 
 ```
 Game Room > Systems > Game Boy Advance                              BAT 87% CHG WIFI 12:34
@@ -222,7 +222,7 @@ A:Enter  B:Back  M:Menu
 
 Engineering Mode is one screen with an AMI/Phoenix-style tab bar (decision 2026-11-10): CPU, GPU,
 Battery, Thermal, Display, Input, Storage, Logs, System (F5), Update (build history; download and roll back to come). **Only L1/R1 switch tabs** (they wrap);
-A never changes tab (Dale, 2026-11-17). The active tab is inverted in the accent colour (shown here as
+A never changes tab (the owner, 2026-11-17). The active tab is inverted in the accent colour (shown here as
 `▓CPU▓`). B exits to the main menu. On the CPU tab, Up/Down pick a row and A edits it (F5 step 3); on
 Logs, Left/Right pick redux.log, eng-writes.log or dmesg. Button tests are on the Input tab; Settings
 has no Input row.
@@ -338,7 +338,7 @@ A:Enter  B:Back
 
 ## 7b. Mock-up 7 — Loading ROM
 
-Wait screen drawn by `ui_busy_full` before a game or app starts: the window fills the screen (Dale,
+Wait screen drawn by `ui_busy_full` before a game or app starts: the window fills the screen (the owner,
 2026-11-17), with the text centred. The title bar uses the pointer colour. No progress bar. The Wi-Fi
 scan, connect, ROM scan and stock restore use the same window as a centred box (`ui_busy`).
 
@@ -409,7 +409,7 @@ hdmi_ignore_lid = 1       ; stock power.hdmi=1: lid/timeout do nothing on HDMI
 
 [network]
 wifi_enabled = 1
-bluetooth_enabled = 1     ; Dale 2026-11-17 A: on, as stock's menu starts the chip at boot (was 0)
+bluetooth_enabled = 1     ; the owner 2026-11-17 A: on, as stock's menu starts the chip at boot (was 0)
 samba = 0                 ; stock global.samba=0
 ssh = 0                   ; stock global.ssh=0
 webui = 0
@@ -479,7 +479,7 @@ is selected. Saved to `/mnt/data/redux/font` (one key, e.g. `spleen`). Generated
 (`frontend/src/font_extra.c`); the sources are fetched when regenerating, not kept in the repo.
 Unifont lacks 16 CP437 glyphs, which come from VGA. **Not verified on the device.**
 
-## 8b. Text sizes and colours (Settings → UI, Dale 2026-11-17, plan A)
+## 8b. Text sizes and colours (Settings → UI, the owner 2026-11-17, plan A)
 
 The code and the mock-ups keep the 90 × 30 grid; only the renderer (`grid_present`) scales.
 
@@ -491,7 +491,7 @@ The code and the mock-ups keep the 90 × 30 grid; only the renderer (`grid_prese
 
 Settings → UI rows: Brightness, Screen Timeout, Font, Accent Color, Menu Text, Header/Footer Text,
 Window Color, Header Size, Footer Size, Window Size, Reset Fonts (the Display menu was removed and its
-three rows moved here, Dale 2026-11-17 A).
+three rows moved here, the owner 2026-11-17 A).
 
 Body rows at each size: 26 (Default), 25 (one of header/footer Large), 24 (both), 13 or 12 (window
 Large/Largest). Scrolling lists show 20 rows at Default, otherwise body rows minus 3. A screen whose
@@ -502,7 +502,7 @@ Default. Saved in `/mnt/data/redux/uistyle` (`header 0`, `footer 0`, `window 0`,
 colours. **Not verified on the device.**
 
 ## 9. F0 exit criteria
-- Dale approves the five mock-ups and the settings schema.
+- The owner approves the five mock-ups and the settings schema.
 - No contradictions with `docs/ui-brief.md` or stock documentation.
 - Battery temperature: no sensor (fixed dummy, confirmed on the device 2026-11-10).
 - Deliberate removals and Claude review flags are recorded.
@@ -516,7 +516,7 @@ Settings → System, in order:
     Restart
     Power Off
     Boot Screen   Stock/Redux   (3 s hold: installs the Redux boot logo, or restores the saved stock one)
-    <blank>                     (was Card Scripts; removed, Dale A 2026-11-16: card .sh ports always listed)
+    <blank>                     (was Card Scripts; removed, the owner A 2026-11-16: card .sh ports always listed)
     <blank>
     <blank>
     Stock Menu
@@ -540,4 +540,4 @@ Restart runs `sync && reboot`. Power Off runs `sync && poweroff`. Desktop builds
       [                                        ]
     Hold A 3s:Power Off  B:Cancel
 
-Not run on the device yet. Dale merges this one and checks that Restart returns to Redux and Power Off powers the unit off.
+Not run on the device yet. The owner merges this one and checks that Restart returns to Redux and Power Off powers the unit off.

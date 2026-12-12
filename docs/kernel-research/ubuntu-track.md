@@ -1,6 +1,6 @@
 # Ubuntu 24.04 userland track (parallel)
 
-Status: **plan only, nothing built. Dale is reviewing it; not on the ROADMAP yet.** Manager draft
+Status: **plan only, nothing built. The owner is reviewing it; not on the ROADMAP yet.** Manager draft
 2026-11-13, revised the same day after the kernel research in this folder.
 
 ## Why
@@ -33,7 +33,7 @@ So track U always uses our kernel. Ubuntu supplies only userland packages.
    gaps; `old-kernel` taint); 3.15 is the hard minimum. Expect some unit sandboxing and cgroup v2
    features to fail on 4.9. Disappears on mainline.
 2. **Closed GPU stack on 4.9.** `mali_kbase.ko`, libmali and Anbernic's SDL2 can't be committed;
-   the bench card copies them from Dale's own stock image at install time. On mainline, Panfrost +
+   the bench card copies them from the owner's own stock image at install time. On mainline, Panfrost +
    Noble's Mesa replace them.
 3. **Stock apps are built for Jammy.** RetroArch 1.19.1 and cores, DraStic, PPSSPP, `.dge` apps,
    Pixel Reader, PortMaster, stock Python 3.10 scripts. Old binaries mostly run on newer glibc;
@@ -44,7 +44,7 @@ So track U always uses our kernel. Ubuntu supplies only userland packages.
    Images are built in CI on the arm64 runners.
 
 ## Steps
-**U0. Decide (Dale, one `decision` note).**
+**U0. Decide (the owner, one `decision` note).**
 - Release: 24.04 (as asked) or 26.04 (newer, supported to 2031). Manager view: plan for 24.04, keep
   26.04 as the fallback.
 - Role of Ubuntu in 1.0: (a) full Ubuntu rootfs on the card; (b) Ubuntu packages feeding the
@@ -63,16 +63,16 @@ small, simple) or Canonical's `livecd-rootfs` with the kernel packaged as Ubuntu
 package list in the repo, image as a CI artifact. A CI job builds the Redux frontend against Noble.
 Exit: green twice.
 
-**U3. Bench boot on the stock kernel (Dale, bench card).** Stock boot.img and modules; installer
-copies `mali_kbase.ko`, Wi-Fi/BT modules and libmali from Dale's stock image. Checks: shell, systemd
+**U3. Bench boot on the stock kernel (the owner, bench card).** Stock boot.img and modules; installer
+copies `mali_kbase.ko`, Wi-Fi/BT modules and libmali from the owner's stock image. Checks: shell, systemd
 units (log every 4.9 failure), Wi-Fi, audio, buttons, GPU via SDL2. Needs UART or SSH. Exit: hw-result note.
 
 **U4. Redux and RetroArch on the bench card.** Frontend from U2; RetroArch built from source in CI.
 Exit: the F2 launch-parity checklist.
 
-**U5. Go / no-go (Dale).** Go: fold into Phase 2 per U0. No-go on 4.9: Noble only on mainline.
+**U5. Go / no-go (the owner).** Go: fold into Phase 2 per U0. No-go on 4.9: Noble only on mainline.
 
-Checkpoints for Dale: U0, U3, U4, U5.
+Checkpoints for the owner: U0, U3, U4, U5.
 
 ## Not in scope
 Upgrading a stock card in place (`do-release-upgrade`): it replaces Anbernic's tuned packages,

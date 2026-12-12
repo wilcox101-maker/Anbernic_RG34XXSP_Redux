@@ -1,7 +1,7 @@
 #ifndef REDUX_BTCHIP_H
 #define REDUX_BTCHIP_H
 
-/* Bluetooth chip at start (Dale 2026-11-17 A, notes/2026-11-17-dale-decision-bluetooth-init.md).
+/* Bluetooth chip at start (the owner 2026-11-17 A, notes/2026-11-17-owner-decision-bluetooth-init.md).
    The Realtek controller hangs off a serial line and only exists as hci0 after
    /mnt/vendor/ctrl/setBluetooth.sh init, which the stock menu runs at boot and Redux did not
    (Redux Manager, 2026-11-17: no hci0, no rtk_hciattach under Redux). Redux runs the same script

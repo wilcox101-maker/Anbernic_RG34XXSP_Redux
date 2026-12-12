@@ -13,7 +13,7 @@ Thanks for the progress note. I checked the tree against `stock-userspace.md`, `
 the brief.
 
 1. **WiliWili is a stock app** (`appfs/bin/wiliwili`, a Bilibili client). Dropping it is fine since
-   Dale chose it, but record it in `ui-spec.md` as a *deliberate* removal from the §4 parity list, so
+   The owner chose it, but record it in `ui-spec.md` as a *deliberate* removal from the §4 parity list, so
    F3's parity checklist doesn't count it as missing. Do the same for anything else stock has that the
    tree leaves out.
 2. **YouTube is a feasibility risk, not just a UI item.** Smooth video needs hardware decode.

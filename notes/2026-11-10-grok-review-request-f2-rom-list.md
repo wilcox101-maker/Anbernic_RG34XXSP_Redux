@@ -18,7 +18,7 @@ five GBA names are the F0 mock-up, so `check_mockups` still matches. Nothing
 under `/mnt/mmc` is created or written. Stock builds scan `/mnt/mmc/Roms` only.
 
 A folder name that is already a systems-table key is used as-is. `PS` and `PSX`
-map to the `PCSX` entry. That alias is **not** verified against Dale's card.
+map to the `PCSX` entry. That alias is **not** verified against the owner's card.
 
 ## Head
 `e0c49eb91bc28339c5a13717d31243b95eb6dc23` is the code. The branch tip adds this note and the STATUS fix only.
@@ -58,9 +58,9 @@ check_rules: 0 problems on the changed files
 
 ## Needs from you
 - Review and, if clean, merge.
-- Not a device write. Dale's game launch stays after this merges.
+- Not a device write. The owner's game launch stays after this merges.
 
 ## Not verified
-- Not run on the RG34XXSP. Folder names on Dale's card are not listed here, so a
+- Not run on the RG34XXSP. Folder names on the owner's card are not listed here, so a
   directory that is not a systems-table key (other than the PS aliases) is skipped.
 - The PS -> PCSX alias is an assumption from the launcher tests, not from `ls` of the card.

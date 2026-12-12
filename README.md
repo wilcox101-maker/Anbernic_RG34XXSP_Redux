@@ -14,8 +14,8 @@ and BIOS files stay where stock keeps them.
   and the stock thermal trip points. No overclocking or undervolting out of the box.
 - **Removes what stock wastes:** input latency, a CPU pinned at full speed, an ignored lid sensor.
 - **Rumble unlocked:** Redux unlocks rumble, a hidden firmware feature: the stock launcher never
-  offers it. Device-checked from Redux's Engineering test ([result](notes/2026-11-17-dale-hw-result-070427e.md) #2,
-  [by hand](notes/2026-11-17-dale-hw-result-2917a5c.md) #7); rumble inside games is not checked yet.
+  offers it. Device-checked from Redux's Engineering test ([result](notes/2026-11-17-owner-hw-result-070427e.md) #2,
+  [by hand](notes/2026-11-17-owner-hw-result-2917a5c.md) #7); rumble inside games is not checked yet.
 - **Stability first:** your ROM cards are never written by Redux's own code, and stock is one command away.
 
 ## Quick start
@@ -35,12 +35,12 @@ tested firmware and hardware revision: [docs/install.md](docs/install.md).
 3. **Undo:** `python install.py --uninstall 192.168.1.13`, or on the device *Settings → System → Stock Menu*.
 
 The installer's check, install, upgrade and uninstall were device-checked on 2026-11-16
-([result](notes/2026-11-16-dale-hw-result-185.md)). Builds are pre-Beta; there is no tagged release yet.
+([result](notes/2026-11-16-owner-hw-result-185.md)). Builds are pre-Beta; there is no tagged release yet.
 
 ## Screenshots
 
 <!-- DEMO GIF: a real device capture goes here (10-20 s: menu → launch → lid sleep), recorded with
-     tools/capture_demo.py in Dale's next device session. Until then, the concept renders below stay,
+     tools/capture_demo.py in the owner's next device session. Until then, the concept renders below stay,
      labelled as renders. -->
 
 <p align="center">
@@ -63,7 +63,7 @@ measurements and the Beta exit test remain. **1.0** (mainline kernel) is researc
 has booted on mainline yet. Plan and detail: [ROADMAP.md](ROADMAP.md) · live task list:
 [notes/STATUS.md](notes/STATUS.md).
 
-**Device-checked** in this repo means Dale ran it on a real RG34XXSP and a result note in
+**Device-checked** in this repo means the owner ran it on a real RG34XXSP and a result note in
 [`notes/`](notes/) records it. Everything else is merged and passes CI but is not yet confirmed on hardware.
 
 ## Documentation
@@ -100,7 +100,7 @@ show in games (not device-checked). Please report Redux problems here, not to th
 
 ## How Redux became possible
 
-Redux is one person's project, built with an AI partner. Dale owns the hardware, every decision, and
+Redux is one person's project, built with an AI partner. The owner owns the hardware, every decision, and
 every device test: nothing here is called device-checked unless it ran on his RG34XXSP and has a
 result note in `notes/`. The heavy lifting of deep code and firmware analysis was done with
 **Claude (Anthropic), mainly Claude Opus 5.5**:

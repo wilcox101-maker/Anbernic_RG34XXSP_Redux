@@ -1,7 +1,7 @@
 ---
 type: decision
 from: claude
-to: dale
+to: owner
 date: 2026-11-16
 re: F5 Engineering Mode, phase-start plan (docs/ui-brief.md §6 and F5 row; ROADMAP Beta)
 status: closed (F5 signed off 2026-11-17)
@@ -9,7 +9,7 @@ status: closed (F5 signed off 2026-11-17)
 
 # Decision: F5 plan, and three questions
 
-Plan sent in chat 15:19; Dale's `GO` (15:20) starts step 1. Q1-Q3 are still open.
+Plan sent in chat 15:19; the owner's `GO` (15:20) starts step 1. Q1-Q3 are still open.
 Everything stays inside the stock tables: CPU 480-1512 MHz, GPU only its own listed speeds.
 Expert Mode is not part of F5.
 
@@ -44,11 +44,11 @@ battery limits in the brief can't be applied to it. Q1 is reworded for that.
 - **Q3 Storage check.** **A (recommended):** check only (`fsck -n`, never repairs). **B:** offer repair.
 
 ## Answer
-Dale, 15:30: **A A A.** Q1 A: the heat guard uses the SoC temperature; its limits and the
-top-limit action are chosen by Dale after a measurement on the device (batched with the step 3
+The owner, 15:30: **A A A.** Q1 A: the heat guard uses the SoC temperature; its limits and the
+top-limit action are chosen by the owner after a measurement on the device (batched with the step 3
 device read). Q2 A: trip points read-only. Q3 A: storage check only (`fsck -n`).
 
 ## Done when
 F5 exit test (ui-brief F5 row): every control reads back the real sysfs value; a deliberately bad
 setting recovers through the fallback without reflashing; 30 min at max CPU/GPU while charging with
-the guard working as decided in Q1. Then Dale's sign-off.
+the guard working as decided in Q1. Then the owner's sign-off.

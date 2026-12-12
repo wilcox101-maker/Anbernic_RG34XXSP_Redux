@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deploy the Redux frontend to the RG34XXSP.
 
-DANGER: writes to the device. Run only after Dale has reviewed.
+DANGER: writes to the device. Run only after the owner has reviewed.
 Writes only to appfs (/mnt/vendor). Never touches the Roms partition.
 
 Usage:

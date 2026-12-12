@@ -45,7 +45,7 @@ int main(void) {
     expect(engread_parse_khz_list("", mhz, ENG_MAX_OPPS) == 0, "empty list gives 0");
     expect(engread_parse_khz_list("1 2000 3000 4000", mhz, 2) == 2, "list capped at max");
 
-    /* CPU, the stock table as read on Dale's unit (480-1512 MHz). */
+    /* CPU, the stock table as read on the owner's unit (480-1512 MHz). */
     snprintf(rel, sizeof rel, "%sscaling_governor", cf);            put(base, rel, "schedutil\n");
     snprintf(rel, sizeof rel, "%sscaling_min_freq", cf);            put(base, rel, "480000\n");
     snprintf(rel, sizeof rel, "%sscaling_max_freq", cf);            put(base, rel, "1512000\n");
@@ -80,7 +80,7 @@ int main(void) {
            "unreadable temp is -1, no trips");
     expect(engread_thermal(z, 1) == 1, "zone count capped at max");
 
-    /* GPU devfreq in Hz, as on Dale's unit (min/max read 0). */
+    /* GPU devfreq in Hz, as on the owner's unit (min/max read 0). */
     put(base, "/sys/class/devfreq/gpu/governor", "simple_ondemand\n");
     put(base, "/sys/class/devfreq/gpu/available_frequencies", "420000000 456000000 504000000 552000000 600000000 648000000\n");
     put(base, "/sys/class/devfreq/gpu/cur_freq", "420000000\n");

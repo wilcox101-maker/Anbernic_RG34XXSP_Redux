@@ -1,7 +1,7 @@
 ---
 type: decision
 from: claude
-to: dale
+to: owner
 date: 2026-11-16
 re: F5 step 4 heat guard limits (Q1 A in notes/2026-11-16-claude-decision-f5-plan.md); data from the 10 min heat run
 status: closed (built and running on the device; cap not yet triggered, in the Beta exit test)
@@ -10,7 +10,7 @@ status: closed (built and running on the device; cap not yet triggered, in the B
 # Decision: heat-guard limits on the SoC temperature
 
 **Why it needs you:** Q1 A says the guard uses the SoC temperature and you choose the limits after a
-measurement. Data: [hw-result](2026-11-16-dale-hw-result-f5-steps-1-2.md), 10 min full CPU load on the
+measurement. Data: [hw-result](2026-11-16-owner-hw-result-f5-steps-1-2.md), 10 min full CPU load on the
 charger: CPU zone 53.5 → 64.9 °C, still rising about 1 °C/min. Stock DTS trips on the CPU zone: passive
 60 °C and 70 °C (stock throttles to hold about 70), critical 115 °C (never changed).
 
@@ -29,6 +29,6 @@ so "stop charging" is not available without a risky PMIC write.
   placeholders; the guard stays log-only until you choose after the 30 min run.
 
 ## Answer
-Dale, 16:12: **A.** Warn and cap CPU max at 1200 MHz at ≥ 75 °C for 30 s (back below 65 °C);
+The owner, 16:12: **A.** Warn and cap CPU max at 1200 MHz at ≥ 75 °C for 30 s (back below 65 °C);
 save, sync and power off at ≥ 90 °C for 10 s; in the menu and beside games; charging untouched. Built in
 F5 step 4; limits revisited after the 30 min exit test.

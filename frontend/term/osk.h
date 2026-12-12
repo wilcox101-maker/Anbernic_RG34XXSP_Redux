@@ -2,7 +2,7 @@
 #define REDUX_OSK_H
 
 /* Redux on-screen keyboard layout, shared by the Redux Terminal picker and the global OSK
-   (Dale 2026-11-18 13:42, mock-up A: notes/2026-11-18-dale-decision-osk-ui.md). Three pages of
+   (the owner 2026-11-18 13:42, mock-up A: notes/2026-11-18-owner-decision-osk-ui.md). Three pages of
    at most 10 key units a row, 4 rows: abc (letters), 123 (digits and symbols), Fn (F-keys,
    editing keys, arrows, the remaining symbols). D-pad moves, A types, L1/R1 change page, B closes.
    Shift stays on until pressed again; Ctrl applies to the next key; both survive a page change.

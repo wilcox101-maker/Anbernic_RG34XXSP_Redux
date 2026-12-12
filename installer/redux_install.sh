@@ -1,6 +1,6 @@
 #!/bin/sh
-# Redux installer, device side (Dale's decision A, 2026-11-14:
-# notes/2026-11-14-dale-decision-installer-a.md).
+# Redux installer, device side (the owner's decision A, 2026-11-14:
+# notes/2026-11-14-owner-decision-installer-a.md).
 #
 # Runs on the RG34XXSP as root. tools/install.py sends it over one SSH session (`sh -s`),
 # prefixed with REDUX_MODE, REDUX_SHA256, REDUX_SIZE and payload functions: redux_payload (the

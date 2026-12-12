@@ -23,7 +23,7 @@ static const system_entry_t systems[] = {
     /* MAME: stock has a MAME folder and xmame.dge, but .dge launches fail, so use the
        stock mame2003_plus core (listed on the device 2026-11-12). It wants 0.78-era romsets. */
     { "MAME", LAUNCH_RETROARCH, "mame2003_plus_libretro.so" },
-    /* Folders on Dale's card, cores from the device's core list (2026-11-12). Empty
+    /* Folders on the owner's card, cores from the device's core list (2026-11-12). Empty
        folders are skipped by the scanner, so mapping them costs nothing. */
     { "A2600",      LAUNCH_RETROARCH, "stella2014_libretro.so" },
     { "A5200",      LAUNCH_RETROARCH, "a5200_libretro.so" },

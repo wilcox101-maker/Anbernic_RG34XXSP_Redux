@@ -1,15 +1,15 @@
 ---
 type: decision
 from: claude
-to: dale
+to: owner
 date: 2026-11-14
-re: queue 12b, OpenBOR (#151) "crashes on loading app" (Dale, #143, 2026-11-13)
+re: queue 12b, OpenBOR (#151) "crashes on loading app" (the owner, #143, 2026-11-13)
 status: closed
 ---
 
 # 12b OpenBOR: cause found; the fix needs a Roms-card ruling
 
-Read from Dale's stock image `RG34XXSP-V1.0.6-EN16GB-260526`, partition `5.appfs.img` (debugfs,
+Read from the owner's stock image `RG34XXSP-V1.0.6-EN16GB-260526`, partition `5.appfs.img` (debugfs,
 read only; nothing copied into the repo).
 
 ## Cause

@@ -1,15 +1,15 @@
 # Kernel research
 
 Research for Phase 2 (mainline kernel) and the parallel Ubuntu userland track. **Desk research
-only: nothing here has run on Dale's device** unless a line says so. Snapshot: 2026-11-13, by the
-Redux Manager chat (read-only), for Dale.
+only: nothing here has run on the owner's device** unless a line says so. Snapshot: 2026-11-13, by the
+Redux Manager chat (read-only), for the owner.
 
 | File | What it holds |
 |---|---|
 | [mainline-status.md](mainline-status.md) | Each RG34XXSP block (display, PMIC, input, lid, GPU, audio, Wi-Fi, suspend, DRAM) in stock 4.9, mainline Linux and ROCKNIX |
 | [rocknix-h700.md](rocknix-h700.md) | ROCKNIX's H700 build in detail: kernel, patches, device trees, u-boot, suspend, kernel config |
-| [ubuntu-track.md](ubuntu-track.md) | Plan for an Ubuntu 24.04 userland in parallel with Beta (plan only, Dale reviewing) |
-| [upstream-references.md](upstream-references.md) | Every link Dale and the Manager collected, with a summary and a relevance rating |
+| [ubuntu-track.md](ubuntu-track.md) | Plan for an Ubuntu 24.04 userland in parallel with Beta (plan only, the owner reviewing) |
+| [upstream-references.md](upstream-references.md) | Every link the owner and the Manager collected, with a summary and a relevance rating |
 | [community-builds.md](community-builds.md) | Other people's mainline builds for H700 handhelds (Debian 13 on the RG35XX-H; an Armbian fork) |
 | [stock-kernel-ghidra.md](stock-kernel-ghidra.md) | Function map of the V1.0.6 stock kernel from Ghidra (backlight, panel, lid, sticks, OPP) |
 | [open-questions.md](open-questions.md) | What to verify next, on the desk and on the device |

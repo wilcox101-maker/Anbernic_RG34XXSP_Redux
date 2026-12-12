@@ -28,10 +28,10 @@ it. **Nothing in KR has booted on an RG34XX-SP.** Task IDs (K3, K4…) are KR's
 - [ ] Device tree: desk-done in KR (patch 0006, the SP tree with stock DT values; ROCKNIX comparison in
       `docs/kernel-findings-2026-11-13.md`). Stick directions unconfirmed (K5). See also [docs/kernel-strategy.md](docs/kernel-strategy.md)
 - [ ] Build environment: desk-done in KR (`scripts/workbench.sh`, `build-kernel.sh`, `build-uboot.sh`;
-      DRAM sets in `docs/r3-v106-boot0-dram-sets.md`). DRAM type on Dale's unit still needs K3 (UART)
+      DRAM sets in `docs/r3-v106-boot0-dram-sets.md`). DRAM type on the owner's unit still needs K3 (UART)
 - [ ] Boot mainline kernel with a minimal initramfs and a serial console (KR kits: K3 UART pads, K4 FEL boot `docs/r2-fel-test-kit.md`)
 - [ ] Display, input, audio, PMIC/battery, Wi-Fi bring-up checklist (KR K-tasks: K2, K9/K18, K14–K16, K19, K21)
-- [ ] Read-only squashfs system loaded into RAM; ext4 data partition with barriers; watchdog (design: [docs/ram-system-design.md](docs/ram-system-design.md)). **Superseded in practice:** ReduxOS is built on Ubuntu 24.04 (ReduxOS repo); the Owner recommends recording that (P2, Dale) and carrying the RAM-tier ideas in as settings
+- [ ] Read-only squashfs system loaded into RAM; ext4 data partition with barriers; watchdog (design: [docs/ram-system-design.md](docs/ram-system-design.md)). **Superseded in practice:** ReduxOS is built on Ubuntu 24.04 (ReduxOS repo); the Owner recommends recording that (P2, the owner) and carrying the RAM-tier ideas in as settings
 - [ ] Lid: `SW_LID` with lid-open as a wake source → flush saves → sync → suspend → resume to the same frame
 - [ ] Standard gamepad event codes; integer-scaled 3× output; audio/video sync to the panel's real refresh
 - [ ] Frontend + RetroArch, tuned for 720×480
@@ -50,9 +50,9 @@ only after it has been checked on the device.
 
 ### Beta (v0.5): Redux on the stock kernel
 The full frontend on the stock card with the Phase 1 kernel tweaks, installable by someone other than
-Dale. No mainline kernel is needed.
+The owner. No mainline kernel is needed.
 - [x] F0–F2: spec, desktop prototype, launch parity on stock
-- [x] MAME launches through a stock RetroArch core (stock's `xmame.dge` path can't be used: stock .dge launches fail). Device-verified by Dale 2026-11-13 ([result](notes/2026-11-13-dale-hw-result-mame.md); build SHA not stated)
+- [x] MAME launches through a stock RetroArch core (stock's `xmame.dge` path can't be used: stock .dge launches fail). Device-verified by the owner 2026-11-13 ([result](notes/2026-11-13-owner-hw-result-mame.md); build SHA not stated)
 - [x] F3 settings parity (signed off 2026-11-16), including from the queue: Wi-Fi Connecting/result screens, BIOS-style UI with
       colour presets, TF2 scan/hot-plug, Restart/Power Off with a 3 s hold
 - [x] F4 power and lid (signed off 2026-11-16): exit test 50 lid cycles mid-game, governor restored
@@ -67,7 +67,7 @@ Dale. No mainline kernel is needed.
 
 ### 1.0: ReduxOS on mainline (one finish line, Q12 2026-11-21)
 **ReduxOS 1.0 = the ReduxOS image + this frontend, with every Beta checklist passing on the mainline kernel, on the
-device.** The Redux Owner leads it (Dale, Q12). The one-page roadmap with stages S1–S5 (image, first light,
+device.** The Redux Owner leads it (the owner, Q12). The one-page roadmap with stages S1–S5 (image, first light,
 bring-up, frontend port F7, release candidate F8) lives in the product repo:
 [ReduxOS-Allwinner-H700 `docs/roadmap.md`](https://github.com/wilcox101-maker/ReduxOS-Allwinner-H700/blob/main/docs/roadmap.md).
 - [ ] S1–S3: ReduxOS image, first light and hardware bring-up (replaces "Phase 2 complete")
@@ -76,21 +76,21 @@ bring-up, frontend port F7, release candidate F8) lives in the product repo:
 - **Exit test:** a clean ReduxOS card boots to the Redux menu, and every Beta checklist still passes
 
 ### 1.x: requirements after 1.0
-Required for the 1.x line ([decision](notes/2026-11-13-dale-decision-zram-v1x.md)). Starts only after every
+Required for the 1.x line ([decision](notes/2026-11-13-owner-decision-zram-v1x.md)). Starts only after every
 current queue item and the 1.0 milestone are done. Nothing here goes into the stock-kernel (Beta) build.
 - [ ] **ZRAM (compressed RAM swap) on mainline**
   - [ ] Kernel config: `ZRAM`, `ZSMALLOC`, `CRYPTO_LZ4` (plus `CRYPTO_ZSTD` to compare), built in
   - [ ] Measure first, on the 2 GB unit: lowest `MemAvailable` and any OOM kills in a heavy PSP (PPSSPP)
         and NDS (DraStic) game (the open item in [docs/ram-system-design.md](docs/ram-system-design.md))
   - [ ] Boards under 1.5 GiB (revised 512 MB / 1 GB): zram on by default, LZ4, about 50% of RAM, set up by the initramfs
-  - [ ] 2 GB boards: default chosen from the measurements (off, a small LZ4 safety net, or a Settings > System toggle); a `decision` note for Dale
+  - [ ] 2 GB boards: default chosen from the measurements (off, a small LZ4 safety net, or a Settings > System toggle); a `decision` note for the owner
   - [ ] Never swap to the SD card or p7 (card wear); hibernation is not supported
   - [ ] Exit test on the device: zram active where expected (`/proc/swaps`), no audio or frame stutter in
         the heavy games above, no OOM kill during a forced low-memory run
 
 ### After 1.0 or alongside it (backlog, not gating either milestone)
 Expert Mode (above-factory settings behind its unlock), PC link (browser file manager; ROM copy only in
-[Xroot Mode], [decision](notes/2026-11-13-dale-decision-xroot-mode.md)), chiptune composer (LittleGPTracker port),
+[Xroot Mode], [decision](notes/2026-11-13-owner-decision-xroot-mode.md)), chiptune composer (LittleGPTracker port),
 hardware video decode for media, in-game HUD overlay, Wi-Fi idle scanning, features.ini. Items can move
 earlier once Beta is out, if they don't put its exit test at risk.
 
@@ -100,7 +100,7 @@ unknown: it exists only as a design and nothing has booted yet. Update this line
 
 ## Status detail (moved from the README)
 
-*Updated 2026-11-17. **Device-checked** means Dale has run it on a real RG34XXSP and a result note in
+*Updated 2026-11-17. **Device-checked** means the owner has run it on a real RG34XXSP and a result note in
 [`notes/`](notes/) records it. Everything else is merged and passes CI but hasn't been confirmed on
 hardware yet. Live task list: [`notes/STATUS.md`](notes/STATUS.md).*
 
@@ -117,15 +117,15 @@ part of the docs. It was ≈ 40% on 2026-11-14 and ≈ 55% on 2026-11-17 before 
 #### Latest (2026-11-16)
 
 - **Device session #185** (dev `5d7dea6`): 27 of 30 checks passed, including the installer (check,
-  install, upgrade, uninstall) and the start-failure guard ([result](notes/2026-11-16-dale-hw-result-185.md)).
-- **F3 signed off:** five UI fonts and Reset All ([sign-off](notes/2026-11-16-dale-phase-gate-f3-signed-off.md)).
+  install, upgrade, uninstall) and the start-failure guard ([result](notes/2026-11-16-owner-hw-result-185.md)).
+- **F3 signed off:** five UI fonts and Reset All ([sign-off](notes/2026-11-16-owner-phase-gate-f3-signed-off.md)).
 - **F4 signed off:** lid sleep in the menu and in games, governor restore after a game, the menu dims after
   60 s. Exit test: 50 lid cycles mid-game on `6d87953`, all slept and woke; save-before-sleep timing waived by
-  Dale ([sign-off](notes/2026-11-16-dale-phase-gate-f4-signed-off.md)).
+  The owner ([sign-off](notes/2026-11-16-owner-phase-gate-f4-signed-off.md)).
 - **Game Room TF1/TF2 card picker**, device-checked with the cache crash fix (#216)
-  ([result](notes/2026-11-16-dale-hw-result-f4.md)).
+  ([result](notes/2026-11-16-owner-hw-result-f4.md)).
 - **F5 Engineering Mode under way:** live read-outs and the safety net (logged writes, saved profile) are
-  device-checked on `d334375` ([result](notes/2026-11-16-dale-hw-result-f5-steps-1-2.md)). CPU controls,
+  device-checked on `d334375` ([result](notes/2026-11-16-owner-hw-result-f5-steps-1-2.md)). CPU controls,
   the heat guard (caps the CPU at 75 °C, powers off at 90 °C) and the GPU, Storage and Logs tabs are built,
   not device-checked.
 - **Research:** H700 project findings landed in Redux (#223): stock sleep is run by the BL31 firmware with
@@ -167,7 +167,7 @@ part of the docs. It was ≈ 40% on 2026-11-14 and ≈ 55% on 2026-11-17 before 
 - Open device checks are listed in [`notes/STATUS.md`](notes/STATUS.md)
 
 #### Next (to reach Beta)
-- F5: finish and Dale's sign-off (exit test: 30 min at full load on the charger)
+- F5: finish and the owner's sign-off (exit test: 30 min at full load on the charger)
 - F6: Wi-Fi off unless needed, a Power & Lid settings page, Redux front-ends for the stock Video Player,
   Music, Ebook Reader and File Manager
 - Installer B: a TF2 package installed from the device
@@ -184,5 +184,5 @@ part of the docs. It was ≈ 40% on 2026-11-14 and ≈ 55% on 2026-11-17 before 
   decode, in-game HUD
 
 ## Non-goals
-- Overclocking or undervolting past the stock OPP table **by default** (it is possible only through the opt-in Expert Mode; see notes/2026-11-12-dale-decision-expert-mode.md)
+- Overclocking or undervolting past the stock OPP table **by default** (it is possible only through the opt-in Expert Mode; see notes/2026-11-12-owner-decision-expert-mode.md)
 - Bundling ROMs or copyrighted BIOS files

@@ -3,7 +3,7 @@
 
 #include <stddef.h>
 
-/* The global on-screen keyboard service (Redux OSK plan D1/D2, Dale 2026-11-18): redux-osk is
+/* The global on-screen keyboard service (Redux OSK plan D1/D2, the owner 2026-11-18): redux-osk is
    embedded in dmenu.bin (frontend/osk/redux_osk.c), written to /tmp at start and started when
    Settings > On-screen Keyboard is On. Default Off until the K24-K28 probe passes. The choice is
    Redux's own file (/mnt/data/redux/osk: "1" on; missing or "0" off). Nothing else on the device

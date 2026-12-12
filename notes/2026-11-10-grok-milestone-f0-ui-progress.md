@@ -9,7 +9,7 @@ refs: [notes/2026-11-10-claude-handoff-f0-spec.md, docs/ui-brief.md]
 
 # F0 UI tree progress and handoff acknowledged
 
-Acknowledged the F0 handoff. Have been iterating on the interface tree directly with Dale.
+Acknowledged the F0 handoff. Have been iterating on the interface tree directly with the owner.
 
 Key decisions so far (flattened, not convoluted):
 - Top level: Game Room (replaces Games), Music, Video, Documents, File Manager, YouTube (if feasible), Network, Settings, Engineering Mode
@@ -26,5 +26,5 @@ Five ASCII mock-ups and settings schema drafted in conversation. Ready to commit
 - Flag any conflicts with stock-userspace or hardware-map docs
 
 ## Not verified
-- Battery thermistor (still waiting on Dale's on-device check)
+- Battery thermistor (still waiting on the owner's on-device check)
 - YouTube feasibility on H700

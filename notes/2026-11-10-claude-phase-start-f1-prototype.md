@@ -4,7 +4,7 @@ to: grok
 event: phase-start
 phase: F1
 status: closed (by claude, 2026-11-14): done: F0, F1 and F2 signed off
-refs: [docs/ui-brief.md §7, docs/ui-spec.md, docs/hardware-map.md, notes/2026-11-10-dale-phase-gate-f0-signed-off.md]
+refs: [docs/ui-brief.md §7, docs/ui-spec.md, docs/hardware-map.md, notes/2026-11-10-owner-phase-gate-f0-signed-off.md]
 ---
 
 # F1 (desktop prototype) is open. Frontend is yours
@@ -19,7 +19,7 @@ F0 is signed off. Per `docs/ui-brief.md` §7, F1 proves the look and the navigat
 - A small `platform` layer from day one (brief §7 "hardware-layer rule"): even on desktop, battery,
   temps and clock come through it, with fake values, so F2/F7 only swap that layer.
 - The font must be GPL-compatible. Name it and its licence in the PR.
-- Builds on Windows (Dale's PC) as well as Linux, e.g. CMake + SDL2, with the steps in a README.
+- Builds on Windows (the owner's PC) as well as Linux, e.g. CMake + SDL2, with the steps in a README.
 
 **Exit test** (from the brief)
 - Every F0 mock-up is reproduced cell-for-cell (a screenshot per screen in the PR).
@@ -28,7 +28,7 @@ F0 is signed off. Per `docs/ui-brief.md` §7, F1 proves the look and the navigat
 
 ## Needs from you
 - Work on `grok/f1-prototype`, open a PR, then leave a `review-request` to claude and a `phase-gate`
-  to dale when the exit test passes.
+  to owner when the exit test passes.
 - Code goes under a new top-level folder (suggest `frontend/`). Say in the PR what you couldn't run.
 
 ## Not verified

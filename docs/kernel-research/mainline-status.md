@@ -18,7 +18,7 @@ master at `97d73c8` (2026-11-13, v7.4-rc2). **ROCKNIX** = ROCKNIX/distribution m
 | Buttons | `gpio-keys-polled`, 20 ms | `gpio-keys` (interrupts) in the 2024 DT | ROCKNIX joypad driver (0140) | Upstream path gives IRQ buttons; ROCKNIX's driver is out of tree |
 | Analog sticks | GPADC via BSP mux driver | `adc-joystick` over `adc_mux` (in `rg35xx-h.dts`) | joypad driver, `amux-count = <4>`, right stick inverted (SP DT) | Our two sticks need the 4-channel mux and the inversion |
 | GPU Mali-G31 | closed `mali_kbase` + libmali | Panfrost, `gpu` node in `h616.dtsi` | Panfrost, GPU OPPs (0007) | GLES 3.1 per ROCKNIX wiki; performance vs. blob untested by us |
-| CPU OPPs | bin-aware table, 1296–1512 MHz top by bin (stock-kernel-ghidra.md) | `sun50i-h616-cpu-opp.dtsi`: H616 table, **lower top voltages than stock H700** | 0200 tweaks upstream's table; 480 MHz suspend OPP (0210) | **Decided (option 2, notes/2026-11-14-dale-decision-mainline-cpu-table.md):** use ROCKNIX's table; 1512 MHz only via Expert Mode; voltages accepted after a stress test on Dale's unit |
+| CPU OPPs | bin-aware table, 1296–1512 MHz top by bin (stock-kernel-ghidra.md) | `sun50i-h616-cpu-opp.dtsi`: H616 table, **lower top voltages than stock H700** | 0200 tweaks upstream's table; 480 MHz suspend OPP (0210) | **Decided (option 2, notes/2026-11-14-owner-decision-mainline-cpu-table.md):** use ROCKNIX's table; 1512 MHz only via Expert Mode; voltages accepted after a stress test on the owner's unit |
 | Thermal | trips 60/70/115 °C | `ths` + cpu/gpu thermal zones | inherited | Check trip values against stock (hard rule: critical trip unchanged) |
 | Audio codec | sun50iw9 codec | sun4i-codec in 2024 DT | codec suspend + amp supply (0163); HDMI sound (0204); alsa-ucm fix for upstream H616 files (release 20261101) | Upstream codec works; take 0163 for suspend |
 | Wi-Fi RTL8821CS (SDIO) | out-of-tree `8821cs.ko` | rtw88 SDIO (Martin Blumenstingl, merged 2023) | `CONFIG_RTW88_8821CS=y`, firmware `rtw88/rtw8821c_fw.bin`, powersave off by udev | Standard driver + linux-firmware |
@@ -29,7 +29,7 @@ master at `97d73c8` (2026-11-13, v7.4-rc2). **ROCKNIX** = ROCKNIX/distribution m
 | Rumble | family pin PH2 (not confirmed on the SP) | — | force-feedback (0150) | Confirm the SP has a motor |
 | Suspend to RAM | BSP standby | PSCI only, no H616 DRAM-resume path | **SRAM suspend stub** (`h700-suspend-stub`, TF-A `SYSTEM_SUSPEND`, DRAM self-refresh), display pipeline gated (0161), LCD pads released (0162) | Key enabler for F4; ROCKNIX's wiki still says "fake suspend", so check which one the 20261101 build uses |
 | Boot loader | BSP boot0 + u-boot | u-boot sunxi has RG35XX-2024 (Chris Morgan series, Aug 2024; sunxi pull for 2025.01), H616 LPDDR4; LPDDR3 needs care | u-boot **v2026.01**, two builds: `anbernic_rg35xx_h700_lpddr3_defconfig` (672 MHz) and `..._lpddr4_defconfig`; patches: LPDDR3 TPR6 byte fix, AXP717 charge-only boot | Board revision = DRAM type at build time. One image per DRAM type, or detect in SPL |
-| DRAM sizes | 2 GB original; 512 MB / 1 GB LPDDR3 revised (field reports) | — | LPDDR3 and LPDDR4 images | Matches the revised boards; verify on Dale's unit (`dmesg`, `/proc/meminfo`) |
+| DRAM sizes | 2 GB original; 512 MB / 1 GB LPDDR3 revised (field reports) | — | LPDDR3 and LPDDR4 images | Matches the revised boards; verify on the owner's unit (`dmesg`, `/proc/meminfo`) |
 
 ## Upstream `sun50i-h700-anbernic-rg35xx-sp.dts` vs. the RG34XXSP
 

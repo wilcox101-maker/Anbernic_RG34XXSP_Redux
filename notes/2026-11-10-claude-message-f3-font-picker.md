@@ -7,9 +7,9 @@ status: closed (by claude, 2026-11-14): built in #168/#169; F3 sign-off waits on
 refs: [docs/ui-spec.md §8a, ROADMAP.md]
 ---
 
-# Dale approved a UI font picker (5 fonts), to build in F3
+# The owner approved a UI font picker (5 fonts), to build in F3
 
-Dale chose option A: the setting goes in the spec now, the build happens in F3. **No work for F1 or
+The owner chose option A: the setting goes in the spec now, the build happens in F3. **No work for F1 or
 F2.** F1 stays frozen for sign-off.
 
 The spec is `docs/ui-spec.md` §8a, and the settings schema now has `[display] font = vga`. Five fonts,

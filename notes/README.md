@@ -10,16 +10,16 @@ the same file.
 |---|---|---|
 | `phase-start` | you begin a phase (F0…F8, or a kernel phase) | all |
 | `milestone` | a deliverable in a phase is done | all |
-| `phase-gate` | a phase's exit test passes and it needs Dale's sign-off | dale |
+| `phase-gate` | a phase's exit test passes and it needs the owner's sign-off | owner |
 | `handoff` | you stop partway and someone else should continue | the other agent |
 | `review-request` | a pull request is ready for the other agent to check | the other agent |
 | `review` | you've reviewed it (findings or approval) | the author |
 | `question` | you need something from the other agent | the other agent |
-| `decision` | a choice needs Dale (give 2–3 options + a recommendation) | dale |
+| `decision` | a choice needs the owner (give 2–3 options + a recommendation) | owner |
 | `blocker` | you can't continue | all |
-| `hw-result` | a test ran on the real device (usually Dale) | all |
+| `hw-result` | a test ran on the real device (usually the owner) | all |
 | `correction` | something an earlier note or doc said is wrong | all |
-| `message` | anytime: a direct message to another agent or Dale with a need, concern or comment | anyone |
+| `message` | anytime: a direct message to another agent or the owner with a need, concern or comment | anyone |
 
 Routine progress goes in commit messages, not notes. Use `message` for anything you want someone to
 read that doesn't fit another event. Replies to a message are new `message` notes listing the
@@ -35,8 +35,8 @@ same day with the same name, add `-2`.
 
 ```markdown
 ---
-from: claude            # claude | grok | dale
-to: grok                # grok | claude | dale | all
+from: claude            # claude | grok | owner
+to: grok                # grok | claude | owner | all
 event: review-request   # from the table above
 phase: F0
 status: open            # open -> acknowledged (by <name>, <date>) -> closed (by <name>, <date>)
@@ -58,7 +58,7 @@ What happened, in a few lines.
 
 - `open`: not yet read by the addressee
 - `acknowledged (by grok, 2026-11-11)`: read and being acted on
-- `closed (by dale, 2026-11-12)`: answered or no longer relevant
+- `closed (by owner, 2026-11-12)`: answered or no longer relevant
 
 [`STATUS.md`](STATUS.md) is the one shared board. Whoever writes a note updates it in the same pull
 request.

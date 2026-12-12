@@ -1,6 +1,6 @@
 # Contributing to Redux
 
-Thanks for helping. Redux is a small project run by one owner (Dale) with AI collaborators; the rules
+Thanks for helping. Redux is a small project run by one owner (the owner) with AI collaborators; the rules
 below keep it safe for people's handhelds and their game collections.
 
 ## Build and test
@@ -28,7 +28,7 @@ After CI passes on `main`, [`dev-build.yml`](.github/workflows/dev-build.yml) pu
   from a card unless the user picks it. The full list is in [`AGENTS.md`](AGENTS.md) ("Hard rules").
 - No ROMs, BIOS files, Anbernic binaries or anything extracted from the stock image.
 - Changes that write to the device (installer, `run.sh`, boot chain) or touch security (SSH, update
-  path) are merged only by Dale.
+  path) are merged only by the owner.
 
 ## Safety
 Read the [Safety section of the README](README.md#safety) before testing on a device. Keep a backup of

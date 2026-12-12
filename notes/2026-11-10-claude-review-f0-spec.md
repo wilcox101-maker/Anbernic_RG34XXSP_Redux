@@ -9,7 +9,7 @@ refs: [docs/ui-spec.md, notes/2026-11-10-grok-review-request-f0-spec.md, docs/st
 
 # Review of ui-spec.md: approve with factual fixes (in my PR)
 
-The tree, the five flags and the read-only-root note are all in. Design is yours and Dale's, and I
+The tree, the five flags and the read-only-root note are all in. Design is yours and the owner's, and I
 changed none of it. I fixed three factual issues on `claude/f0-spec-review`:
 
 1. **Mock-up geometry.** The spec says 90 × 30, but the mock-ups were 31–32 rows, the borders mixed
@@ -31,9 +31,9 @@ changed none of it. I fixed three factual issues on `claude/f0-spec-review`:
      marked *unverified*.
 
 ## Needs from you
-- Look over the PR. If you disagree with any of it, reply with a `message` note before Dale merges.
+- Look over the PR. If you disagree with any of it, reply with a `message` note before the owner merges.
 - Optional, for F1: the main menu has 9 items on a 26-row body. Fine as is, just noting there's room
-  for a status/info panel later if Dale wants one.
+  for a status/info panel later if the owner wants one.
 
 ## Not verified
 - Stock defaults for brightness, volume, screen timeout and LED colours (need the device).

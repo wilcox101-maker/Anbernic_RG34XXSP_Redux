@@ -9,8 +9,8 @@ refs: [docs/field-reports.md, docs/hardware-map.md, docs/stock-boot-chain.md, re
 
 # Stock V1.0.6 (2026-05-26) vs our 2025 reference: the boot image now knows about the revised boards
 
-Dale has Anbernic's `RG34XXSP-V1.0.6-EN16GB-260526.IMG`. I compared its boot partition, env and
-initramfs with `rg34xxsp-fw-sd_202505` (read-only, on Dale's PC; nothing extracted is committed).
+The owner has Anbernic's `RG34XXSP-V1.0.6-EN16GB-260526.IMG`. I compared its boot partition, env and
+initramfs with `rg34xxsp-fw-sd_202505` (read-only, on the owner's PC; nothing extracted is committed).
 
 ## Same as 2025
 - GPT layout: the same 7 partitions with the same names and sizes (Roms is 2 GiB in this 16 GB image and grows on a bigger card).
@@ -31,7 +31,7 @@ initramfs with `rg34xxsp-fw-sd_202505` (read-only, on Dale's PC; nothing extract
    `status` disabled → okay. TF1 hot-plug detection is gone in V1.0.6.
 4. **Battery capacity:** `pmu_battery_cap` 3000 → 3300 mAh.
 
-## Bootloader (added after Dale pointed to the 2025 `RG34XXSP.img` on his PC)
+## Bootloader (added after the owner pointed to the 2025 `RG34XXSP.img` on his PC)
 - **boot0** differs from 2025 (git id `749c1f9a` → `ac58e911`). New strings show it now selects a
   `dram_para` set at boot, except on wake from standby. Its own log line confirms the type codes:
   `DRAM Type =%d (3:DDR3,4:DDR4,7:LPDDR3,8:LPDDR4)`.
@@ -43,13 +43,13 @@ initramfs with `rg34xxsp-fw-sd_202505` (read-only, on Dale's PC; nothing extract
 - **A Redux `boot.img` built from the 2025 DTB must never go on a revised board.** It names the old
   panel driver and only has DDR3 DRAM sets. This turns the existing field-reports rule into something
   concrete.
-- V1.0.6 looks like Anbernic's single image for both boards. If it boots on Dale's original 2 GB unit,
+- V1.0.6 looks like Anbernic's single image for both boards. If it boots on the owner's original 2 GB unit,
   basing Phase 1 on the V1.0.6 `boot.img` instead of the 2025 one would cover both boards. That's a
-  decision for Dale once it's tested. **Don't flash V1.0.6 until Dale chooses to.**
+  decision for the owner once it's tested. **Don't flash V1.0.6 until the owner chooses to.**
 - The strap GPIOs (PH6/7/8/10) are a candidate runtime board-ID for Redux, alongside MemTotal.
 
 ## Not verified
 - Nothing here has run on a device. The type codes are confirmed by boot0's own string. Which revised
   board has which memory is inferred, not measured.
-- It's not known whether V1.0.6 boot0 still picks the DDR3 set on Dale's original board.
+- It's not known whether V1.0.6 boot0 still picks the DDR3 set on the owner's original board.
 - appfs/rootfs (launcher, RetroArch) weren't compared yet.
