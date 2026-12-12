@@ -78,10 +78,15 @@ it stays frozen when opened again (Dale 2026-11-17; a Redux network page is plan
 | App | What it is | Status |
 |---|---|---|
 | *from Packages* | every package in Settings > System > Packages that has an Apps name appears here once installed (BTop Monitor, CPU Stress Monitor, Disk Usage, Tmux, Music (cmus), Music (MOC)) and runs in Redux Terminal; remove the package and the row goes | **[not yet on device]** |
-| Ebook Reader (TF1) / (TF2) | stock reader (Pixel Reader) for each card; M quits | TF1 device-checked; TF2 not yet |
+| Ebook Reader **[TF1]** / **[TF2]** | stock reader (Pixel Reader) for each card; the tag on the row says which card; M quits | TF1 device-checked; TF2 not yet |
 | PDF Reader | later (needs a file picker) | placeholder |
 | NeoFetch | system summary (`neofetch`, no logo so it fits); needs `neofetch` installed; M quits | device-checked (before the no-logo change) |
 | Terminal | Redux's own terminal (Redux Terminal) with a `bash` shell: sharp 8x16 text in the font chosen in Settings > UI, 90 x 30. Buttons: D-pad / left stick = arrows, A = Enter, B = Esc, X = Tab, Y = Backspace, L1 / R1 = Page Up / Down, L2 / R2 = Home / End, Start = F10, **M quits**. **Right stick** moves a mouse pointer (yellow frame; hides after 4 s), **L3** left click, **R3** right click, for programs that take the mouse (mc, htop, alsamixer). **Select** opens the on-screen keyboard over the bottom half (framed keys, three pages: abc, 123, Fn): D-pad moves, A types, **L1 / R1 change page**, Shift stays on, Ctrl applies to the next key, B or Select closes. File Manager (mc), Task Monitor (htop), Audio Mixer, Network Setup, Bluetooth, Input Test, Speaker Test and NeoFetch all run in it; the stock SimpleTerminal is no longer used. Chinese, Japanese and fullwidth characters are drawn 16 pixels wide (two cells) from GNU Unifont; other scripts the fonts lack show as `?` | **[not yet on device]** |
+
+The App Center shows an **Item Help** pane beside the list for the selected app: what it does, its
+status, its card (**[TF1]** / **[TF2]** tag on the row) and its path. **Y** rescans. On ReduxOS it also
+lists the `.sh` and `.desktop` apps in the games card's `Roms/APPS/` folder (tagged **[TF2]**) and runs
+the one you pick through `redux-run APPS`, as Game Room's Apps system does **[not yet on device]**.
 
 On Main: **Music Player** (stock `ap.dge`, device-checked), **Video Player** (stock `vp.dge`: plays,
 but takes no buttons during playback; a Redux front-end is planned in F6).

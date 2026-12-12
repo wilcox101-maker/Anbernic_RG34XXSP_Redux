@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <strings.h>
+#include <dirent.h>
 #include <sys/stat.h>
 
 /* Status column: "verified" only where a device result note backs it (Dale, 2026-11-17: update it as
@@ -28,8 +29,8 @@ typedef struct {
 static const app_t apps[APP_COUNT] = {
     [APP_MUSIC]     = { "Music Player", "verified", "/mnt/vendor/bin/music/ap.dge" },
     [APP_VIDEO]     = { "Video Player", "plays; no buttons", "/mnt/vendor/bin/video/vp.dge" },
-    [APP_EBOOK_TF1] = { "Ebook Reader (TF1)", "verified", "/mnt/vendor/bin/ebook/reader_mmc.dge" },
-    [APP_EBOOK_TF2] = { "Ebook Reader (TF2)", "not verified", "/mnt/vendor/bin/ebook/reader_sdcard.dge" },
+    [APP_EBOOK_TF1] = { "Ebook Reader", "verified", "/mnt/vendor/bin/ebook/reader_mmc.dge" },
+    [APP_EBOOK_TF2] = { "Ebook Reader", "not verified", "/mnt/vendor/bin/ebook/reader_sdcard.dge" },
     /* File Manager is Midnight Commander (Dale 2026-11-17: replaces the stock dinguxCommander; mc
        installed with apt, works, shows Chinese file names). Statuses below are "verified" only once
        a device result backs the Redux Terminal launch (they were verified in SimpleTerminal). */
@@ -50,7 +51,68 @@ static const app_t apps[APP_COUNT] = {
     [APP_NEOFETCH]     = { "NeoFetch", "not verified", NULL, TERM_BIN, "HOME=/root", "--hold -e neofetch --off" },
 };
 
+/* Item Help text (wrapped by the UI) and the card each one reads from (the [TF1]/[TF2] tag). The two
+   Ebook Readers are one stock reader per card, so the tag is what tells them apart. */
+static const struct { const char *help, *where; int card; } info[APP_COUNT] = {
+    [APP_MUSIC]     = { "Plays music from the cards.", NULL, 0 },
+    [APP_VIDEO]     = { "Plays videos from the cards. Its buttons don't work yet.", NULL, 0 },
+    [APP_EBOOK_TF1] = { "Reads books on the TF1 card (the Roms partition). M quits back to Redux.", NULL, 1 },
+    [APP_EBOOK_TF2] = { "Reads books on the TF2 card (the second card). M quits back to Redux.", NULL, 2 },
+    [APP_FILES]     = { "Midnight Commander, in Redux Terminal. Browse and copy files.", "mc", 0 },
+    [APP_PDF]       = { "Opens PDF files. Waits for a file picker, so it can't start yet.", NULL, 0 },
+    [APP_TERMINAL]  = { "A command line on the device, in Redux Terminal. M quits back to Redux.", NULL, 0 },
+    [APP_TOP]       = { "Shows running programs, CPU and memory (htop).", "htop", 0 },
+    [APP_MIXER]     = { "Sets audio levels (alsamixer).", "alsamixer", 0 },
+    [APP_NETWORK]   = { "Sets up Wi-Fi and network (nmtui).", "nmtui", 0 },
+    [APP_BLUETOOTH] = { "Pairs Bluetooth devices (bluetoothctl).", "bluetoothctl", 0 },
+    [APP_INPUT_TEST]   = { "Shows every button press (evtest).", "evtest", 0 },
+    [APP_SPEAKER_TEST] = { "Plays a test sound on the left and right speakers.", "speaker-test", 0 },
+    [APP_NEOFETCH]  = { "Shows the system at a glance: OS, kernel, CPU and memory. Any button returns.", "neofetch", 0 },
+};
+
 static const char *root = "";
+static int n_order = -1;   /* rows built (build_order); -1 = rebuild */
+
+/* Card apps (ReduxOS): top-level *.sh and *.desktop files in the games card's APPS folder. Read only:
+   a readdir, nothing on the card is created, changed or deleted. */
+#ifdef REDUX_PLATFORM_MAINLINE
+static const char *card_dir = "/roms/APPS";
+static int card_no = 2;
+#else
+static const char *card_dir;
+static int card_no;
+#endif
+static struct { char name[64], file[128]; } card_apps[APPS_CARD_MAX];
+static int n_card;
+static char card_path[512];
+
+void apps_set_card_dir(const char *dir, int card) { card_dir = dir; card_no = card; n_order = -1; }
+
+static int card_row(int id) { return id >= APPS_CARD_BASE && id < APPS_CARD_BASE + n_card ? id - APPS_CARD_BASE : -1; }
+
+static void card_scan(void) {
+    n_card = 0;
+    if (!card_dir || !card_dir[0]) return;
+    DIR *d = opendir(card_dir);
+    if (!d) return;
+    struct dirent *de;
+    while (n_card < APPS_CARD_MAX && (de = readdir(d)) != NULL) {
+        const char *n = de->d_name, *dot = strrchr(n, '.');
+        if (n[0] == '.' || !dot || (strcasecmp(dot, ".sh") != 0 && strcasecmp(dot, ".desktop") != 0)) continue;
+        if (strlen(n) >= sizeof card_apps[0].file || strchr(n, '\t') || strchr(n, '\n')) continue;
+        char path[512];
+        struct stat st;
+        snprintf(path, sizeof path, "%s/%s", card_dir, n);
+        if (stat(path, &st) != 0 || !S_ISREG(st.st_mode)) continue;
+        snprintf(card_apps[n_card].file, sizeof card_apps[0].file, "%.127s", n);
+        int len = (int)(dot - n);
+        if (len >= (int)sizeof card_apps[0].name) len = (int)sizeof card_apps[0].name - 1;
+        snprintf(card_apps[n_card].name, sizeof card_apps[0].name, "%.*s", len, n);
+        for (char *c = card_apps[n_card].name; *c; c++) if (*c == '_') *c = ' ';
+        n_card++;
+    }
+    closedir(d);
+}
 
 /* Rows of the Apps list. File Manager, Music Player and Video Player are left out: they are on Main
    (Dale, 2026-11-13 12d: A; 2026-11-17: Music and Video too). Audio Mixer and Speaker Test live in
@@ -70,7 +132,7 @@ static int listed(int i) {
 /* Rows: the hand-written apps above plus every catalog package (tools/extras.ini) that has an
    `app =` name and a `launch =` line and whose binary is installed (Dale 2026-11-17 A). Those get
    ids APP_COUNT + catalog index. The list is rebuilt when Apps opens (apps_rescan). */
-static int order[APPS_MAX_ROWS], n_order = -1;
+static int order[APPS_MAX_ROWS];
 
 static int catalog_installed(int k) {
     static const char *dirs[] = { "/usr/bin", "/usr/local/bin", "/bin", "/usr/games" };
@@ -96,6 +158,7 @@ static int opt_row(int id) { (void)id; return -1; }
 
 static const char *name_of(int id) {
     int k = catalog_row(id);
+    if (card_row(id) >= 0) return card_apps[card_row(id)].name;
 #ifdef REDUX_PLATFORM_MAINLINE
     int o = opt_row(id);
     if (o >= 0) return optapps_name(o);
@@ -115,6 +178,8 @@ static void build_order(void) {
     int n_opt = optapps_rescan();
     for (int o = 0; o < n_opt && n_order < APPS_MAX_ROWS; o++) order[n_order++] = APPS_OPT_BASE + o;
 #endif
+    card_scan();
+    for (int c = 0; c < n_card && n_order < APPS_MAX_ROWS; c++) order[n_order++] = APPS_CARD_BASE + c;
     for (int a = 1; a < n_order; a++)          /* insertion sort, case-insensitive by name */
         for (int b = a; b > 0 && strcasecmp(name_of(order[b - 1]), name_of(order[b])) > 0; b--) {
             int t = order[b]; order[b] = order[b - 1]; order[b - 1] = t;
@@ -145,11 +210,36 @@ const char *apps_status(int i) {
     if (opt_row(i) >= 0) { optapps_status(opt_row(i), st, (int)sizeof st); return st; }
 #endif
     if (catalog_row(i) >= 0) return "from Packages";
+    if (card_row(i) >= 0) return "on the card";
     return (i >= 0 && i < APP_COUNT) ? apps[i].status : "";
 }
 
+const char *apps_help(int i) {
+    int k = catalog_row(i);
+    if (card_row(i) >= 0) return "A script from the card's APPS folder. It runs when you pick it, and Redux comes back when it exits.";
+    if (opt_row(i) >= 0) return "An optional package. A asks for the install; once it is installed, A starts it.";
+    if (k >= 0) return pkgs_desc(k)[0] ? pkgs_desc(k) : "Installed from Packages. Runs in Redux Terminal.";
+    return (i >= 0 && i < APP_COUNT && info[i].help) ? info[i].help : "";
+}
+
+int apps_card(int i) {
+    if (card_row(i) >= 0) return card_no;
+    return (i >= 0 && i < APP_COUNT) ? info[i].card : 0;
+}
+
+const char *apps_where(int i) {
+    int c = card_row(i), k = catalog_row(i);
+    if (c >= 0) { snprintf(card_path, sizeof card_path, "Roms/APPS/%s", card_apps[c].file); return card_path; }
+    if (k >= 0) return pkgs_binary(k);
+    if (i < 0 || i >= APP_COUNT) return "";
+    if (info[i].where) return info[i].where;
+    return apps[i].dge ? apps[i].dge : apps[i].bin ? apps[i].bin : "";
+}
+
+int apps_card_count(void) { build_order(); return n_card; }
+
 int apps_launchable(int i) {
-    if (catalog_row(i) >= 0 || opt_row(i) >= 0) return 1;
+    if (catalog_row(i) >= 0 || opt_row(i) >= 0 || card_row(i) >= 0) return 1;
     return i >= 0 && i < APP_COUNT && (apps[i].dge != NULL || apps[i].bin != NULL);
 }
 
@@ -166,6 +256,13 @@ int apps_launch(int i) {
 #endif
     char path[512];
     struct stat st;
+    int c = card_row(i);
+    if (c >= 0) {
+        /* ReduxOS: redux-run's APPS system (redux_exec) runs it as the player, as Game Room does. */
+        snprintf(path, sizeof path, "%s/%s", card_dir, card_apps[c].file);
+        if (stat(path, &st) != 0 || !S_ISREG(st.st_mode)) return -2;
+        return launcher_start(LAUNCH_REDUX_RUN, "APPS", path) == 0 ? 0 : -1;
+    }
     int k = catalog_row(i);
     const char *bin = k >= 0 ? TERM_BIN : apps[i].dge ? apps[i].dge : apps[i].bin;
     snprintf(path, sizeof path, "%s%s", root, bin);
