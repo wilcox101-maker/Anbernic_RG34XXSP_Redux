@@ -1243,8 +1243,12 @@ int main(void) {
         char dump[8192];
         ui_draw();
         grid_dump(dump, sizeof dump);
-        expect(strstr(dump, "Ebook Reader (TF2)") && strstr(dump, "not verified") && strstr(dump, "Terminal"),
-               "Apps lists apps with their status, and Terminal");
+        expect(strstr(dump, "Ebook Reader                         [TF1]")
+               && strstr(dump, "Ebook Reader                         [TF2]") && strstr(dump, "Terminal"),
+               "Apps lists apps, with a [TF1]/[TF2] tag on the per-card Ebook Readers, and Terminal");
+        expect(strstr(dump, "Item Help") && strstr(dump, "Status: verified") && strstr(dump, "Card:   TF1")
+               && strstr(dump, "reader_mmc.dge"),
+               "Item Help pane shows the selected app's help, status, card and path");
         expect(strstr(dump, "File Manager") == NULL && strstr(dump, "Music Player") == NULL
                && strstr(dump, "Video Player") == NULL, "File Manager, Music and Video are on Main only");
         expect(apps_row_of(APP_FILES) == -1 && apps_row_of(APP_MUSIC) == -1 && apps_row_of(APP_VIDEO) == -1
@@ -1271,6 +1275,45 @@ int main(void) {
     expect(ui_should_exit() == 0, "PDF Reader is not launchable yet");
     press(LB_B);
     expect(ui_screen() == SCREEN_MAIN, "B from Apps returns to Main");
+
+    /* Card apps (ReduxOS: the games card's APPS folder, launched through redux-run APPS). Read only. */
+    mkdir("/tmp/redux-cardapps", 0755);
+    write_empty("/tmp/redux-cardapps/SSH_Server.sh");
+    write_empty("/tmp/redux-cardapps/readme.txt");
+    write_empty("/tmp/redux-cardapps/.hidden.sh");
+    apps_set_card_dir("/tmp/redux-cardapps", 2);
+    ui_init();
+    down(1); press(LB_A);
+    {
+        int row = -1;
+        for (int r = 0; r < apps_count(); r++) if (strcmp(apps_name(apps_list_id(r)), "SSH Server") == 0) row = r;
+        expect(apps_card_count() == 1 && row >= 0, "App Center lists the card's .sh apps only (no .txt, no dot files)");
+        down(row);
+        char dump[8192];
+        ui_draw();
+        grid_dump(dump, sizeof dump);
+        expect(strstr(dump, "SSH Server                           [TF2]") && strstr(dump, "Card:   TF2")
+               && strstr(dump, "Path:   Roms/APPS/SSH_Server.sh"),
+               "a card app has its [TF2] tag and its card and path in Item Help");
+        press(LB_A);
+        char line[256] = "";
+        FILE *f = fopen("/tmp/redux-next-apps", "r");
+        if (f) { if (!fgets(line, sizeof line, f)) line[0] = '\0'; fclose(f); }
+        expect(ui_should_exit() == 1 && strcmp(line, "APPS\t/tmp/redux-cardapps/SSH_Server.sh\n") == 0,
+               "A on a card app asks redux-run for the APPS system");
+        remove("/tmp/redux-next-apps");
+        remove(UI_RESUME_PATH);
+    }
+    ui_init();
+    down(1); press(LB_A);
+    write_empty("/tmp/redux-cardapps/Clock.sh");
+    press(LB_Y);
+    expect(apps_card_count() == 2 && ui_screen() == SCREEN_APPS, "Y rescans the cards");
+    press(LB_B);
+    apps_set_card_dir(NULL, 0);
+    remove("/tmp/redux-cardapps/SSH_Server.sh"); remove("/tmp/redux-cardapps/Clock.sh");
+    remove("/tmp/redux-cardapps/readme.txt"); remove("/tmp/redux-cardapps/.hidden.sh");
+    rmdir("/tmp/redux-cardapps");
 
     mkdir("/tmp/redux-apps", 0755); mkdir("/tmp/redux-apps/mnt", 0755);
     mkdir("/tmp/redux-apps/mnt/vendor", 0755); mkdir("/tmp/redux-apps/mnt/vendor/bin", 0755);

@@ -1146,6 +1146,14 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
         app_start(audio_app[selected]);
         return;
     }
+    if (btn == LB_Y && screen == SCREEN_APPS) {   /* read the cards' APPS folders and packages again */
+        apps_msg[0] = '\0';
+        apps_rescan();
+        if (selected >= apps_count()) selected = apps_count() > 0 ? apps_count() - 1 : 0;
+        clamp_scroll();
+        dirty = 1;
+        return;
+    }
     if (btn == LB_A && screen == SCREEN_APPS) {
         app_start(apps_list_id(selected));
         return;
@@ -1718,6 +1726,62 @@ static void draw_eng_tab_body(void) {
     }
 }
 
+/* App Center layout: list in columns 1..APPS_PANE_DIV-2, a divider, the Item Help pane after it. */
+#define APPS_PANE_DIV 50
+#define APPS_PANE_COL (APPS_PANE_DIV + 2)
+#define APPS_PANE_W   (GRID_COLS - 1 - APPS_PANE_COL)
+#define APPS_NAME_W   36
+
+/* Word-wrap text into the pane from body line `line` (after `lead` on the first line), `indent` cells
+   in on later lines; hi = value in the heading colour. Breaks at spaces, or after a '/' in a path;
+   a word longer than a line is cut. Returns the next free line. */
+static int pane_wrap(int line, const char *lead, const char *text, int indent, int hi) {
+    int col0 = APPS_PANE_COL, w = APPS_PANE_W, max = list_window();
+    char out[GRID_COLS];
+    int first = 1;
+    const char *p = text ? text : "";
+    do {
+        int pre = first ? (lead ? (int)strlen(lead) : 0) : indent, avail = w - pre, len = 0, last_sp = -1, last_sl = -1;
+        while (p[len] && len < avail) { if (p[len] == ' ') last_sp = len; else if (p[len] == '/') last_sl = len; len++; }
+        int take = len, skip = 0;
+        if (p[len] && last_sp > 0 && last_sp >= last_sl) { take = last_sp; skip = 1; }
+        else if (p[len] && last_sl > 0) take = last_sl + 1;   /* paths break after a slash */
+        if (line >= max) return line;
+        snprintf(out, sizeof out, "%*s%.*s", pre, first && lead ? lead : "", take, p);
+        grid_puts(col0, ROW_BODY0 + line, out, 0);
+        if (hi) grid_highlight(ROW_BODY0 + line, col0 + (first && lead ? (int)strlen(lead) : pre), GRID_COLS - 2);
+        line++;
+        p += take + skip;
+        while (*p == ' ') p++;
+        first = 0;
+    } while (*p);
+    return line;
+}
+
+/* The Item Help pane for app id; returns the body lines it uses. */
+static int apps_pane(int id) {
+    int line = 0;
+    grid_puts(APPS_PANE_COL, ROW_BODY0 + line, "Item Help", 0);
+    grid_highlight(ROW_BODY0 + line++, APPS_PANE_COL, GRID_COLS - 2);
+    char rule[3 * GRID_COLS] = "";
+    for (int i = 0; i < APPS_PANE_W - 1; i++) strcat(rule, "\u2500");
+    grid_puts(APPS_PANE_COL, ROW_BODY0 + line, rule, 0);
+    grid_highlight(ROW_BODY0 + line++, APPS_PANE_COL, GRID_COLS - 2);
+    line = pane_wrap(line, NULL, apps_help(id), 0, 0);
+    line++;
+    line = pane_wrap(line, "Status: ", apps_status(id), 8, 0);
+    int card = apps_card(id);
+    if (card) {
+        char c[8];
+        snprintf(c, sizeof c, "TF%d", card);
+        line = pane_wrap(line, "Card:   ", c, 8, 1);
+    } else line = pane_wrap(line, "Card:   ", "none (on the device)", 8, 0);
+    const char *where = apps_where(id);
+    if (where[0]) line = pane_wrap(line, "Path:   ", where, 8, 1);
+    if (apps_launchable(id)) line = pane_wrap(line + 1, NULL, "Returns to Redux when the app exits.", 0, 0);
+    return line;
+}
+
 void ui_draw(void) {
     char t[GRID_COLS];
     if (scheme_index != SCHEME_CUSTOM) scheme_colors();   /* a reset or a colour row may have pushed others */
@@ -1792,17 +1856,33 @@ void ui_draw(void) {
         else list_scanned(0, 1);
         break;
     case SCREEN_APPS: {
-        static char text[APPS_MAX_ROWS][GRID_COLS - 8];   /* every row apps_count() can return */
-        const char *rows[APPS_MAX_ROWS];
-        int n = apps_count();
-        for (int i = 0; i < n; i++) {
-            int id = apps_list_id(i);
-            snprintf(text[i], sizeof text[i], "%-22s%s", apps_name(id), apps_status(id));
-            rows[i] = text[i];
+        /* App Center (ReduxOS assets/brand/ui/menu-appcenter.png): the list on the left with a
+           [TF1]/[TF2] tag on apps that live on or read from a card, and the Item Help pane on the
+           right for the selected row. Cells, not render-time, so both looks and grid_dump show it. */
+        int n = apps_count(), window = n < list_window() ? n : list_window();
+        frame("Apps", "A:Launch  B:Back  Y:Rescan cards", 1, 0);
+        for (int i = 0; i < window; i++) {
+            int idx = scroll + i, id = apps_list_id(idx), card = apps_card(id);
+            char line[GRID_COLS], tag[8] = "";
+            if (card) snprintf(tag, sizeof tag, "[TF%d]", card);
+            snprintf(line, sizeof line, "   %-*.*s %s", APPS_NAME_W, APPS_NAME_W, apps_name(id), tag);
+            body(i, line);
+            if (idx == selected) grid_invert(ROW_BODY0 + i, 1, APPS_PANE_DIV - 2);
         }
-        frame("Apps", "A:Launch  B:Back", 1, 0);
-        list(0, rows, n);
-        if (apps_msg[0]) body(n + 1, apps_msg);
+        int pane = n > 0 ? apps_pane(apps_list_id(selected)) : 0;
+        int rows = window > pane ? window : pane;
+        if (rows < 12) rows = 12;
+        if (rows > list_window()) rows = list_window();
+        for (int i = 0; i < rows; i++) grid_puts(APPS_PANE_DIV, ROW_BODY0 + i, "\u2502", 0);
+        if (n == 0) body(0, "   (no apps)");
+        if (apps_msg[0]) body(rows < list_window() ? rows : list_window() - 1, apps_msg);
+        if (grid_skin() == GRID_SKIN_SETUP) {
+            char note[GRID_COLS];
+            int on_card = apps_card_count();
+            if (on_card) snprintf(note, sizeof note, "%d apps, %d on the card  (read-only scan)", n, on_card);
+            else snprintf(note, sizeof note, "%d apps on this device", n);
+            frame_extra("App Center", "B:Back  A:Launch  \u2191\u2193:Select App  Y:Rescan cards", note);
+        }
         break;
     }
     case SCREEN_SETTINGS:

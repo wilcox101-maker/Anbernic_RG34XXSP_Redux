@@ -13,6 +13,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "apps.h"
 #include "grid.h"
 #include "platform.h"
 #include "remap.h"
@@ -105,6 +106,13 @@ static int save_shots(const char *dir) {
 #ifdef REDUX_PLATFORM_MAINLINE
     if (systems_contract_init(getenv("REDUX_RUN_LIST")) < 0)
         fprintf(stderr, "--shots: redux-run --list failed; no systems\n");
+    /* App Center: the card apps come from REDUX_ROMS/APPS, as they would from /roms/APPS on a card. */
+    static char card_apps[512];
+    const char *roms = getenv("REDUX_ROMS");
+    if (roms && roms[0] && !strchr(roms, ':')) {
+        snprintf(card_apps, sizeof card_apps, "%s/APPS", roms);
+        apps_set_card_dir(card_apps, 2);
+    }
 #endif
     ui_init();
     int rc = 0;

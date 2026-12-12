@@ -51,7 +51,7 @@ selected row in both. Every screen must print `ok`.
 
 No window or display needed (SDL software renderer). A `-DREDUX_PLATFORM=mainline` build takes its systems
 from ReduxOS's `redux-run --list` (set `REDUX_RUN_LIST` to another command) and its games from `REDUX_ROMS`,
-so the shots show what a ReduxOS card would list. Contract: ReduxOS `docs/launch-contract.md`.
+so the shots show what a ReduxOS card would list (App Center card apps: `$REDUX_ROMS/APPS`). Contract: ReduxOS `docs/launch-contract.md`.
 
 ## Controls (desktop remap table, `src/remap.c`)
 

@@ -19,7 +19,10 @@ typedef enum {
 /* Most rows the Apps list can have: hand-written apps, installed catalog packages, and (mainline)
    optional packages from optional-apps.tsv. Ids from APPS_OPT_BASE up are optional packages. */
 #define APPS_OPT_BASE (APP_COUNT + PKGS_MAX)
-#define APPS_MAX_ROWS (APPS_OPT_BASE + OPTPKG_MAX)
+/* Card apps (ReduxOS): scripts in the games card's APPS folder, ids from APPS_CARD_BASE up. */
+#define APPS_CARD_BASE (APPS_OPT_BASE + OPTPKG_MAX)
+#define APPS_CARD_MAX  32
+#define APPS_MAX_ROWS (APPS_CARD_BASE + APPS_CARD_MAX)
 
 /* apps_launch results besides 0 / -1 / -2, for optional packages (mainline only). */
 #define APPS_INSTALL_REQUESTED  1
@@ -36,6 +39,20 @@ int apps_row_of(int id);
 /* App name, and its status column ("not verified", "later ..."). */
 const char *apps_name(int i);
 const char *apps_status(int i);
+/* Item Help pane (Setup Utility look, ReduxOS assets/brand/ui/menu-appcenter.png): what the app
+   does, and where it lives. apps_card: 0 = on the device, 1 = TF1, 2 = TF2 (the [TF1]/[TF2] tag).
+   apps_where: the path shown in the pane ("" = none). */
+const char *apps_help(int i);
+int apps_card(int i);
+const char *apps_where(int i);
+/* Rows from the card's APPS folder in the current list. */
+int apps_card_count(void);
+
+/* Card apps folder and its card (1 = TF1, 2 = TF2); NULL turns card apps off. Mainline default:
+   /roms/APPS on TF2 (ReduxOS docs/games-card.md), launched through `redux-run APPS <path>` like
+   Game Room's Apps system. Other builds: off (Redux CFW runs only Roms/PORTS scripts, AGENTS.md). */
+void apps_set_card_dir(const char *dir, int card);
+
 /* 1 if the row can be launched now (has a binary path). */
 int apps_launchable(int i);
 

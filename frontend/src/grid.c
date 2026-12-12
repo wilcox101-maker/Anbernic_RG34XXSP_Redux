@@ -4,6 +4,7 @@
 
 static unsigned char cells[GRID_ROWS][GRID_COLS];
 static unsigned char invert[GRID_ROWS][GRID_COLS];
+static unsigned char hi[GRID_ROWS][GRID_COLS];   /* drawn in the header/footer colour (help pane) */
 static SDL_Color accent = { 0, 255, 255, 255 };
 static SDL_Color col_text = { 255, 255, 255, 255 }, col_hf = { 255, 255, 255, 255 }, col_win = { 0, 0, 0, 255 };
 static int size_h, size_f, size_w;   /* requested (grid_set_sizes) */
@@ -37,6 +38,7 @@ static const struct { uint32_t cp; unsigned char cp437; } box_map[] = {
 void grid_clear(void) {
     memset(cells, ' ', sizeof cells);
     memset(invert, 0, sizeof invert);
+    memset(hi, 0, sizeof hi);
     plain = 0;
     col_left = 0;
 }
@@ -161,6 +163,11 @@ void grid_invert(int row, int c0, int c1) {
     for (int c = c0 < 0 ? 0 : c0; c <= c1 && c < GRID_COLS; c++) invert[row][c] = 1;
 }
 
+void grid_highlight(int row, int c0, int c1) {
+    if (row < 0 || row >= GRID_ROWS) return;
+    for (int c = c0 < 0 ? 0 : c0; c <= c1 && c < GRID_COLS; c++) hi[row][c] = 1;
+}
+
 void grid_box(void) {
     cells[ROW_BOX_TOP][0] = 0xDA; cells[ROW_BOX_TOP][GRID_COLS - 1] = 0xBF;
     cells[ROW_BOX_BOT][0] = 0xC0; cells[ROW_BOX_BOT][GRID_COLS - 1] = 0xD9;
@@ -265,7 +272,7 @@ void grid_present(SDL_Renderer *ren) {
         for (int k = 0; k < 2; k++) {
             int c = k ? GRID_COLS - 1 : 0, x = k ? W - FONT_W : 0;
             if (invert[r][c]) bar(ren, x, y, FONT_W, rh);
-            glyph(ren, cells[r][c], x, y, FONT_W, rh, invert[r][c] ? black : col_text);
+            glyph(ren, cells[r][c], x, y, FONT_W, rh, invert[r][c] ? black : hi[r][c] ? col_hf : col_text);
         }
     }
     for (int y = top + FONT_H + L.cap * rh; y < bot; y += FONT_H) {
@@ -281,7 +288,7 @@ void grid_present(SDL_Renderer *ren) {
             int x = FONT_W + (c - 1) * cw;
             if (x + cw > W - FONT_W) break;
             if (invert[r][c]) bar(ren, x, y, cw, rh);
-            glyph(ren, cells[r][c], x, y, cw, rh, invert[r][c] ? black : col_text);
+            glyph(ren, cells[r][c], x, y, cw, rh, invert[r][c] ? black : hi[r][c] ? col_hf : col_text);
         }
     }
 }
@@ -359,7 +366,7 @@ static void body_row(SDL_Renderer *ren, int r, int c0, int c1, int dcol, int dro
         if (full) inv = first >= 0 && c >= first - 1 && c <= last + 1;
         int x = (dcol + c - c0) * FONT_W, y = drow * FONT_H;
         if (inv) bar(ren, x, y, FONT_W, FONT_H);
-        glyph(ren, cells[r][c], x, y, FONT_W, FONT_H, inv ? bt : col_text);
+        glyph(ren, cells[r][c], x, y, FONT_W, FONT_H, inv ? bt : hi[r][c] ? col_hf : col_text);
     }
 }
 

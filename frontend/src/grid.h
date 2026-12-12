@@ -31,6 +31,9 @@ void grid_puts_right(int row, const char *utf8);
 /* Mark cells [c0, c1] of a row as inverted (accent bar, black text). */
 void grid_invert(int row, int c0, int c1);
 
+/* Draw cells [c0, c1] of a row in the header/footer colour (Item Help pane headings). grid_clear resets. */
+void grid_highlight(int row, int c0, int c1);
+
 /* Draw the standard screen box on rows ROW_BOX_TOP..ROW_BOX_BOT. */
 void grid_box(void);
 
