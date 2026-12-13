@@ -302,3 +302,4 @@
 - 2026-12-11 14:19 · claudius · read: the owner: menu UI in parallel to distro work · did: S4 menu on the ReduxOS launch contract, PR #328 (draft, desk only)
 - 2026-12-12 08:02 · claudius · read: roadmap W1.2: menu Item Help + TF tags · did: App Center Item Help pane, [TF1]/[TF2] tags, card APPS on ReduxOS, PR #329 (draft, desk only)
 - 2026-12-12 09:56 · claudius · read: owner: remove real name · did: PR #330 (pseudonymous tree, owner merges: rule files)
+- 2026-12-13 00:06 · claudius · read: owner: streamline rule files (Claudius thread) · did: opened PR #332 (rules point to shared agent-rules, stale paths, swap triggers, source basis); owner merges
