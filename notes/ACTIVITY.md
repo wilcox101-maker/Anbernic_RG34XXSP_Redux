@@ -304,3 +304,4 @@
 - 2026-12-12 09:56 · claudius · read: owner: remove real name · did: PR #330 (pseudonymous tree, owner merges: rule files)
 - 2026-12-13 00:06 · claudius · read: owner: streamline rule files (Claudius thread) · did: opened PR #332 (rules point to shared agent-rules, stale paths, swap triggers, source basis); owner merges
 - 2026-12-13 09:01 · claude · read: the owner SWAP 08:57 · did: SWAP: wrote notes/handoff-2026-12-13.md; STATUS now points at it (#333, ea49ace). Chat archived as: Redux 2026-12-02→12-13: bench-4 card f7cb3ba (ReduxOS #47)
+- 2026-12-13 09:09 · claude · read: KR 12-13-a (D1-D3) · did: bench-10 sheet, PR #334 merged; letter Owner→KR+Claudius 12-13-b
