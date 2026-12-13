@@ -291,6 +291,10 @@ target_include_directories(test_screentimeout PRIVATE src)
 # Power key and lid on event0 (F4 step 1), no device: ./test_powerkeys.
 add_executable(test_powerkeys tests/test_powerkeys.c src/powerkeys.c)
 target_include_directories(test_powerkeys PRIVATE src)
+# ReduxOS Restart / Power Off go through request files (power.h), no device: ./test_power_mainline.
+add_executable(test_power_mainline tests/test_power_mainline.c src/power.c src/powerkeys.c)
+target_include_directories(test_power_mainline PRIVATE src)
+target_compile_definitions(test_power_mainline PRIVATE REDUX_PLATFORM_MAINLINE)
 
 # CPU governor restore against a fake cpufreq folder (F4 step 2): ./test_govrestore.
 add_executable(test_govrestore tests/test_govrestore.c src/govrestore.c)
