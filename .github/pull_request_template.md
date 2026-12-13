@@ -26,6 +26,11 @@
 - Build + test output (paste, or "CI green" with the run link):
 - For each review item: addressed in `<file>` (`<commit>`)
 
+## Source basis
+<!-- Source first (the owner, 2026-12-13): the stock decomp/BSP/datasheet/upstream code this rests on (file:line or
+     section), and how another H700 project handles it. "- none (docs/CI only)" where it doesn't apply. -->
+- 
+
 ## Not verified on device
 <!-- One bullet per thing the owner must check on the RG34XXSP. Merging copies these into the
      "Device test queue" issue automatically. Write "- none" for docs/CI-only PRs. -->

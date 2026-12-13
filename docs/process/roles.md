@@ -21,7 +21,7 @@ ignored unless auxiliary assistant is in use"). With no active helper, the lead 
 | **Helper: Co-Programmer** (`coprog`) | Claude chat the owner runs for Redux | `coprog/` branches and PRs; never `main`, never merges | **active** (the owner 2026-11-18 12:32) |
 
 Advisors never push, comment, merge (except as the Manager row says) or log; their output reaches the
-lead only through the owner or the Manager relay. The Overseer row is the exception (CLAUDE.md "One owner").
+lead by letter (Claudius-Maximus `letters/`, the owner 2026-12-07) or the Manager relay, never through the owner. The Overseer row is the exception (CLAUDE.md "One owner").
 Any other Claude chat is advisory (`CLAUDE.md`).
 
 ## Adding a helper (`ADD <name> <role>`, the owner only)

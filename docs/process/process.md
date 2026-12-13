@@ -13,7 +13,9 @@ a fresh chat when **any** of these happens:
    swap at the next milestone.
 3. **A new workday starts.**
 4. **The owner says "SWAP"** at any time.
-5. About 100 messages in the chat, or a long build or debug session just finished: ask ‘Swap now?’ at the next checkpoint.
+5. About 25 actions or 100 messages in the chat, a long build or debug session just finished, or a slow context:
+   ask ‘Swap now?’ at the next checkpoint. (Same triggers as the shared swap standard, Claudius-Maximus
+   `docs/swap-standard.md`; its handoff headings apply, Redux's paths and archive name below.)
 
 **The owner approves every swap.** For triggers 1 to 3 and 5, the agent does not swap on its own. It asks
 *"Swap now? (reason)"* and waits. The owner replies **SWAP** to approve, or **NO SWAP** to keep going.
@@ -100,10 +102,13 @@ The lead runs **no scheduled check** (to save the owner's Claude usage): it is w
 relay and GitHub events on PRs it watches. Helpers run checks only if their role card says so. A check
 that finds nothing new adds no `ACTIVITY.md` line (visits the owner starts are always logged).
 
-## Before proposing anything, read
+## Before proposing anything: source first
 
-`README.md`, `ROADMAP.md`, `docs/ui-brief.md` (frontend plan, phases F0–F8), `docs/hardware-map.md`,
-`docs/stock-userspace.md`, `docs/stock-boot-chain.md`, `docs/kernel-strategy.md`, `docs/field-reports.md`.
+Research, plan, develop, test (the owner, 2026-12-13; Claudius-Maximus `docs/agent-rules.md` §1). Primary sources here:
+`docs/hardware-map.md`, `docs/stock-userspace.md`, `docs/stock-boot-chain.md`, the decompiled `reference/`, then
+upstream and other H700 projects (ROCKNIX, Knulli, muOS). Project context: `README.md`, `ROADMAP.md`,
+`docs/ui-brief.md` (frontend plan, phases F0–F8), `docs/kernel-strategy.md`, `docs/field-reports.md`. A plan, fix
+or test check names its source basis.
 
 
 # Claude-specific
@@ -144,7 +149,8 @@ Claude carries on with the current model and doesn't ask again for the same task
 
 **Ask to go up to Fable when:**
 1. A Phase 2 bring-up step starts (mainline kernel, u-boot, DRAM, device tree, first boot, serial console).
-2. A device-only bug survives **two** fix-and-deploy rounds, or two root-cause guesses have been ruled out.
+2. A device-only bug is still unexplained after the source behind it has been read, or one source-backed fix
+   has failed on the device (guess rounds don't happen: source first).
 3. A design decision touches the boot chain, the RAM-resident system, Expert Mode safeguards or the
    update path.
 4. CI or the device fails and the logs don't point to a cause after one careful read.
@@ -167,7 +173,6 @@ Rules:
 
 ## Usage and notes (from CLAUDE.md)
 
-- Ask "Swap now? (reason)" at the swap triggers above. Never swap without the owner's SWAP.
 - Read files in parts (`head`, `tail`, `grep`). Don't dump all of `notes/` or `STATUS.md` history
   into the chat.
 - Event notes go in `notes/`, addressed to `owner` or `all`; they are the memory between chats.
