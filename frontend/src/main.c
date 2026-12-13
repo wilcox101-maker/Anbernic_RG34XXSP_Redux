@@ -242,6 +242,9 @@ int main(int argc, char **argv) {
 
     ui_set_present(present_frame);
     ui_init();
+#ifdef REDUX_PLATFORM_MAINLINE
+    ui_set_os_hotkeys(1);   /* ReduxOS: triggerhappy owns Vol and Menu+Vol (brightness) */
+#endif
     const uint32_t start_ms = SDL_GetTicks();
     int running = 1;
     while (running && !ui_should_exit()) {

@@ -41,6 +41,9 @@ eng_tab_t ui_eng_tab(void);
 
 /* A logical button went down (pressed = 1) or up (pressed = 0) at time now_ms. */
 void ui_button(logical_button_t btn, int pressed, uint32_t now_ms);
+/* ReduxOS: the OS handles Vol and Menu+Vol (brightness); the menu only shows the level, and M acts
+   on a plain tap (released with no other button in between). Off by default (stock, desktop). */
+void ui_set_os_hotkeys(int on);
 
 /* Advance timers (the hold-A confirm). Call when a wait times out. */
 void ui_tick(uint32_t now_ms);
