@@ -75,4 +75,6 @@ STATUS's "Improvement ideas". The owner's `IMPROVE` decides; accepted ones ship 
 - Host tools: Python 3 standard library only, must run on Windows.
 - Work one phase at a time. A phase ends at its exit test plus the owner's sign-off.
 - Say plainly what you have *not* verified on real hardware.
+- **Source first** (the owner, 2026-12-13): before any test, fix or design choice, read the stock decomp/BSP/datasheet
+  and check how other H700 projects did it; cite both. A test check with no source basis does not run.
 - Don't rewrite or delete another agent's note. Reply with a new note instead.

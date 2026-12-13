@@ -64,7 +64,7 @@ SHIP · MERGE · DECIDE · IMPROVE · SWAP · SWITCH · USAGE
 
 | Command | Claude does |
 |---|---|
-| `TEST` | Builds a one-screen test sheet from the **Device test queue** issue (the only list) for the newest dev build: SHA, deploy line, numbered checks with PASS/FAIL looks. **Core** checks first, **optional** ones marked, risky ones (power, boot path) last, so a long list can be split over two sessions. |
+| `TEST` | Builds a one-screen test sheet from the **Device test queue** issue (the only list) for the newest dev build: SHA, deploy line, numbered checks with PASS/FAIL looks and each check's **source basis** (stock decomp/BSP code read, and how another H700 project does it); a check without one is left off. **Core** checks first, **optional** ones marked, risky ones (power, boot path) last, so a long list can be split over two sessions. |
 | `TESTING` | the owner is starting the device session now: the lead repoints the queue to the newest merge-commit dev build if needed, sends the sheet, and waits for `RESULT`. |
 | `DEPLOYED <sha>` | Checks the SHA is a main merge commit with a green CI run and records it. Warns if it's a PR preview. |
 | `RESULT <sha>: 1 PASS, 2 FAIL <what you saw>` | Writes the hw-result note, ticks the queue, turns failures into queue items or a blocker. Short form: `RESULT <sha>: all pass except 6 (<what you saw>), 9 SKIP`; checks not named passed. |
