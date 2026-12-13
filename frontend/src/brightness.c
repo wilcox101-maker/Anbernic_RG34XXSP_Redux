@@ -108,7 +108,18 @@ void brightness_reset(void) {
     brightness_apply();
 }
 
+/* The saved level, re-read: on ReduxOS a hotkey (redux-brightness) can change the file while the menu
+   runs. Level only; the hardware is already where that tool left it. */
+void brightness_reread(void) {
+    FILE *f = fopen(path(), "r");
+    if (!f) return;
+    int n;
+    if (fscanf(f, "%d", &n) == 1 && n >= BRIGHTNESS_MIN && n <= BRIGHTNESS_MAX) g_level = n;
+    fclose(f);
+}
+
 int brightness_step(int dir) {
+    brightness_reread();
     int next = g_level + (dir > 0 ? 1 : dir < 0 ? -1 : 0);
     if (next < BRIGHTNESS_MIN) next = BRIGHTNESS_MIN;
     if (next > BRIGHTNESS_MAX) next = BRIGHTNESS_MAX;

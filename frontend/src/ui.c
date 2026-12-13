@@ -259,6 +259,14 @@ static void reset_all(void) {
 static int stock_started;
 static uint32_t a_down_at;
 static uint32_t vol_until;   /* show VOL nn until this time */
+/* ReduxOS: the OS owns Vol and Menu+Vol (triggerhappy: reduxos-vol.sh, redux-brightness, ReduxOS PR 91)
+   and reads the keys beside us, so the menu must not step them too (double steps). M then acts on
+   release, and only if no other button was pressed while it was held (M used as a modifier). */
+static int os_hotkeys;
+static int menu_tap;          /* M is down and still a plain tap */
+static int menu_down;
+static uint32_t reread_until; /* re-read the brightness file until then (the OS tool writes it) */
+void ui_set_os_hotkeys(int on) { os_hotkeys = on; menu_tap = menu_down = 0; reread_until = 0; }
 static uint32_t hold_ms;
 static char last_clock[8];
 static screen_t back_stack[BACK_MAX];
@@ -905,6 +913,25 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
         dirty = 1;
         if (btn != LB_L1 && btn != LB_R1 && btn != LB_B && btn != LB_MENU) return;
     }
+    if (os_hotkeys) {
+        if (btn == LB_MENU) {
+            menu_down = pressed;
+            if (pressed) { menu_tap = 1; return; }
+            if (!menu_tap) return;                 /* M was a modifier: no Main */
+            menu_tap = 0;
+            pressed = 1;                           /* a plain tap: act now, as a press */
+        } else if (pressed) {
+            menu_tap = 0;                          /* another button while M is held */
+        }
+        if (btn == LB_VOL_UP || btn == LB_VOL_DOWN) {
+            if (pressed && menu_down)              /* M+Vol = brightness, done by the OS */
+                reread_until = (now_ms ? now_ms : 1) + 1500;
+            else if (pressed)                      /* Vol: the OS steps it; we only show it */
+                vol_until = (now_ms ? now_ms : 1) + 1500;
+            dirty = 1;
+            return;
+        }
+    }
     if ((btn == LB_VOL_UP || btn == LB_VOL_DOWN) && pressed) {
         volume_step(btn == LB_VOL_UP ? +1 : -1);
         vol_until = (now_ms ? now_ms : 1) + 1500;
@@ -1315,6 +1342,12 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
 
 void ui_tick(uint32_t now_ms) {
     if (vol_until && now_ms >= vol_until) { vol_until = 0; dirty = 1; }
+    if (reread_until) {
+        int before = brightness_get();
+        brightness_reread();
+        if (brightness_get() != before) dirty = 1;
+        if (now_ms >= reread_until) reread_until = 0;
+    }
     if (screen == SCREEN_ENG_CONFIRM && a_down_at) {
         hold_ms = now_ms - a_down_at;
         if (hold_ms >= HOLD_TO_ENTER_MS) { eng_msg[0] = '\0'; eng_row = 0; eng_editing = 0; go_replace(SCREEN_ENG); }   /* B from Engineering -> Main */
@@ -1408,7 +1441,7 @@ void ui_tick(uint32_t now_ms) {
 }
 
 uint32_t ui_wait_ms(void) {
-    if (vol_until) return 100;
+    if (vol_until || reread_until) return 100;
     if (screen == SCREEN_ENG && eng_tab == ENG_INPUT) return 100;   /* live stick values */
     if (a_down_at && (screen == SCREEN_ENG_CONFIRM || screen == SCREEN_STOCK_CONFIRM
         || screen == SCREEN_RESTART_CONFIRM || screen == SCREEN_POWEROFF_CONFIRM

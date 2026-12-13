@@ -16,7 +16,7 @@ static int run_cmd(const char *cmd) {
     if (strlen(cmd) + 1 > sizeof g_last) return -1;
     snprintf(g_last, sizeof g_last, "%s", cmd);
     if (g_run) return g_run(cmd);
-#ifdef REDUX_PLATFORM_STOCK
+#if defined(REDUX_PLATFORM_STOCK) || defined(REDUX_PLATFORM_MAINLINE)
     pid_t pid = fork();
     if (pid < 0) return -1;
     if (pid == 0) {

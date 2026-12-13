@@ -28,6 +28,8 @@ void brightness_set_path(const char *path);
 int brightness_get(void);
 
 /* Step by dir (+1 or -1), clamp, apply, save. Returns the new level. */
+/* Re-read the saved level (no hardware write): another tool may have changed it. */
+void brightness_reread(void);
 int brightness_step(int dir);
 
 /* Load the saved level if the file exists, then apply it. */

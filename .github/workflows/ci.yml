@@ -93,6 +93,8 @@ jobs:
         run: ./build/test_screentimeout
       - name: Power key and lid tests
         run: ./build/test_powerkeys
+      - name: ReduxOS Restart/Power Off request tests
+        run: ./build/test_power_mainline
       - name: Governor restore tests
         run: ./build/test_govrestore
       - name: Lid watcher tests

@@ -1625,6 +1625,26 @@ int main(void) {
     }
     remove("/tmp/redux.theme");
 
+    /* ReduxOS: the OS owns Vol and Menu+Vol; M acts only as a plain tap. */
+    ui_init(); ui_set_os_hotkeys(1);
+    vol_calls = 0;
+    down(2);
+    ui_button(LB_VOL_UP, 1, 100); ui_button(LB_VOL_UP, 0, 120);
+    expect(vol_calls == 0, "os hotkeys: Vol does not step the volume in the menu");
+    ui_button(LB_MENU, 1, 200);
+    expect(ui_list_selected() == 2, "os hotkeys: M press alone does nothing yet");
+    ui_button(LB_MENU, 0, 260);
+    expect(ui_screen() == SCREEN_MAIN && ui_list_selected() == 0, "os hotkeys: a plain M tap goes to Main");
+    down(8); press(LB_A);
+    {
+        screen_t before = ui_screen();
+        ui_button(LB_MENU, 1, 300); ui_button(LB_VOL_DOWN, 1, 310); ui_button(LB_VOL_DOWN, 0, 330);
+        ui_button(LB_MENU, 0, 400);
+        expect(ui_screen() == before, "os hotkeys: M+Vol (brightness) does not fire M's Main");
+        expect(vol_calls == 0, "os hotkeys: M+Vol does not step the volume");
+    }
+    ui_set_os_hotkeys(0);
+
     printf("%d failed\n", fails);
     return fails ? 1 : 0;
 }

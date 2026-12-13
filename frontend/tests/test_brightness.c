@@ -66,6 +66,14 @@ int main(void) {
     brightness_step(+1);
     check(!brightness_dimmed() && last_written == 11, "a brightness step undims");
 
+    /* ReduxOS: the hotkey tool writes the file while the menu runs; a step starts from the file. */
+    { FILE *f = fopen("/tmp/redux-brightness-test", "w"); fputs("5\n", f); fclose(f); }
+    brightness_step(+1);
+    check(brightness_get() == 6, "a step re-reads the level another tool saved");
+    { FILE *f = fopen("/tmp/redux-brightness-test", "w"); fputs("99\n", f); fclose(f); }
+    brightness_reread();
+    check(brightness_get() == 6, "an out-of-range file is ignored");
+
     unlink("/tmp/redux-brightness-test");
     printf("%d checks, %d failed\n", checks, fails);
     return fails ? 1 : 0;
