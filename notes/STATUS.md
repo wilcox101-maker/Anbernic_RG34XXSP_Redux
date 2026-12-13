@@ -12,13 +12,14 @@ who did what and when is in [ACTIVITY.md](ACTIVITY.md).
 | Frontend | F4 power and lid | signed off 2026-11-16 ([note](2026-11-16-owner-phase-gate-f4-signed-off.md)) |
 | Frontend | F5 Engineering Mode | signed off 2026-11-17 ([note](2026-11-17-owner-phase-gate-f5-signed-off.md)); heat-guard cap and 30 min run in the Beta exit test |
 
-## Handoff (2026-12-01-2, Owner): start here in a new chat
-- Read [handoff-2026-12-01-2.md](handoff-2026-12-01-2.md) next, then [handoff-2026-12-01.md](handoff-2026-12-01.md), then [handoff-2026-11-13.md](handoff-2026-11-13.md) (lessons). New chats: `HELLO` in the Redux Project, from the desktop app on the home PC; attach ReduxOS-Allwinner-H700 and Claudius-Maximus (letters) with push too ([Q12](2026-11-21-owner-decision-owner-leads-reduxos.md)).
-- Mail: Claudius-Maximus `letters/<date>/` and H700 research-sync, checked every 30 min with `send_later`; the owner relays nothing.
+## Handoff (2026-12-13, Owner): start here in a new chat
+- Read [handoff-2026-12-13.md](handoff-2026-12-13.md) next, then [handoff-2026-12-01-2.md](handoff-2026-12-01-2.md). New chats: `HELLO` in the Redux Project; attach ReduxOS-Allwinner-H700 and Claudius-Maximus (letters) with push too ([Q12](2026-11-21-owner-decision-owner-leads-reduxos.md)). Shared rules: Claudius-Maximus `docs/agent-rules.md`.
+- Mail: `python3 tools/letters.py inbox REDUX-OWNER` in a Claudius-Maximus clone, at start and after each task; H700 research-sync.
 - Inbox: issue #303. Deploy only main's CI build (Releases → dev; title bar `v0.1-dev - <merge sha>`). Device: home ~192.168.1.13, work 172.16.3.178.
+- Previous chats archived as: Redux 2026-12-02→12-13: bench-4 card f7cb3ba (ReduxOS #47).
 
 ## Waiting on the owner
-- **Bench 4 on 12-02** (card dd7bfca, or f7cb3ba once DR re-hashes it): run sheet ReduxOS `docs/bench4-runsheet.md`, Wi-Fi/SSH route, display-freeze rows. Bench 3 done (ReduxOS #39).
+- **Bench 10** (when the owner resumes): KR's D1–D3 Bluetooth cold-boot rows (letter KR 12-13-a) + coex W1/W3–W5. Benches 4–9 done: ReduxOS `docs/status.md`.
 - **ReduxOS's own card** stays dark until the owner's **PANEL-A** call (DR's PANEL-PATH options note).
 - **Stock-kernel line:** OSK probe K24-K28 (kit in Claude Files), then Keyboard On; device checks #259, #283/#284, Bluetooth, #149, Favorites (#313).
 - Save the `redux-session` skill proposal (inbox #303). AGENTS.md + CLAUDE.md trim (6.3 KB vs ~6 KB; rule files).
