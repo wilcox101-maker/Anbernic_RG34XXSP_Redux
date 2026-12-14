@@ -60,7 +60,8 @@ static const char *settings_items[] = {
     "Audio", "Power & Lid", "System", "Emulation", "UI",
     "Bluetooth", "Input Test", "Network Setup", "Task Monitor", "SSH", "SMB (Samba)", "Bluetooth Radio", "Keyboard",
 #ifdef REDUX_PLATFORM_MAINLINE
-    "Device"   /* Row 13, ReduxOS only: root-side settings through the request path (devset.h) */
+    "Device",  /* Row 13, ReduxOS only: root-side settings through the request path (devset.h) */
+    "Owner Access"   /* Row 14, ReduxOS only: sets the owner's sudo password, warning first (the owner 2026-12-14) */
 #endif
 };
 /* Settings rows 9-10: SSH and SMB on/off, the stock system.cfg way (the owner 2026-11-17 A).
@@ -68,7 +69,7 @@ static const char *settings_items[] = {
    Row 12: the global on-screen keyboard (Menu + Select over apps), off by default (oskd.h). */
 enum { SETTINGS_SSH = 9, SETTINGS_SMB = 10, SETTINGS_BT_RADIO = 11, SETTINGS_OSK = 12 };
 /* Settings rows 5-8 open stock terminal tools (moved from Apps, the owner 2026-11-17 11:49). */
-static const int settings_app[] = { -1, -1, -1, -1, -1, APP_BLUETOOTH, APP_INPUT_TEST, APP_NETWORK, APP_TOP, -1, -1, -1, -1, -1 };
+static const int settings_app[] = { -1, -1, -1, -1, -1, APP_BLUETOOTH, APP_INPUT_TEST, APP_NETWORK, APP_TOP, -1, -1, -1, -1, -1, APP_OWNER };
 enum { SETTINGS_DEVICE = 13 };
 static const char *audio_items[] = { "Audio Mixer", "Speaker Test" };
 static const int audio_app[] = { APP_MIXER, APP_SPEAKER_TEST };

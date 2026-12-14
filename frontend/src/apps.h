@@ -10,6 +10,7 @@ typedef enum {
     /* Tools (Core Apps decision A, 2026-11-13): stock terminal programs, in Redux Terminal. */
     APP_MIXER, APP_NETWORK, APP_BLUETOOTH, APP_INPUT_TEST, APP_SPEAKER_TEST,
     APP_NEOFETCH,   /* the owner 2026-11-17: installed with apt, works */
+    APP_OWNER,      /* ReduxOS only: Settings > Owner Access (sets the owner's sudo password; the owner 2026-12-14) */
     APP_COUNT
 } app_id_t;
 

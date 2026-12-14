@@ -49,6 +49,7 @@ static const app_t apps[APP_COUNT] = {
     /* --off: no logo, so the text fits the terminal width (the owner 12:56: the logo ran off the right).
        --hold keeps it on screen until a button. */
     [APP_NEOFETCH]     = { "NeoFetch", "not verified", NULL, TERM_BIN, "HOME=/root", "--hold -e neofetch --off" },
+    [APP_OWNER]        = { "Owner Access", "not verified", NULL },   /* ReduxOS tool only (mainline_tool) */
 };
 
 /* Item Help text (wrapped by the UI) and the card each one reads from (the [TF1]/[TF2] tag). The two
@@ -68,6 +69,7 @@ static const struct { const char *help, *where; int card; } info[APP_COUNT] = {
     [APP_INPUT_TEST]   = { "Shows every button press (evtest).", "evtest", 0 },
     [APP_SPEAKER_TEST] = { "Plays a test sound on the left and right speakers.", "speaker-test", 0 },
     [APP_NEOFETCH]  = { "Shows the system at a glance: OS, kernel, CPU and memory. Any button returns.", "neofetch", 0 },
+    [APP_OWNER]     = { "Sets your owner password for sudo: full control of the system, including the power to break it.", "sudo", 0 },
 };
 
 static const char *root = "";
@@ -123,6 +125,7 @@ static int listed(int i) {
     case APP_FILES: case APP_MUSIC: case APP_VIDEO:
     case APP_MIXER: case APP_SPEAKER_TEST:
     case APP_TOP: case APP_BLUETOOTH: case APP_INPUT_TEST: case APP_NETWORK:
+    case APP_OWNER:
         return 0;
     default:
         return 1;
@@ -252,12 +255,19 @@ static const char *mainline_tool(int i) {
     case APP_SPEAKER_TEST: return REDUXOS_TOOLS "/Speaker Test.sh";
     case APP_NETWORK:      return REDUXOS_TOOLS "/Network Setup.sh";
     case APP_BLUETOOTH:    return REDUXOS_TOOLS "/Bluetooth.sh";
+    case APP_TERMINAL:     return REDUXOS_TOOLS "/Terminal.sh";
+    case APP_FILES:        return REDUXOS_TOOLS "/File Manager.sh";
+    case APP_NEOFETCH:     return REDUXOS_TOOLS "/NeoFetch.sh";
+    case APP_OWNER:        return REDUXOS_TOOLS "/Owner Access.sh";
     default:               return NULL;
     }
 }
 #endif
 
 int apps_launchable(int i) {
+#ifdef REDUX_PLATFORM_MAINLINE
+    if (i >= 0 && i < APP_COUNT && mainline_tool(i)) return 1;   /* a missing script says so on launch */
+#endif
     if (catalog_row(i) >= 0 || opt_row(i) >= 0 || card_row(i) >= 0) return 1;
     return i >= 0 && i < APP_COUNT && (apps[i].dge != NULL || apps[i].bin != NULL);
 }
