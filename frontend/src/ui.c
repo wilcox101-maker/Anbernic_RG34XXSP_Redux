@@ -18,6 +18,7 @@
 #include "power.h"
 #include "volume.h"
 #include "brightness.h"
+#include "devset.h"
 #include "screentimeout.h"
 #include "font.h"
 #include "sysinfo.h"
@@ -57,14 +58,18 @@ static const char *main_notes[] = {
    five F0 names so this screen still matches the mock-up. */
 static const char *settings_items[] = {
     "Audio", "Power & Lid", "System", "Emulation", "UI",
-    "Bluetooth", "Input Test", "Network Setup", "Task Monitor", "SSH", "SMB (Samba)", "Bluetooth Radio", "Keyboard"
+    "Bluetooth", "Input Test", "Network Setup", "Task Monitor", "SSH", "SMB (Samba)", "Bluetooth Radio", "Keyboard",
+#ifdef REDUX_PLATFORM_MAINLINE
+    "Device"   /* Row 13, ReduxOS only: root-side settings through the request path (devset.h) */
+#endif
 };
 /* Settings rows 9-10: SSH and SMB on/off, the stock system.cfg way (the owner 2026-11-17 A).
    Row 11: the Bluetooth chip init at start, on by default (the owner 2026-11-17 A, btchip.h).
    Row 12: the global on-screen keyboard (Menu + Select over apps), off by default (oskd.h). */
 enum { SETTINGS_SSH = 9, SETTINGS_SMB = 10, SETTINGS_BT_RADIO = 11, SETTINGS_OSK = 12 };
 /* Settings rows 5-8 open stock terminal tools (moved from Apps, the owner 2026-11-17 11:49). */
-static const int settings_app[] = { -1, -1, -1, -1, -1, APP_BLUETOOTH, APP_INPUT_TEST, APP_NETWORK, APP_TOP, -1, -1, -1, -1 };
+static const int settings_app[] = { -1, -1, -1, -1, -1, APP_BLUETOOTH, APP_INPUT_TEST, APP_NETWORK, APP_TOP, -1, -1, -1, -1, -1 };
+enum { SETTINGS_DEVICE = 13 };
 static const char *audio_items[] = { "Audio Mixer", "Speaker Test" };
 static const int audio_app[] = { APP_MIXER, APP_SPEAKER_TEST };
 /* No Input row: button tests live on the Engineering Input tab (the owner, 2026-11-17). */
@@ -463,6 +468,34 @@ void ui_show(screen_t s) {
 int ui_dirty(void) { return dirty; }
 int ui_should_exit(void) { return should_exit; }
 
+/* Settings > Device (ReduxOS): rows from `reduxos-settings list`; Left/Right pick among its choices, A asks
+   the root side to apply. The choices are read only for the selected row. */
+static devset_row_t dev_rows[DEVSET_MAX];
+static int dev_n;
+static char dev_buf[8192];
+static const char *dev_choice[DEVSET_CHOICES_MAX];
+static int dev_nchoice = -1, dev_choice_row = -1, dev_pick = -1;   /* dev_pick: index into dev_choice, -1 = current */
+static char dev_msg[96];
+static uint32_t dev_wait_until;     /* polling the status file until then */
+static char dev_wait_key[40], dev_old_stamp[40];
+static void dev_reload(void) {
+    int n = devset_load(dev_rows, DEVSET_MAX);
+    dev_n = n < 0 ? 0 : n;
+    if (n < 0) snprintf(dev_msg, sizeof dev_msg, "  Device settings are not available on this system.");
+    dev_choice_row = -1; dev_pick = -1;
+}
+static void dev_load_choices(void) {
+    if (dev_choice_row == selected || selected >= dev_n) return;
+    dev_choice[0] = "";   /* "(default)": KEY= resets */
+    int n = devset_choices(dev_rows[selected].key, dev_buf, sizeof dev_buf, dev_choice + 1, DEVSET_CHOICES_MAX - 1);
+    dev_nchoice = n < 0 ? 1 : n + 1;
+    dev_choice_row = selected; dev_pick = -1;
+}
+static const char *dev_value_shown(int row) {
+    const char *v = (row == dev_choice_row && dev_pick >= 0) ? dev_choice[dev_pick] : dev_rows[row].value;
+    return v[0] ? v : "(default)";
+}
+
 static int list_count(void) {
     switch (screen) {
     case SCREEN_MAIN:     return COUNT(main_items);
@@ -479,6 +512,7 @@ static int list_count(void) {
     case SCREEN_WIFI:     return wifi_count();
     case SCREEN_SYSTEM_DEFAULTS: return N_SYSTEM_ROWS;
     case SCREEN_PACKAGES: return pkgs_count();
+    case SCREEN_DEVICE:   return dev_n;
     default:              return 0;
     }
 }
@@ -1069,6 +1103,32 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
 
     if (screen == SCREEN_WIFI && btn == LB_Y) { wifi_rescan(); return; }
 
+    if (screen == SCREEN_DEVICE && (btn == LB_LEFT || btn == LB_RIGHT) && selected < dev_n) {
+        dev_load_choices();
+        if (dev_pick < 0) {   /* start from the current value */
+            dev_pick = 0;
+            for (int i = 0; i < dev_nchoice; i++)
+                if (strcmp(dev_choice[i], dev_rows[selected].value) == 0) { dev_pick = i; break; }
+        }
+        dev_pick = (dev_pick + (btn == LB_RIGHT ? 1 : -1) + dev_nchoice) % dev_nchoice;
+        snprintf(dev_msg, sizeof dev_msg, "  A: apply.");
+        dirty = 1;
+        return;
+    }
+    if (screen == SCREEN_DEVICE && btn == LB_A && selected < dev_n) {
+        if (dev_choice_row != selected || dev_pick < 0) { snprintf(dev_msg, sizeof dev_msg, "  Left/Right: pick a value first."); dirty = 1; return; }
+        const char *key = dev_rows[selected].key;
+        dev_old_stamp[0] = '\0';
+        devset_status(key, dev_old_stamp, sizeof dev_old_stamp);
+        if (devset_request(key, dev_choice[dev_pick]) == 0) {
+            snprintf(dev_wait_key, sizeof dev_wait_key, "%s", key);
+            dev_wait_until = (now_ms ? now_ms : 1) + 5000;
+            snprintf(dev_msg, sizeof dev_msg, "  Applying %s...", devset_label(key));
+        } else
+            snprintf(dev_msg, sizeof dev_msg, "  Could not send the request; nothing changed.");
+        dirty = 1;
+        return;
+    }
     if (screen == SCREEN_UI && (btn == LB_LEFT || btn == LB_RIGHT)) {
         int dir = btn == LB_RIGHT ? +1 : -1;
         if (selected == UI_ROW_BRIGHT)       brightness_step(dir);
@@ -1218,6 +1278,9 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
             return;
         }
         if (selected == SETTINGS_AUDIO)   { apps_msg[0] = '\0'; go(SCREEN_AUDIO); }
+        if (selected == SETTINGS_DEVICE && selected < (int)COUNT(settings_items)) {
+            dev_msg[0] = '\0'; dev_wait_until = 0; dev_reload(); go(SCREEN_DEVICE);
+        }
         if (selected == SETTINGS_SYSTEM)  go(SCREEN_SYSTEM_DEFAULTS);
         if (selected >= 0 && selected < COUNT(settings_app) && settings_app[selected] >= 0)
             app_start(settings_app[selected]);
@@ -1342,6 +1405,21 @@ void ui_button(logical_button_t btn, int pressed, uint32_t now_ms) {
 
 void ui_tick(uint32_t now_ms) {
     if (vol_until && now_ms >= vol_until) { vol_until = 0; dirty = 1; }
+    if (dev_wait_until) {
+        char st[40] = "";
+        int r = devset_status(dev_wait_key, st, sizeof st);
+        if (r >= 0 && strcmp(st, dev_old_stamp) != 0) {
+            snprintf(dev_msg, sizeof dev_msg, "  %s: %s", devset_label(dev_wait_key), r ? "applied." : "refused.");
+            dev_wait_until = 0;
+            int keep = selected;
+            dev_reload(); selected = keep < dev_n ? keep : 0;
+            dirty = 1;
+        } else if (now_ms >= dev_wait_until) {
+            snprintf(dev_msg, sizeof dev_msg, "  %s: no answer yet. Check again later.", devset_label(dev_wait_key));
+            dev_wait_until = 0;
+            dirty = 1;
+        }
+    }
     if (reread_until) {
         int before = brightness_get();
         brightness_reread();
@@ -1441,7 +1519,7 @@ void ui_tick(uint32_t now_ms) {
 }
 
 uint32_t ui_wait_ms(void) {
-    if (vol_until || reread_until) return 100;
+    if (vol_until || reread_until || dev_wait_until) return 100;
     if (screen == SCREEN_ENG && eng_tab == ENG_INPUT) return 100;   /* live stick values */
     if (a_down_at && (screen == SCREEN_ENG_CONFIRM || screen == SCREEN_STOCK_CONFIRM
         || screen == SCREEN_RESTART_CONFIRM || screen == SCREEN_POWEROFF_CONFIRM
@@ -1938,6 +2016,22 @@ void ui_draw(void) {
         }
         /* Right under the list (12 lines), so Settings still fits with everything Large. */
         if (apps_msg[0]) body(COUNT(settings_items), apps_msg);
+        break;
+    case SCREEN_DEVICE:
+        frame("Settings > Device", "Left/Right:Value  A:Apply  B:Back  M:Menu", 1, 0);
+        {
+            char rows[DEVSET_MAX][64];
+            const char *show[DEVSET_MAX];
+            for (int i = 0; i < dev_n; i++) {
+                int pending = i == dev_choice_row && dev_pick >= 0 &&
+                              strcmp(dev_choice[dev_pick], dev_rows[i].value) != 0;
+                snprintf(rows[i], sizeof rows[i], "%-17s < %s >%s", devset_label(dev_rows[i].key),
+                         dev_value_shown(i), pending ? " *" : "");
+                show[i] = rows[i];
+            }
+            list(0, show, dev_n);
+            body(dev_n + 1, dev_msg[0] ? dev_msg : "  Applied by ReduxOS as root; kept across restarts.");
+        }
         break;
     case SCREEN_AUDIO:
         frame("Settings > Audio", "A:Open  B:Back  M:Menu", 1, 0);
