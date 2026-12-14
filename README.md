@@ -44,6 +44,15 @@ The installer's check, install, upgrade and uninstall were device-checked on 202
      labelled as renders. -->
 
 <p align="center">
+  <img src="docs/assets/device/redux-setup-utility-6bc554d.jpg" width="60%"
+       alt="An RG34XXSP showing the Redux main menu, BIOS Blue theme, build v0.1-dev 6bc554d">
+</p>
+
+*On a real RG34XXSP, 2026-12-14: the Redux main menu after boot, build `v0.1-dev - 6bc554d` (main,
+merge of PR #338). The photo shows the menu booted and drawn on the device; it does not show any
+menu item working.*
+
+<p align="center">
   <img src="docs/img/redux-main-blue.png" width="49%" alt="Redux main menu, BIOS Blue theme">
   <img src="docs/img/redux-appcenter-blue.png" width="49%" alt="Redux App Center, BIOS Blue theme">
   <br>
