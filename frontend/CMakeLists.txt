@@ -354,10 +354,10 @@ endif()
 
 # Settings > Device (ReduxOS only): ui.c built with the mainline define, everything else as test_ui_nav,
 # against a fake reduxos-settings. ./test_ui_device.
-add_library(ui_mainline_obj OBJECT src/ui.c)
+add_library(ui_mainline_obj OBJECT src/ui.c src/apps.c)
 target_include_directories(ui_mainline_obj PRIVATE src)
 target_compile_definitions(ui_mainline_obj PRIVATE REDUX_PLATFORM_MAINLINE)
-add_executable(test_ui_device tests/test_ui_device.c $<TARGET_OBJECTS:ui_mainline_obj> src/devset.c src/favorites.c src/uistyle.c src/netsvc.c src/btchip.c src/oskd.c ${REDUX_OSK_BLOB} src/pkgs.c ${REDUX_EXTRAS_BLOB} src/grid.c src/font.c src/font_extra.c src/platform.c src/launcher.c src/systems.c src/romscan.c src/wifi.c src/stockmenu.c src/power.c src/powerkeys.c src/volume.c src/brightness.c src/screentimeout.c src/sysinfo.c src/apps.c src/vsync.c ${REDUX_VSYNC_BLOB} src/ports.c src/bootscreen.c src/term.c ${REDUX_TERM_BLOB})
+add_executable(test_ui_device tests/test_ui_device.c $<TARGET_OBJECTS:ui_mainline_obj> src/devset.c src/favorites.c src/uistyle.c src/netsvc.c src/btchip.c src/oskd.c ${REDUX_OSK_BLOB} src/pkgs.c ${REDUX_EXTRAS_BLOB} src/grid.c src/font.c src/font_extra.c src/platform.c src/launcher.c src/systems.c src/romscan.c src/wifi.c src/stockmenu.c src/power.c src/powerkeys.c src/volume.c src/brightness.c src/screentimeout.c src/sysinfo.c src/optapps.c src/optpkg.c src/vsync.c ${REDUX_VSYNC_BLOB} src/ports.c src/bootscreen.c src/term.c ${REDUX_TERM_BLOB})
 target_include_directories(test_ui_device PRIVATE src)
 foreach(t ui_mainline_obj test_ui_device)
     if(TARGET SDL2::SDL2)
