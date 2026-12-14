@@ -1254,8 +1254,8 @@ int main(void) {
         expect(apps_row_of(APP_FILES) == -1 && apps_row_of(APP_MUSIC) == -1 && apps_row_of(APP_VIDEO) == -1
                && apps_row_of(APP_MIXER) == -1 && apps_row_of(APP_SPEAKER_TEST) == -1
                && apps_row_of(APP_TOP) == -1 && apps_row_of(APP_BLUETOOTH) == -1
-               && apps_row_of(APP_INPUT_TEST) == -1 && apps_row_of(APP_NETWORK) == -1
-               && apps_count() == APP_COUNT - 9   /* NeoFetch is listed */
+               && apps_row_of(APP_INPUT_TEST) == -1 && apps_row_of(APP_NETWORK) == -1 && apps_row_of(APP_OWNER) == -1
+               && apps_count() == APP_COUNT - 10   /* NeoFetch is listed; Owner Access is a ReduxOS Settings row */
                && apps_list_id(apps_row_of(APP_PDF)) == APP_PDF,
                "Apps rows map to app ids without the Main, Audio and Settings tools");
         int sorted = 1;

@@ -91,6 +91,18 @@ int main(void) {
     press(LB_A);
     expect(screen_has("Not installed on this device"), "Bluetooth without its tool says Not installed");
     expect(access("/tmp/redux-uidev/next", F_OK) != 0, "and requests nothing");
+    /* Settings > Owner Access (row 14, ReduxOS only) runs the owner-password tool. */
+    if (system("touch '/tmp/redux-uidev/root/usr/share/reduxos/tools/Owner Access.sh'") != 0) fails++;
+    ui_init();
+    for (int i = 0; i < 8; i++) press(LB_DOWN);
+    press(LB_A);
+    for (int i = 0; i < 14; i++) press(LB_DOWN);
+    expect(screen_has("Owner Access"), "Settings lists Owner Access on ReduxOS");
+    press(LB_A);
+    got[0] = '\0';
+    f = fopen("/tmp/redux-uidev/next", "r");
+    if (f) { if (!fgets(got, sizeof got, f)) got[0] = '\0'; fclose(f); }
+    expect(strcmp(got, "APPS\t/usr/share/reduxos/tools/Owner Access.sh\n") == 0, "Owner Access asks redux-run APPS for its tool");
     if (system("rm -rf /tmp/redux-uidev") != 0) fails++;
     printf("%d failed\n", fails);
     return fails ? 1 : 0;
