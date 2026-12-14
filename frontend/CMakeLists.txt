@@ -132,6 +132,7 @@ add_executable(rg34xxsp-redux
     ${REDUX_PLATFORM_SRC}
     src/remap.c
     src/ui.c
+    src/devset.c
     src/favorites.c
     src/uistyle.c
     src/pkgs.c
@@ -291,6 +292,9 @@ target_include_directories(test_screentimeout PRIVATE src)
 # Power key and lid on event0 (F4 step 1), no device: ./test_powerkeys.
 add_executable(test_powerkeys tests/test_powerkeys.c src/powerkeys.c)
 target_include_directories(test_powerkeys PRIVATE src)
+# ReduxOS device settings (Settings > Device) over the request path, no device: ./test_devset.
+add_executable(test_devset tests/test_devset.c src/devset.c)
+target_include_directories(test_devset PRIVATE src)
 # ReduxOS Restart / Power Off go through request files (power.h), no device: ./test_power_mainline.
 add_executable(test_power_mainline tests/test_power_mainline.c src/power.c src/powerkeys.c)
 target_include_directories(test_power_mainline PRIVATE src)
@@ -339,7 +343,7 @@ add_executable(test_sysinfo tests/test_sysinfo.c src/sysinfo.c)
 target_include_directories(test_sysinfo PRIVATE src)
 
 # Navigation test (back stack, Engineering tabs). Links the UI with the desktop platform; no window.
-add_executable(test_ui_nav tests/test_ui_nav.c src/ui.c src/favorites.c src/uistyle.c src/netsvc.c src/btchip.c src/oskd.c ${REDUX_OSK_BLOB} src/pkgs.c ${REDUX_EXTRAS_BLOB} src/grid.c src/font.c src/font_extra.c src/platform.c src/launcher.c src/systems.c src/romscan.c src/wifi.c src/stockmenu.c src/power.c src/powerkeys.c src/volume.c src/brightness.c src/screentimeout.c src/sysinfo.c src/apps.c src/vsync.c ${REDUX_VSYNC_BLOB} src/ports.c src/bootscreen.c src/term.c ${REDUX_TERM_BLOB})
+add_executable(test_ui_nav tests/test_ui_nav.c src/ui.c src/devset.c src/favorites.c src/uistyle.c src/netsvc.c src/btchip.c src/oskd.c ${REDUX_OSK_BLOB} src/pkgs.c ${REDUX_EXTRAS_BLOB} src/grid.c src/font.c src/font_extra.c src/platform.c src/launcher.c src/systems.c src/romscan.c src/wifi.c src/stockmenu.c src/power.c src/powerkeys.c src/volume.c src/brightness.c src/screentimeout.c src/sysinfo.c src/apps.c src/vsync.c ${REDUX_VSYNC_BLOB} src/ports.c src/bootscreen.c src/term.c ${REDUX_TERM_BLOB})
 target_include_directories(test_ui_nav PRIVATE src)
 if(TARGET SDL2::SDL2)
     target_link_libraries(test_ui_nav PRIVATE SDL2::SDL2)
@@ -347,6 +351,22 @@ else()
     target_include_directories(test_ui_nav PRIVATE ${SDL2_INCLUDE_DIRS})
     target_link_libraries(test_ui_nav PRIVATE ${SDL2_LIBRARIES})
 endif()
+
+# Settings > Device (ReduxOS only): ui.c built with the mainline define, everything else as test_ui_nav,
+# against a fake reduxos-settings. ./test_ui_device.
+add_library(ui_mainline_obj OBJECT src/ui.c)
+target_include_directories(ui_mainline_obj PRIVATE src)
+target_compile_definitions(ui_mainline_obj PRIVATE REDUX_PLATFORM_MAINLINE)
+add_executable(test_ui_device tests/test_ui_device.c $<TARGET_OBJECTS:ui_mainline_obj> src/devset.c src/favorites.c src/uistyle.c src/netsvc.c src/btchip.c src/oskd.c ${REDUX_OSK_BLOB} src/pkgs.c ${REDUX_EXTRAS_BLOB} src/grid.c src/font.c src/font_extra.c src/platform.c src/launcher.c src/systems.c src/romscan.c src/wifi.c src/stockmenu.c src/power.c src/powerkeys.c src/volume.c src/brightness.c src/screentimeout.c src/sysinfo.c src/apps.c src/vsync.c ${REDUX_VSYNC_BLOB} src/ports.c src/bootscreen.c src/term.c ${REDUX_TERM_BLOB})
+target_include_directories(test_ui_device PRIVATE src)
+foreach(t ui_mainline_obj test_ui_device)
+    if(TARGET SDL2::SDL2)
+        target_link_libraries(${t} PRIVATE SDL2::SDL2)
+    else()
+        target_include_directories(${t} PRIVATE ${SDL2_INCLUDE_DIRS})
+        target_link_libraries(${t} PRIVATE ${SDL2_LIBRARIES})
+    endif()
+endforeach()
 
 # vsync library: loads it, checks it passes frames through and switches itself off when the
 # framebuffer can't wait for vblank (no device needed): ./test_vsync.
