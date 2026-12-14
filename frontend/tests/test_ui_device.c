@@ -8,6 +8,8 @@
 #include "ui.h"
 #include "grid.h"
 #include "devset.h"
+#include "apps.h"
+#include "launcher.h"
 
 static int fails;
 static void expect(int ok, const char *what) { printf("%s %s\n", ok ? "ok  " : "FAIL", what); if (!ok) fails++; }
@@ -55,6 +57,19 @@ int main(void) {
     expect(screen_has("pick a value first"), "A without a new value asks for one");
     press(LB_LEFT);
     expect(screen_has("< performance > *"), "Left wraps to the last choice");
+    /* Settings > Task Monitor runs the ReduxOS tool script through redux-run APPS, not stock's /tmp/redux-term. */
+    if (system("mkdir -p '/tmp/redux-uidev/root/usr/share/reduxos/tools' && "
+               "touch '/tmp/redux-uidev/root/usr/share/reduxos/tools/Task Monitor.sh'") != 0) fails++;
+    apps_set_root("/tmp/redux-uidev/root");
+    launcher_set_next_path("/tmp/redux-uidev/next");
+    press(LB_B);
+    expect(ui_screen() == SCREEN_SETTINGS, "B goes back to Settings");
+    for (int i = 0; i < 8; i++) press(LB_DOWN);   /* back() starts at row 0; row 8 is Task Monitor */
+    press(LB_A);
+    got[0] = '\0';
+    f = fopen("/tmp/redux-uidev/next", "r");
+    if (f) { if (!fgets(got, sizeof got, f)) got[0] = '\0'; fclose(f); }
+    expect(strcmp(got, "APPS\t/usr/share/reduxos/tools/Task Monitor.sh\n") == 0, "Task Monitor asks redux-run APPS for the tool");
     if (system("rm -rf /tmp/redux-uidev") != 0) fails++;
     printf("%d failed\n", fails);
     return fails ? 1 : 0;

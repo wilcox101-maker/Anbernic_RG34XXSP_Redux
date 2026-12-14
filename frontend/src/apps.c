@@ -238,6 +238,23 @@ const char *apps_where(int i) {
 
 int apps_card_count(void) { build_order(); return n_card; }
 
+/* ReduxOS: the terminal tools in Settings run as root-owned scripts in /usr/share/reduxos/tools (ReduxOS
+   image), through redux-run APPS -> redux-launch -> redux-kbapp (OSK terminal), as the player. Stock's
+   /tmp/redux-term does not exist there. Network Setup and Bluetooth need the player in groups netdev and
+   bluetooth (D-Bus policy of iwd and bluez), which is the maintainer's call, so they have no tool yet. */
+#ifdef REDUX_PLATFORM_MAINLINE
+#define REDUXOS_TOOLS "/usr/share/reduxos/tools"
+static const char *mainline_tool(int i) {
+    switch (i) {
+    case APP_TOP:          return REDUXOS_TOOLS "/Task Monitor.sh";
+    case APP_INPUT_TEST:   return REDUXOS_TOOLS "/Input Test.sh";
+    case APP_MIXER:        return REDUXOS_TOOLS "/Audio Mixer.sh";
+    case APP_SPEAKER_TEST: return REDUXOS_TOOLS "/Speaker Test.sh";
+    default:               return NULL;
+    }
+}
+#endif
+
 int apps_launchable(int i) {
     if (catalog_row(i) >= 0 || opt_row(i) >= 0 || card_row(i) >= 0) return 1;
     return i >= 0 && i < APP_COUNT && (apps[i].dge != NULL || apps[i].bin != NULL);
@@ -256,6 +273,14 @@ int apps_launch(int i) {
 #endif
     char path[512];
     struct stat st;
+#ifdef REDUX_PLATFORM_MAINLINE
+    const char *tool = mainline_tool(i);
+    if (tool) {
+        snprintf(path, sizeof path, "%s%s", root, tool);
+        if (stat(path, &st) != 0 || !S_ISREG(st.st_mode)) return -2;
+        return launcher_start(LAUNCH_REDUX_RUN, "APPS", tool) == 0 ? 0 : -1;
+    }
+#endif
     int c = card_row(i);
     if (c >= 0) {
         /* ReduxOS: redux-run's APPS system (redux_exec) runs it as the player, as Game Room does. */
