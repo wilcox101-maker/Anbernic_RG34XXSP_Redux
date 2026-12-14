@@ -240,8 +240,8 @@ int apps_card_count(void) { build_order(); return n_card; }
 
 /* ReduxOS: the terminal tools in Settings run as root-owned scripts in /usr/share/reduxos/tools (ReduxOS
    image), through redux-run APPS -> redux-launch -> redux-kbapp (OSK terminal), as the player. Stock's
-   /tmp/redux-term does not exist there. Network Setup and Bluetooth need the player in groups netdev and
-   bluetooth (D-Bus policy of iwd and bluez), which is the maintainer's call, so they have no tool yet. */
+   /tmp/redux-term does not exist there. Network Setup (iwctl) and Bluetooth (bluetoothctl) work because the
+   image puts the player in groups netdev and bluetooth (iwd/bluez D-Bus policy; the owner, 2026-12-14). */
 #ifdef REDUX_PLATFORM_MAINLINE
 #define REDUXOS_TOOLS "/usr/share/reduxos/tools"
 static const char *mainline_tool(int i) {
@@ -250,6 +250,8 @@ static const char *mainline_tool(int i) {
     case APP_INPUT_TEST:   return REDUXOS_TOOLS "/Input Test.sh";
     case APP_MIXER:        return REDUXOS_TOOLS "/Audio Mixer.sh";
     case APP_SPEAKER_TEST: return REDUXOS_TOOLS "/Speaker Test.sh";
+    case APP_NETWORK:      return REDUXOS_TOOLS "/Network Setup.sh";
+    case APP_BLUETOOTH:    return REDUXOS_TOOLS "/Bluetooth.sh";
     default:               return NULL;
     }
 }
