@@ -50,15 +50,28 @@ static int real_namer(const char *path, char *buf, size_t n) {
 
 int evdev_ml_scan(char paths[ML_ROLES][64]) {
     int found = 0;
+    char pad[64] = "";
     for (int r = 0; r < ML_ROLES; r++) paths[r][0] = '\0';
     for (int i = 0; i < 32; i++) {
         char p[160], name[128] = "";
         snprintf(p, sizeof p, "%s/event%d", g_dir, i);
         if (g_namer(p, name, sizeof name) != 0) continue;
+        if (strcmp(name, ML_DEV_PAD) == 0) {          /* the merged pad (remap_mainline.h) */
+            if (!pad[0]) snprintf(pad, sizeof pad, "%.63s", p);
+            continue;
+        }
         int role = remap_mainline_device(name);    /* ML_DEV_* order = ML_ROLE_* order */
         if (role < 0 || paths[role][0]) continue;  /* unknown, or a second device of that name */
         snprintf(paths[role], 64, "%.63s", p);
         found++;
+    }
+    /* The pad wins over its grabbed sources: buttons and sticks both read it (each role takes only
+       its own event types in evdev_ml_feed, so two descriptors on one device do not double up). */
+    if (pad[0]) {
+        if (!paths[ML_ROLE_BUTTONS][0]) found++;
+        if (!paths[ML_ROLE_STICKS][0]) found++;
+        snprintf(paths[ML_ROLE_BUTTONS], 64, "%s", pad);
+        snprintf(paths[ML_ROLE_STICKS], 64, "%s", pad);
     }
     return found;
 }

@@ -17,6 +17,12 @@
 #define ML_DEV_LID      "gpio-keys-lid"
 #define ML_DEV_STICKS   "adc-joystick"
 #define ML_DEV_POWER    "axp20x-pek"
+/* ReduxOS merges gpio-keys-gamepad and adc-joystick into one virtual pad (ReduxOS
+   image/rootfs/etc/interception/udevmon.yaml + reduxos-gamepad.yaml, interception-tools). udevmon
+   grabs both sources (`interception -g`, EVIOCGRAB), so they deliver nothing to other readers; the
+   pad carries the same key codes and ABS_X/Y/RX/RY 0..4096. When it exists, it is the buttons AND
+   sticks device (bench 10, 2026-12-14: menu drawn, no input, because it read the grabbed sources). */
+#define ML_DEV_PAD      "ReduxOS Gamepad"
 
 /* Which of the five devices a name is: 0..4 in the order above, or -1. */
 int remap_mainline_device(const char *name);

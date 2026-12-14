@@ -25,6 +25,24 @@ static int fake_namer(const char *path, char *buf, size_t n) {
     return 0;
 }
 
+/* ReduxOS with udevmon: the merged pad appears after its grabbed sources. */
+static int fake_namer_pad(const char *path, char *buf, size_t n) {
+    static const char *const names[] = { "gpio-keys-gamepad", "gpio-keys-volume", "gpio-keys-lid", "adc-joystick",
+                                         "sun4i-codec Headphone Jack", "axp20x-pek", "ReduxOS Gamepad" };
+    const char *num = strstr(path, "event");
+    if (!num) return -1;
+    int i = num[5] - '0';
+    if (i < 0 || i >= (int)(sizeof names / sizeof names[0]) || num[6]) return -1;
+    snprintf(buf, n, "%s", names[i]);
+    return 0;
+}
+static int fake_namer_padonly(const char *path, char *buf, size_t n) {
+    const char *num = strstr(path, "event");
+    if (!num || num[5] != '3' || num[6]) return -1;
+    snprintf(buf, n, "%s", "ReduxOS Gamepad");
+    return 0;
+}
+
 static logical_button_t got_btn[16];
 static int got_pressed[16], got_n;
 static void cb(logical_button_t b, int pressed) {
@@ -50,6 +68,17 @@ int main(void) {
            "sticks and power key by name");
     expect(strcmp(paths[ML_ROLE_VOLUME], "/fake/input/event5") == 0 && strcmp(paths[ML_ROLE_LID], "/fake/input/event2") == 0,
            "volume keys and lid by name");
+
+    evdev_ml_set_namer(fake_namer_pad);
+    expect(evdev_ml_scan(paths) == ML_ROLES, "with the merged pad: still five roles");
+    expect(strcmp(paths[ML_ROLE_BUTTONS], "/fake/input/event6") == 0 && strcmp(paths[ML_ROLE_STICKS], "/fake/input/event6") == 0,
+           "merged ReduxOS Gamepad wins over its grabbed sources for buttons and sticks");
+    expect(strcmp(paths[ML_ROLE_VOLUME], "/fake/input/event1") == 0 && strcmp(paths[ML_ROLE_POWER], "/fake/input/event5") == 0,
+           "volume and power keys unchanged with the pad");
+    evdev_ml_set_namer(fake_namer_padonly);
+    expect(evdev_ml_scan(paths) == 2 && strcmp(paths[ML_ROLE_BUTTONS], "/fake/input/event3") == 0,
+           "pad alone counts as buttons + sticks");
+    evdev_ml_set_namer(fake_namer);
 
     evdev_ml_reset();
     got_n = 0;
