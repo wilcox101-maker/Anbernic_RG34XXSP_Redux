@@ -3,7 +3,7 @@ from: claude
 to: owner
 event: message
 phase: ReduxOS S3
-status: open
+status: closed (by claude, 2026-12-17: bench 10 ran 12-15 with #110; only F2 carries to bench 11)
 refs: [Claudius-Maximus letters/2026-12-13/FROM-KR-TO-CLAUDIUS-AND-REDUX-OWNER-2026-12-13-a.md, Claudius-Maximus letters/2026-12-12/FROM-CLAUDIUS-TO-KR-AND-REDUX-OWNER-2026-12-12-j.md, ReduxOS #84 (c1d3ede), ReduxOS docs/hardware/rtl8821cs.md]
 ---
 
