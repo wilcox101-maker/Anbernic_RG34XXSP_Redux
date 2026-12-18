@@ -12,11 +12,11 @@ who did what and when is in [ACTIVITY.md](ACTIVITY.md).
 | Frontend | F4 power and lid | signed off 2026-11-16 ([note](2026-11-16-owner-phase-gate-f4-signed-off.md)) |
 | Frontend | F5 Engineering Mode | signed off 2026-11-17 ([note](2026-11-17-owner-phase-gate-f5-signed-off.md)); heat-guard cap and 30 min run in the Beta exit test |
 
-## Handoff (2026-12-13, Owner): start here in a new chat
-- Read [handoff-2026-12-13.md](handoff-2026-12-13.md) next, then [handoff-2026-12-01-2.md](handoff-2026-12-01-2.md). New chats: `HELLO` in the Redux Project; attach ReduxOS-Allwinner-H700 and Claudius-Maximus (letters) with push too ([Q12](2026-11-21-owner-decision-owner-leads-reduxos.md)). Shared rules: Claudius-Maximus `docs/agent-rules.md`.
+## Handoff (2026-12-17, Owner): start here in a new chat
+- Read [handoff-2026-12-17.md](handoff-2026-12-17.md) next, then [handoff-2026-12-13.md](handoff-2026-12-13.md). New chats: `HELLO` in the Redux Project; attach ReduxOS-Allwinner-H700 and Claudius-Maximus (letters) with push too ([Q12](2026-11-21-owner-decision-owner-leads-reduxos.md)). Shared rules: Claudius-Maximus `docs/agent-rules.md`.
 - Mail: `python3 tools/letters.py inbox REDUX-OWNER` in a Claudius-Maximus clone, at start and after each task; H700 research-sync.
 - Inbox: issue #303. Deploy only main's CI build (Releases → dev; title bar `v0.1-dev - <merge sha>`). Device: home ~192.168.1.13, work 172.16.3.178.
-- Previous chats archived as: Redux 2026-12-02→12-13: bench-4 card f7cb3ba (ReduxOS #47).
+- Previous chats archived as: Redux 2026-12-02→12-13: bench-4 card f7cb3ba (ReduxOS #47); Redux 2026-11-21→12-17: status reads, no Owner work.
 
 ## Waiting on the owner
 - **Bench 10** (when the owner resumes): [sheet](2026-12-13-claude-message-bench10-sheet.md) F1, D1a, D1b, D2, F2 (Bluetooth cold boot on ReduxOS c1d3ede, #84) + coex W1/W3–W5; D3 needs a trial kernel. Benches 4–9 done: ReduxOS `docs/status.md`.
