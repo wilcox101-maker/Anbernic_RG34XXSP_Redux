@@ -19,7 +19,7 @@ who did what and when is in [ACTIVITY.md](ACTIVITY.md).
 - Previous chats archived as: Redux 2026-12-02→12-13: bench-4 card f7cb3ba (ReduxOS #47); Redux 2026-11-21→12-17: status reads, no Owner work.
 
 ## Waiting on the owner
-- **Bench 10** (when the owner resumes): [sheet](2026-12-13-claude-message-bench10-sheet.md) F1, D1a, D1b, D2, F2 (Bluetooth cold boot on ReduxOS c1d3ede, #84) + coex W1/W3–W5; D3 needs a trial kernel. Benches 4–9 done: ReduxOS `docs/status.md`.
+- **Bench 11** (no date; bench paused): row F2 from the [bench-10 sheet](2026-12-13-claude-message-bench10-sheet.md) (cold boot, no network in range: #85's 20 s fallback). Bench 10 ran 12-15: Wi-Fi 5/5 and Bluetooth 10/10 cold (#110, PG19 `BT_DIS#`); benches 4–10 in ReduxOS `docs/status.md`. ReduxOS #111 cpufreq held until CPU cooling-maps are added (letter Owner→KR+Claudius 12-17-a).
 - **ReduxOS's own card** stays dark until the owner's **PANEL-A** call (DR's PANEL-PATH options note).
 - **Stock-kernel line:** OSK probe K24-K28 (kit in Claude Files), then Keyboard On; device checks #259, #283/#284, Bluetooth, #149, Favorites (#313).
 - Save the `redux-session` skill proposal (inbox #303). AGENTS.md + CLAUDE.md trim (6.3 KB vs ~6 KB; rule files).
@@ -39,7 +39,6 @@ who did what and when is in [ACTIVITY.md](ACTIVITY.md).
 - StockOS MOD v4.1.0 device half (BT headset + reconnect, boot time) once the owner's card is up; desk half: nothing to reuse ([ReduxOS #21](https://github.com/wilcox101-maker/ReduxOS-Allwinner-H700/pull/21)).
 
 ## Open notes
-- 2026-12-13-claude-message-bench10-sheet.md: bench 10 Bluetooth cold-boot rows
 - 2026-11-21-owner-decision-owner-leads-reduxos.md: Q12, Owner leads ReduxOS
 - 2026-11-18-owner-decision-osk-ui.md, 2026-11-18-owner-decision-global-osk-2.md, 2026-11-18-owner-decision-add-coprog.md: keyboard UI A, chord, Co-Programmer
 - 2026-11-16-owner-hw-result-f4.md, 2026-11-16-owner-hw-result-reads-f4.md, 2026-11-16-owner-hw-result-reads-f4-2.md, 2026-11-16-owner-hw-result-185.md: device results still feeding the queue
